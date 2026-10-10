@@ -2,7 +2,8 @@
 
 > 整理日期：2026-10-09
 > 课程作业时间线与要求原图：[timeline.jpg](timeline.jpg)
-> 外部审稿意见：[Opus 4.8 审查意见](REVIEW_OPUS48.md)
+> 外部审稿意见（初审）：[Opus 4.8 审查意见](REVIEW_OPUS48.md)
+> 外部审稿意见（时间线与动态策略重估）：[Opus 4.8 时间线专项审查](REVIEW_OPUS48_TIMELINE.md)
 > 引用数来源：Semantic Scholar 快照（会继续增长）；代码仓库状态均已逐个核实
 > 硬件/渠道前提：见 §0
 
