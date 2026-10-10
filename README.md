@@ -1,6 +1,8 @@
 # Computer Security 课程项目选题（结论版）
 
 > 整理日期：2026-10-09
+> 课程作业时间线与要求原图：[timeline.jpg](timeline.jpg)
+> 外部审稿意见：[Opus 4.8 审查意见](REVIEW_OPUS48.md)
 > 引用数来源：Semantic Scholar 快照（会继续增长）；代码仓库状态均已逐个核实
 > 硬件/渠道前提：见 §0
 
