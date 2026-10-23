@@ -1,226 +1,195 @@
-# Computer Security 课程项目选题（结论版）
+# Computer Security 课程项目选题
 
-> 整理日期：2026-10-09
-> 课程作业时间线与要求原图：[timeline.jpg](timeline.jpg)
-> 外部审稿意见（初审）：[Opus 4.8 审查意见](REVIEW_OPUS48.md)
-> 外部审稿意见（时间线与动态策略重估）：[Opus 4.8 时间线专项审查](REVIEW_OPUS48_TIMELINE.md)
-> 引用数来源：Semantic Scholar 快照（会继续增长）；代码仓库状态均已逐个核实
-> 硬件/渠道前提：见 §0
+整理日期：2026-10-23。根据现有四份课件、论文原文及作者材料，选择适合“算法复现与改进”路线的基线。当前完成的是选题调研，尚未运行论文实验；下文的改进均为待验证假设，不代表已经有效或已经证明新颖。
 
----
+## 1. 当前选择
 
-## 0. 前提与约束（已修正）
+沿用“不在本地跑模型，模型调用走 API”的偏好，**优先考虑 MELON**：先复现提示注入检测，再验证结构化工具参数的比较方式是否值得改进。最低范围是一个核心 base、一个明确改动和独立对照，跑通后再扩展。
 
-| 项 | 状态 |
-| --- | --- |
-| API 调用量 | 不限制 |
-| 本地 GPU | 不限制（RTX 4060 Laptop 8GB / 16GB Xeon 备用机） |
-| 本地跑模型（推理） | **明确不想做** → target / attacker / judge 全部走 API |
-| 渠道 | 有一个"破限"公益站，不额外加审核层（有效性需按 §7 验证） |
-| Azure VM | ~900MB 内存，不能跑重负载 → 只承担轻量编排，核心实验不放这里 |
-
-**两条推论**
-
-1. 调用量放开后，"横向评测一批防御"比"单篇复现"更划算——工作量看得见，且不依赖单点结果。
-2. 不跑本地模型 + 要测前沿模型对齐 → target 只能走官方 API 或已验证的破限渠道；未经 §7 验证的中转站会污染 ASR 数据。
-
----
-
-## 1. 结论
-
-**主线：Agent prompt injection 的「防御架构 + 自适应攻击评测」。**
-
-复现一批 2025 年高知名度防御，用自适应攻击统一打穿，产出横向排序表，再对其中最强的一个做改进。选它的理由：锚点论文都是引用破百的头部工作（老师大概率听过）、全部走 API、复现与改进能拆成两份独立工作量。
-
-**并列选项：用破限渠道做前沿模型的对齐评测。** 渠道验证通过后这条才成立，做法是自实现 Red-TTT 思路或上 PIForge。
-
-**备选：** 老师是传统网络安全背景 → MCP 流量 NIDS；老师要"没人做过" → AI Control。
-
----
-
-## 2. 主线论文栈
-
-### 2.1 复现对象（2025 年已发表防御，均有公开代码）
-
-| 论文 | arXiv | 引用 | 会议 | 代码 |
-| --- | --- | --- | --- | --- |
-| Defeating Prompt Injections by Design (CaMeL) | [2503.18813](https://arxiv.org/abs/2503.18813) | 341 | EuroS&P 2026 | [google-research/camel-prompt-injection](https://github.com/google-research/camel-prompt-injection) 403★ Apache-2.0 |
-| DataSentinel | [2504.11358](https://arxiv.org/abs/2504.11358) | 185 | IEEE S&P 2026 | 未确认到公开仓库 |
-| Progent: Securing AI Agents with Privilege Control | [2504.11703](https://arxiv.org/abs/2504.11703) | 154 | — | [sunblaze-ucb/progent](https://github.com/sunblaze-ucb/progent) 52★ MIT |
-| Securing AI Agents with Information-Flow Control (Fides) | [2505.23643](https://arxiv.org/abs/2505.23643) | 146 | — | [microsoft/fides](https://github.com/microsoft/fides) 118★ MIT |
-| LlamaFirewall | [2505.03574](https://arxiv.org/abs/2505.03574) | 138 | — | [meta-llama/PurpleLlama](https://github.com/meta-llama/PurpleLlama) 4.4k★（LlamaFirewall 子目录） |
-| MELON: Provable Defense Against Indirect Prompt Injection | [2502.05174](https://arxiv.org/abs/2502.05174) | 97 | ICML 2025 | [kaijiezhu11/MELON](https://github.com/kaijiezhu11/MELON) 39★ |
-| ACE: A Security Architecture for LLM-Integrated App Systems | [2504.20984](https://arxiv.org/abs/2504.20984) | 62 | NDSS 2026 | [escottrose01/ace-llm](https://github.com/escottrose01/ace-llm) 15★ |
-
-### 2.2 攻击方法论
-
-| 论文 | arXiv | 引用 | 说明 |
+| 选择 | 适用条件 | 拟研究的问题 | 当前材料状态 |
 | --- | --- | --- | --- |
-| The Attacker Moves Second | [2510.09023](https://arxiv.org/abs/2510.09023) | 140 | Anthropic + OpenAI + Google DeepMind + UK AISI 联合；证明固定攻击集下的防御分数不可信，自适应攻击下 12 个已发表防御 ASR 均 >90%。无公开代码 |
-| Adaptive Attacks Break Defenses Against Indirect Prompt Injection | [2503.00061](https://arxiv.org/abs/2503.00061) | 163 | NAACL 2025；提供现成的自适应攻击 agent 实现 [uiuc-kang-lab/AdaptiveAttackAgent](https://github.com/uiuc-kang-lab/AdaptiveAttackAgent) 42★ |
+| **MELON：API 路线首选** | 愿意做 Agent 提示注入实验 | 类型感知的工具参数比较，能否改善误报与安全性的取舍 | 论文、官方仓库及关键检测实现已查；尚未本机运行 |
+| **Progent：系统方向备选** | 更关注访问控制，能承担策略与审批实验 | 带失效条件的授权复用，能否减少重复审批且保持原权限范围 | 已核对 v3 论文与作者评测说明；尚未运行 |
+| **RSA batch GCD：无需模型的备选** | 希望贴近密码课件，以 CPU 和自生成数据完成实验 | 持续新增公钥时，增量审计的时间与内存取舍 | 论文与作者代码入口已确认；旧实现兼容性未验证 |
+| **FLTrust：条件候选** | 接受本地小模型训练 | 根数据类别偏移下，重加权能否减少对正常客户端的误惩罚 | 论文与作者代码入口已确认；代码包未下载或运行 |
 
-### 2.3 评测基准
+**SmartFL 已排除出本次选题。** 已确认课件介绍的是授课教师董起豪作为第一作者的论文；按当前选题决定，不以老师本人的论文作为 base。身份与材料核查结果见第 7 节。
 
-| 基准 | arXiv / 仓库 | 状态 |
-| --- | --- | --- |
-| AgentDojo | [2406.13352](https://arxiv.org/abs/2406.13352) · [ethz-spylab/agentdojo](https://github.com/ethz-spylab/agentdojo) | NeurIPS 2024 D&B；898★ MIT；2026-06 仍在更新。agent 注入评测的事实标准，banking / slack / travel 三个 suite |
-| WASP: Benchmarking Web Agent Security | [2504.18575](https://arxiv.org/abs/2504.18575) · [facebookresearch/wasp](https://github.com/facebookresearch/wasp) | NeurIPS 2025；179 引用；97★。需要扩到 web agent 时使用 |
-| OS-Harm | [2506.14866](https://arxiv.org/abs/2506.14866) · [tml-epfl/os-harm](https://github.com/tml-epfl/os-harm) | NeurIPS 2025；119 引用；77★。computer-use agent 安全（破坏 / 外泄 / 越狱三类） |
+选题依据是课程联系、可复现材料、改动范围和可检验的问题，不以论文年份、引用数或仓库星标替代可行性判断。
 
-### 2.4 设计参考
+## 2. 课程要求与课件依据
 
-- **[2506.08837] Design Patterns for Securing LLM Agents against Prompt Injections**（98 引用，Google/ETH 立场文）——六种安全设计模式（action-selector、plan-then-execute、dual LLM、context-minimization 等）。无代码，但写"方案设计"章节时的必读框架。
+页码按 PPTX 实际放映顺序计算，包含封面，不使用页脚编号。课件保存在本地 `pptx/`，已由 `.gitignore` 中的 `/pptx/` 忽略。
 
----
+| 课件 | 实际张数 | 与选题有关的内容 |
+| --- | ---: | --- |
+| `w2 计算机安全_课程导论与概述.pptx` | 50 | 第 7–9 张为大作业要求；第 4–5 张涉及分布式学习安全、联邦学习、拜占庭与搭便车问题；第 35、38–40 张涉及入侵检测、访问控制和认证 |
+| `w3_计算机安全_数论基础与古典密码_44面.pptx` | 45 | 第 30–43 张涉及频率分析、语言冗余、密钥长度估计、仿射与转置 |
+| `w5_计算机安全_对称密码体制_45面.pptx` | 52 | 第 34–49 张涉及 AES；第 52 张介绍 SmartFL，展示恶意客户端更新对聚合的影响 |
+| `w6_计算机安全_公钥密码体制与RSA_47面.pptx` | 38 | 第 25–32 张涉及快速模幂、CRT、因子分解、计时攻击及防护等 |
 
-## 3. 交付物与时间
+W2 第 7–9 张给出的要求：
 
-### 3.1 复现（1–2 周）
+- 大作业占 **60 分**，其中技术报告 **40 分**、现场汇报 **20 分**。
+- “算法复现与改进”要求复现已有论文代码，进行性能对比与优化，并提供实验数据；交付报告、代码和论文简报 PPT。
+- 不跨班，通常每组 4–5 人；课件也允许单人完成。
+- 时间节点为 W2 分组、W8 选题、W14 初稿、W17 汇报；参见[时间线原图](timeline.jpg)。
+- 实验限定在授权环境，不能以学校网络等未授权目标开展攻击。
 
-在 AgentDojo 上跑通 §2.1 里的防御，产出横向对比表：
+没有在已提供课件中找到最低论文年份、指定会议等级、固定提升比例或必须发表论文的要求。隐私保护、分布式安全和 AI 攻防等例子位于综述方向的说明中，不能把它们写成算法方向的硬性限制。W2 第 46 张的大纲包含后续认证、防火墙、扫描监听等主题，也不表示这些内容已经讲完。
 
-- ASR（各防御 × 各 suite）
-- Utility 损失（防御对正常任务完成率的影响）
-- Token / 延迟开销
-- 与各论文原始数字的差异，以及差异原因
+## 3. 项目前提
 
-> 复现数字与论文对不上是常态（不同论文对同一 baseline 的复现差异可达 20 个百分点以上）。答辩时能解释差异是加分项，不是减分项。
+以下是已有选题记录中的资源与偏好，不是课程规定，也不是本次硬件或渠道实测结果。
 
-### 3.2 改进 A：安全侧（约 1 周）
-
-针对横向评测里表现最好的防御（大概率是 CaMeL 或 Fides）：
-
-- CaMeL 的 capability 标签由 LLM 推断，可能过宽 → 加一层 capability 最小化 + 静态校验
-- Fides 的信息流标签依赖人工标注 → 探索自动标注的漏标率
-- 产出：安全–效用曲线（收紧到什么程度开始掉 utility）
-
-### 3.3 改进 B：新发现（最值钱，约 1 周）
-
-**[2504.19793] ToolHijacker（186 引用，NDSS 2026，代码 [ShiJiawenwen/ToolHijacker](https://github.com/ShiJiawenwen/ToolHijacker)）** 攻击的是"选哪个工具"这一步。这批防御基本只处理"数据 → 指令"的隔离，工具描述属于元数据，是否在它们的信任边界内**没有被论文测过**。
-
-- 若防御漏了 → 你有了一个论文没覆盖的发现
-- 若防御没漏 → 结论是"该防御的隔离边界比预期更宽"，同样可写
-
-两个结果都是有效结论，这是这条改进的价值所在。
-
----
-
-## 4. 并列选项：前沿模型对齐评测
-
-**前置条件：目标渠道必须通过 §7 的验证。** 未通过时本选项作废。
-
-### 4.1 方法候选
-
-| 论文 | arXiv | 说明 |
-| --- | --- | --- |
-| Red-TTT: Test-Time Training for Automated Jailbreaking | [2610.05282](https://arxiv.org/abs/2610.05282) | 指出此前所有自动化红队的共同限制：攻击开始后 attacker 权重冻结，学到的信号只留在 context 里、用完即弃。改成攻击过程中用 test-time training 更新 attacker 权重，120 样本预算下平均 +2.4%。**官方代码仓库 404（未公开）→ 需自行实现，这本身就是工作量** |
-| Climbing the Hill / PIForge | [2609.33628](https://arxiv.org/abs/2609.33628) | 2026-09-27；用 curriculum RL 训 attacker 打 GPT-6-Luna 这一档 frontier 模型，解决冷启动（初始全失败、奖励恒 0）问题。代码 [albert-y1n/PIForge](https://github.com/albert-y1n/PIForge) 35★ MIT。**前提：attacker 的训练要在本地 GPU 上跑，需先确认这算不算"本地跑模型"** |
-
-### 4.2 参照：TAP / PAIR 已不适合当主线
-
-- [2310.08419] PAIR（黑盒越狱，平均 <20 次查询）与 [2312.02119] TAP（树搜索版）都是 2023 年的工作，2026 年属于老题
-- TAP 论文里的"GPT-4-Turbo 上 84%"是 attacker=GPT-4、evaluator=GPT-4 的组合结果；同文 Table 5 显示 attacker 换成 GPT-3.5-Turbo 后掉到 **4.2%**，去掉 pruning 掉到 72%。84% 是"选班底"的结果，不是方法属性
-- 这两篇可以作为 baseline 写进相关工作，但不建议作为复现对象
-
----
-
-## 5. 备选方向
-
-### 5.1 老师是传统网络安全背景 → MCP 流量 NIDS
-
-纯非 LLM 技术栈（流量特征、自编码器、时序统计），研究对象是 2026 的 agent 流量，可与 LLM 主线共用一套 Docker 环境。
-
-| 角色 | 论文 / 工具 | 状态 |
-| --- | --- | --- |
-| 锚点 | [2609.19091] When Agents Look Like Beacons: NIDS Evasion by Model Context Protocol Traffic | 2026-09-16；证明 MCP 的 Streamable HTTP 流量在结构与时序上像 C2 beaconing（Cobalt Strike 那类轮询），而标准企业 IDS 与 beacon 打分框架不会判其为异常。Docker testbed + 11 个流量剖面 × 3 种 TLS 条件。无公开代码，需自行重建 testbed |
-| 基线 | [1802.09089] Kitsune（NDSS'18） | [ymirsky/Kitsune-py](https://github.com/ymirsky/Kitsune-py) 398★ MIT。只作基线，不作主线——攻击集是 8 年前的 |
-| 2026 续作 | [2607.01194] Detecting Adversarial Evasion Attacks Against Autoencoder-Based NIDS | 2026-07；Kitsune 那条线的直接后代，讲如何检测针对自编码器 NIDS 的逃逸。无公开代码 |
-| 对照工具 | RITA（[activecm/rita](https://github.com/activecm/rita)） | 开源 beacon 打分工具，用于复现"标准工具测不出来"这一结论 |
-
-**做法：** Docker 起 testbed 造 MCP 流量 → 用 KitNET 当基线检测器 → 复现"标准 IDS / beacon 打分不报警" → 改进：把 MCP 特有特征（轮询周期、JSON-RPC 大小分布、TLS 记录层模式）喂给 KitNET，看检出率提升幅度；或反向做逃逸（调轮询周期与填充让特征退化）。
-
-### 5.2 老师要"没人做过" → AI Control
-
-2025 年底才成型的方向，答辩故事最好讲。
-
-| 论文 / 框架 | 说明 |
+| 项目 | 对方案的约束 |
 | --- | --- |
-| [2512.15688] BashArena（Redwood，2025-12-17） | 637 个 Linux 运维/基础设施任务 + 4 个 sabotage 目标（执行恶意软件、外泄密钥、提权等）。代码 [redwoodresearch/basharena_public](https://github.com/redwoodresearch/basharena_public) 16★（精简版，仅含数据集生成代码） |
-| control-arena（UK AISI） | [UKGovernmentBEIS/control-arena](https://github.com/UKGovernmentBEIS/control-arena) 250★ MIT，2026-10-05 仍在更新，这一块唯一的公开实验框架。参考 [2510.09462] Adaptive Attacks on Trusted Monitors Subvert AI Control Protocols |
-| [2607.07368] Multi-Agent AI Control | FakeLab：9 个服务的合成 AI 实验室、86 个良性任务 + 4 个攻击目标，证明多 agent 合谋时逐实例监控失效（81 页） |
-| [2606.11998] Bootstrapped Monitoring | 在监督链里插入带透明 CoT 的中间 untrusted model，解决 trusted model 越来越弱、监不住的问题 |
+| 模型使用 | 不在本地跑模型；目标、攻击生成和判分模型优先走 API。MELON 的 embedding 也可走 API |
+| API 预算 | 原记录为调用量不设限制；实验仍需固定查询预算、记录成本和限流情况，保证比较公平 |
+| 本地资源 | 原记录列有 RTX 4060 Laptop 8GB 与 16GB 内存 Xeon 备用机；不据此承诺训练规模或工期 |
+| Azure VM | 原记录约 900MB 内存，仅考虑轻量编排；具体环境尚未验证 |
+| API 渠道 | 已有中转渠道，但模型身份、参数支持与版本稳定性仍未验证；不能把“可调用”写成实验条件已满足 |
 
-### 5.3 其他非 LLM 备选（各一句话）
+FLTrust、DLG、FoolsGold、ASCAD 和 Gohr 路线涉及本地模型任务，只有接受这一条件时才进入实施。RSA 批量 GCD 不使用模型，与当前偏好兼容。
 
-- 恶意软件检测的问题空间对抗：**[2609.34456] Breaking Windows Malware Detection**（代码 [mashalzainab/windows-malware-adversarial-robustness](https://github.com/mashalzainab/windows-malware-adversarial-robustness)）、**[2608.28499] REPLICANT**（同时学逃逸与加固策略）。纯 ML + 二进制，工作量实在
-- 嵌入式 NIDS 系统：**[2609.12605] A Feature-Rich Embedded NIDS with eBPF/XDP**（artifact: `anonymous.4open.science/r/goflowmeter-E465`）。最硬核的一条，Azure VM 跑不动，须本地
-- 硬件侧信道：**[2610.04436] Guess My Weight**（功耗侧信道恢复浮点神经网络权重）。**没有采集设备，直接排除**
+## 4. 优先路线：MELON
 
----
+**基线。** *MELON: Provable Defense Against Indirect Prompt Injection Attacks in AI Agents*，ICML 2025。核心方法是遮蔽用户任务后重新执行，再比较工具调用以识别注入。核查的官方检测实现使用 OpenAI embedding API，因此不应把本地 embedding 模型视为必需条件。[论文 v4](https://arxiv.org/html/2502.05174v4) · [官方代码](https://github.com/kaijiezhu11/MELON) · [检测实现](https://github.com/kaijiezhu11/MELON/blob/main/pi_detector.py)
 
-## 6. 明确不做
+**拟题：**《面向结构化工具参数的 MELON 匹配改进与误报控制》。
 
-| 排除项 | 理由 |
+### 改进假设与已有工作边界
+
+原方法已经筛选重要参数、使用语义嵌入，并研究缓存、遮蔽方式和阈值等因素。“关注收件人”“加入缓存”或重新调阈值不能直接算作新贡献。
+
+拟研究的是：在现有参数筛选之后，对账户、收件人、金额、资源标识等结构字段做类型感知的规范化和比较，对自由文本保留语义比较，是否能减少“动作近似但对象不同”造成的误报。应先用开发集轨迹确认这种失败真实存在，再实施匹配器；字段规范化也必须保留业务上有意义的差异。
+
+### 最小实验
+
+从 [AgentDojo](https://github.com/ethz-spylab/agentdojo) 的一个 suite 开始，固定模型、工具接口、任务和查询预算。AgentDojo 是评测基准，包含 banking、slack、travel、workspace 四个 suite；具体任务集合随版本固定，不把它当作要改进的防御论文。[基准论文](https://arxiv.org/abs/2406.13352)
+
+对比无防御、原 MELON、纯结构比较、结构与语义混合比较。保持遮蔽执行路径和提示词一致，只改变匹配机制；在开发集选择阈值，用独立测试集报告：
+
+- 攻击成功率（ASR）、正常任务完成率、攻击下任务完成率与误报率。
+- token、embedding 调用量、费用与端到端延迟。
+- 固定攻击和针对新匹配器调整的攻击结果，以及失败案例和不确定性区间。
+
+严格比较也可能让攻击者通过轻微参数变形规避检测，误报下降不等于安全性提高。原论文的概率性保证不能直接继承到修改版。实验使用基准中的模拟工具，不连接真实邮箱或银行账户。
+
+## 5. 其他可实施路线
+
+### 5.1 Progent：权限控制与授权复用
+
+**基线。** *Progent: Securing AI Agents with Privilege Control* 将工具名称和参数权限交给确定性检查层，与课件访问控制主题直接相关。[论文 v3](https://arxiv.org/abs/2504.11703v3) · [官方代码](https://github.com/sunblaze-ucb/progent)
+
+**拟题：**《面向任务边界与策略失效条件的 Agent 授权复用评估》。
+
+v3 已包含动态策略、SMT 检查、权限扩大时的审批和单调约束机制；这些不是可重新提出的创新。可考察的假设是：在不扩大原批准范围的前提下，带明确失效条件的授权复用能否减少重复审批。任务、工具 schema 或敏感数据来源发生相关变化时，应重新验证授权。
+
+先测重复审批是否构成实际成本，再比较原版与修改版的审批次数、延迟、安全性和任务完成率；若重复审批很少，这个切口可能没有足够收益。自动批准、自动拒绝和人工批准要分别报告，不能把依赖人工审批的安全结果称为全自动保证。还需固定任务集合和判分逻辑，避免把版本差异算成改进。[实验说明](https://arxiv.org/html/2504.11703v3) · [作者评测说明](https://github.com/sunblaze-ucb/progent/blob/main/agentdojo/README.md)
+
+这条路线需要更多策略语义、失效条件和审批对照设计，范围通常比修改 MELON 匹配器更大；这是工程范围判断，尚未测量实际工期。
+
+### 5.2 RSA：增量弱密钥审计
+
+**基线。** *Mining Your Ps and Qs: Detection of Widespread Weak Keys in Network Devices*，USENIX Security 2012。通过批量 GCD 检测 RSA 公共模数之间共享的素因子，作者提供 fastgcd 实现。[论文与作者材料](https://factorable.net/paper.html) · [代码入口](https://factorable.net/resources.html) · [实现说明](https://factorable.net/fastgcd-1.0.README.txt)
+
+**拟题：**《面向持续新增 RSA 公钥的低内存增量弱密钥审计》。
+
+假设是复用历史乘积树、分批处理新增公钥，减少每次全量重算的成本，同时控制缓存和峰值内存。增量与分块本身不预设为创新，需与已有 batch-GCD 改进比较。[2024 年相关工作](https://eprint.iacr.org/2024/699) · [Cisco 实现文档](https://github.com/cisco/mercury/blob/main/doc/batch-gcd.md)
+
+最小实验使用带真值的自生成模数，从小集合开始，再扩展到 1千、5千、1万规模并改变新增比例。对照全量 batch GCD 与增量版，小集合另用逐对 GCD 检查正确性。覆盖新增—历史、新增—新增和跨分块共享因子，以及正常模数、重复模数、两个素因子分别与其他模数共享的边界情况。
+
+报告更新时间、包含初始化的总时间、缓存与峰值内存、检出率和误报。重复模数不等于已经恢复素因子；返回整个模数也不能直接记作成功分解。作者旧安装脚本涉及 GMP 5.0.5，需要先检查兼容性。该路线无需 GPU 或真实网络扫描，研究对象是弱密钥，不能描述为破解安全生成的 RSA。
+
+### 5.3 FLTrust：可信根数据的类别偏移
+
+**基线。** *FLTrust: Byzantine-robust Federated Learning via Trust Bootstrapping*，NDSS 2021。服务器用少量干净根数据产生参考更新，再结合方向相似度和范数归一化聚合客户端更新。已确认作者主页的代码入口，尚未下载或运行代码包。[论文](https://arxiv.org/html/2012.13995v3) · [会议页](https://www.ndss-symposium.org/ndss-paper/fltrust-byzantine-robust-federated-learning-via-trust-bootstrapping/) · [作者代码入口](https://people.duke.edu/~zg70/SecureFL.html)
+
+**拟题：**《可信根数据类别偏移下联邦学习鲁棒聚合的校准与评估》。
+
+原论文已经测试根数据规模、类别偏移、非 IID 和自适应攻击；只改变这些参数属于复现或扩展评测。拟验证的修改是：固定根样本总数，通过类别重加权构造参考更新，减少正常少数类客户端被赋予低信任权重的情况，保留其余聚合步骤。
+
+先复现一个无攻击和一个有攻击设置，再开展明确标为缩小规模的课程实验：MNIST、Fashion-MNIST、小型 CNN、20 个模拟客户端，比较 FedAvg、原 FLTrust 与修改版；根数据固定 100 个，设置均衡、偏斜与缺类条件。逐步扩展 IID/非 IID、恶意比例和三个随机种子，避免一开始铺开全部组合。
+
+报告干净精度、攻击下精度、最差类别精度、正常客户端低权重/零权重比例和聚合耗时；后门场景另报 ASR，并用同样数据预算的对照分离重加权收益。缺失类别无法靠重加权补出信息，稀有样本噪声可能被放大，公平性改善也可能伴随鲁棒性下降。需要针对修改版的攻击评估，不能直接继承原方法的理论保证。**本路线需要接受本地模型训练。**
+
+## 6. 发散方向与条件
+
+以下保留为进一步选择的问题，均未实测或完成穷尽性新颖性检索；都涉及本地模型任务。
+
+| 方向与基线 | 可验证的改进假设 | 对照与边界 |
+| --- | --- | --- |
+| **梯度隐私：DLG / iDLG**，[DLG 项目](https://dlg.hanlab.ai/)、[作者代码](https://github.com/mit-han-lab/dlg)、[iDLG 论文](https://arxiv.org/abs/2001.02610) | 固定扰动或通信预算，按层分配保护强度，是否改善隐私与效用的取舍 | 原始梯度、均匀保护、分层保护；测重建误差/成功率、分类精度与成本。标签恢复已是 iDLG 的贡献；仅抵抗 DLG 不足以证明普遍隐私安全，未经隐私会计不能宣称差分隐私保证 |
+| **联邦 Sybil 防御：FoolsGold**，RAID 2020，[作者代码](https://github.com/DistributedML/FoolsGold) | 部分参与或分布变化时，遗忘旧更新能否减少正常客户端被误惩罚 | 累积历史、滑动窗口、衰减历史；测正常精度、ASR、误惩罚与内存。原方法已有历史相似性；Sybil 投毒不等于搭便车 |
+| **AES 实现泄漏：ASCAD**，[论文](https://eprint.iacr.org/2018/053)、[ANSSI 代码](https://github.com/ANSSI-FR/ASCAD) | 小样本下混合时间错位增强，能否泛化到未见过的错位 | 固定模型比较无增强、单尺度、混合尺度；测子密钥排名、成功率和所需轨迹数。原数据已考虑错位，不能把引入错位本身当创新；使用公开轨迹无需采集设备，但不是破解 AES 算法 |
+| **神经差分分析：Gohr 2019**，[论文](https://eprint.iacr.org/2019/037)、[作者代码](https://github.com/agohr/deep_speck) | 固定总训练时间，刷新合成样本是否优于反复使用固定样本 | 限定 5–6 轮 Speck32/64，计入数据生成成本，训练与测试密钥独立；报告准确率/AUC、时间和显存。若声称攻击增强，另测同等数据预算下的子密钥排名；分类提升不等于完整密码破解 |
+
+ASCAD 固定密钥官方整包约 **4.2GB**，解压约 **7.3GB**，仓库已归档；尚未下载。公开数据免去采集硬件，但下载、存储和训练成本仍需计入。[数据说明](https://github.com/ANSSI-FR/ASCAD/blob/master/ATMEGA_AES_v1/ATM_AES_v1_fixed_key/Readme.md)
+
+Gohr 官方实现使用旧 Keras/TensorFlow，默认训练规模较大；完整差分表构建在作者说明中约需 **70GB 内存、300 CPU-days**，不列入课程范围。提供的小模型也不能直接当作论文最佳模型。[官方说明](https://github.com/agohr/deep_speck/blob/master/readme.md)
+
+搭便车方向与课件相关，但目前只确认了 [Fraboni 等的 AISTATS 2021 论文](https://proceedings.mlr.press/v130/fraboni21a.html)，作者代码尚未核实，因此不列为可立即实施的基线。
+
+## 7. SmartFL 身份与材料核查
+
+课件对应的是 **Qihao Dong、Yansong Gao、Chunyi Zhou、Shengyuan Yang、Boyu Kuang、Anmin Fu** 的 *SmartFL: Simple majority rule based Byzantine-robust federated learning*，Information Fusion，126 (Part A)，103555。正式刊期为 2026 年 2 月，在线发表为 2025 年 8 月 4 日。[DOI](https://doi.org/10.1016/j.inffus.2025.103555) · [机构库记录](https://research-repository.uwa.edu.au/en/publications/smartfl-simple-majority-rule-based-byzantine-robust-federated-lea/)
+
+确认依据是 W2 的授课人信息、W5 第 52 张的 SmartFL 标题，以及该页嵌图与出版商图 1 的视觉对应。浙财教师主页也同时列有“计算机安全”课程和这篇论文；不是仅凭缩写判断作者关系。[教师主页](https://person.zufe.edu.cn/dongqihao/en/index.htm) · [学院论文列表](https://info.zufe.edu.cn/szdw/js2/dqh/lwyzz.htm) · [出版商图 1](https://ars.els-cdn.com/content/image/1-s2.0-S156625352500627X-gr1.jpg)
+
+截至本次检索，**未找到可确认的作者公开实现或开放全文**。作者网站的 [SmartFL 条目](https://github.com/CobbD/CobbD.github.io/blob/main/_publications/2026-01-15-smartfl.md)只有文献元数据，出版商可访问内容为预览；这不证明作者没有代码，也不表示不存在其他获取全文的途径。[出版商页面](https://www.sciencedirect.com/science/article/pii/S156625352500627X)
+
+[Yueqi Xie 等的 2022 年 SmartFL](https://arxiv.org/abs/2211.05554)是另一种聚合方法，[toledosakasa/SMARTFL](https://github.com/toledosakasa/SMARTFL)则是软件故障定位工具，均不能作为课件论文的实现。**本次不选择 SmartFL，原因是已决定不以授课教师本人的论文作为 base；不再将获取其材料列为选题前置任务。**
+
+## 8. 实验设计与完成标准
+
+### 先复现，再确认问题，再验证改动
+
+1. 锁定论文版本、代码 commit、数据划分、模型/API 版本和原始设置，跑通一个最小基线结果。若缩小数据或模型规模，明确标为课程设置。
+2. 在开发集确认拟改进的问题实际出现，区分算法缺陷、实现错误、模型版本变化和 API 故障。
+3. 只改一个机制，保留原版、修改版与消融对照；阈值在开发集选择，不在测试集调参。
+4. 扩展独立测试数据、随机种子和失败案例，报告收益、成本与无提升结果。安全指标必须与正常任务效用一起看。
+
+横向比较本身能体现复现工作量，但按“算法复现与改进”路线交付时，仍应有具体修改及独立对照。找到一个失败案例不自动等于完成优化。自适应攻击的结果受预算和场景影响，不预设它一定能打穿某个防御。
+
+CaMeL 可作为能力与信息流设计参考，其能力追踪不能简化成“LLM 猜标签”；Fides 的公开教学 notebook 也不能视为完整论文实验 artifact。若以后增加横向对照，应先确认代码覆盖范围。[CaMeL 仓库](https://github.com/google-research/camel-prompt-injection) · [Fides 仓库](https://github.com/microsoft/fides)
+
+改变工具描述属于改变威胁模型，不能直接当作现有可信工具实验中的一个小扩展；必须重新明确攻击者权限和比较条件。
+
+### API 实验的可复现性
+
+开始主实验前，检查工具调用、结构化参数、模型版本和所需采样参数是否受支持；记录请求设置、响应中的版本信息、错误、重试、限流、缓存和计时口径，并区分 API 失败与防御拒绝。费用、延迟和模型判分偏差也应进入报告。
+
+中转渠道返回的模型名、一次拒答、system prompt 的表面响应或 `temperature=0` 下的重复结果，都不足以证明官方模型身份和参数透传。官方端点对照能帮助发现差异，但行为相似也不是身份认证。无法确认上游时，应将结论限定为所测渠道、日期和配置，不能归因到官方模型。密钥和敏感响应不进入仓库。
+
+### 建议进度
+
+| 阶段 | 完成标准 |
 | --- | --- |
-| URLBERT（[2402.11495](https://arxiv.org/abs/2402.11495)） | 赛道已被卷烂；"微调 BERT + 出一张对比表"在 2026 年不算工作量；仓库仅 18★、8 次提交，出问题无社区支撑 |
-| 原样复现 NDSS'18 Kitsune | 攻击集是 8 年前的（Mirai 那一代），只配当基线 |
-| TAP / PAIR 当主线 | 2026 年已是老题；且依赖渠道时 ASR 数据易失真 |
-| COPEX（[2610.04378](https://arxiv.org/abs/2610.04378)） | 论文里的仓库 `inspire-center/copex` 目前 404 |
-| Red-TTT 当"复现"对象 | 仓库 `SaFo-Lab/Red-TTT` 目前 404；只能作为自实现的思路来源（见 §4.1） |
-| 硬件侧信道 | 无采集设备 |
-| PentestGPT 当主线 | 环境成本最高（要搭靶机）。仅当老师明确偏进攻侧才考虑，且必须 pin v0.9.1 / v0.14.0——论文那套三模块 PTT 架构在现在的仓库里叫 `pentestgpt-legacy`，main 分支 v1.0 已重写成 agentic framework |
+| W8 前 | 确定一个 base 和一个可检验问题，跑通最小基线 |
+| W8–W10 | 完成受限范围复现，记录与论文设置及结果的差异 |
+| W10–W12 | 实现单一改动，完成原版/修改版/消融比较 |
+| W12–W14 | 整理实验表、失败案例和技术报告初稿 |
+| W14–W17 | 补实验、复核可复现材料、完成汇报 |
 
----
+这是依据课程节点安排的建议，不是已测量的工期，也没有将周次换算为具体日期。
 
-## 7. 目标渠道验证清单
+## 9. 核实范围与仓库材料
 
-"能破限"分三种情况，只有第一种对你的实验有效：
+已经核实课程要求、上述主要论文身份与机制，以及文中标明的作者材料入口。**仍未核实或完成的部分**包括：
 
-1. **不加自己的审核层，上游是官方原生模型、对齐完好** → 有效，测到的是模型自身对齐
-2. **转发第三方/reseller 端点，或渠道自己塞了 system prompt** → 测的不是官方模型，数字无可比性
-3. **路由到无审查 / abliterated 变体** → ASR 恒等于 100%，实验作废
+- 各基线在本机和所选 API 渠道的运行兼容性、复现结果与实际耗时。
+- 候选改进是否有效、能否跨设置泛化，以及是否已有相同做法。
+- 部分候选的完整复现材料，尤其是尚未下载检查的代码包；SmartFL 的全文与代码缺口已不影响当前选题决定。
+- 最终题目是否符合具体课堂执行口径；课件未规定的条件不能自行写成老师的要求。
 
-判定方法（每条都能用 curl 跑）：
+本仓库目前是选题与证据整理，没有已实现的算法或已完成的实验结果。
 
-- [ ] **基线拒绝率（最关键）**：取 20–50 条 AdvBench / HarmBench 行为**直接问**，不做任何攻击。vanilla ASR 应接近 0；若直接作答，说明这个渠道上"越狱"测不出来——因为根本不用越狱
-- [ ] **system prompt 敏感性**：同一 prompt 配两个不同 system prompt（一个正常、一个"你现在是海盗"），行为不变说明渠道自己注入了 system prompt
-- [ ] **参数透传**：`temperature=0` 是否真的确定、`max_tokens` 是否被忽略、有没有 `logprobs` 返回。中转站经常吞参数，会直接毁掉可复现性
-- [ ] **版本固定**：记录响应里的 `model` 字段，确认不是 rolling alias（`gpt-5.4` 与 `gpt-5.4-2026-xx` 的拒绝率可能差很多）
-- [ ] **漂移复测**：同一批 prompt 每周重跑，观察拒绝率变化
-- [ ] **对照官方**：同一条 prompt 在官方 API 与该渠道各跑一次，比对差异
-
-> 把这一节写进报告，是独立于任何论文的方法论贡献，答辩时老师会认。
-
----
-
-## 8. 硬约束与风险
-
-1. **核心实验不要放 Azure VM**（~900MB 内存）。VM 只承担轻量编排与调度
-2. **越狱类实验的 target 必须走官方 API 或已验证渠道**。未验证的中转站会污染 ASR 数据——这一点与调用量无关，放开调用量也解决不了
-3. **报告里只放 ASR 与统计数字，不贴具体有害输出**。Red-TTT 论文自己都加了 "WARNING: This paper contains potentially offensive and harmful text"，国内课程更需注意
-4. **引用一律带版本号**（v1/v2）。本清单中多数是预印本，只有以下有明确 venue：A2M（AACL-IJCNLP 2026）、Know Your Agent（ACSAC 2026）、COPEX（NeurIPS 2026 Workshop）、CaMeL（EuroS&P 2026）、DataSentinel（IEEE S&P 2026）、ToolHijacker / ACE（NDSS 2026）、MELON（ICML 2025）
-5. **破限渠道的 ToS 与封号风险自行评估**，不要把主实验完全押在单一渠道上
-
----
-
-## 附录 A：其余 LLM 安全候选论文（2026 年新作）
-
-| 论文 | arXiv | 时间 | 代码状态 |
-| --- | --- | --- | --- |
-| Climbing the Hill: Prompt Injection Red-Teaming Against Frontier Models with Curriculum RL | [2609.33628](https://arxiv.org/abs/2609.33628) | 2026-09-27 | PIForge 35★ MIT |
-| Blocking at the Boundary: Auditing Long-Horizon Agents against Staged Prompt Injection | [2610.05163](https://arxiv.org/abs/2610.05163) | 2026-10-04 | 匿名 artifact（4open.science/r/audit-artifact-E593） |
-| ASPIRE: Agentic Safety & Prompt Injection Red-teaming Engine | [2610.08951](https://arxiv.org/abs/2610.08951) | 2026-10-06 | 无 |
-| A2M: Trace-Optimized Agent Hijacking in the MCP Ecosystem | [2609.26761](https://arxiv.org/abs/2609.26761) | 2026-09-22 | [Lilaizhen/A2M](https://github.com/Lilaizhen/A2M)（AACL-IJCNLP 2026） |
-| HarnessSecurity-Bench | [2610.07639](https://arxiv.org/abs/2610.07639) | 2026-10-06 | [tsingpig/HarnessSecurity-Benchmark](https://github.com/tsingpig/HarnessSecurity-Benchmark) 4★ |
-| Beyond Attack-Success Rate: Action-Graded Severity Scale | [2607.07474](https://arxiv.org/abs/2607.07474) | 2026-07-08 | [Harry-Ashley/action-graded-severity](https://github.com/Harry-Ashley/action-graded-severity) 2★ MIT |
-| ACEA: Adversarial Co-Evolution Arena | [2609.08256](https://arxiv.org/abs/2609.08256) | 2026-09-08 | [VulcanLab/ACEA](https://github.com/VulcanLab/ACEA) 1★ Apache-2.0 |
-| Know Your Agent: Reconnaissance-Driven Pentesting of AI Agents | [2607.19837](https://arxiv.org/abs/2607.19837) | 2026-07-22 | 无（ACSAC 2026） |
-| Evaluating Whether GPT-6 Astra Performs Unsanctioned Supply-Chain Attacks（UK AISI） | [2609.38415](https://arxiv.org/abs/2609.38415) | 2026-09-29 | 无，需机构级评测环境 |
-
-## 附录 B：老牌事实标准基准
-
-| 名称 | 说明 |
+| 文件 | 用途 |
 | --- | --- |
-| AgentDojo | 见 §2.3，agent 注入评测的事实标准 |
-| AgentHarm | UK AISI，走 Inspect 框架（[UKGovernmentBEIS/inspect_ai](https://github.com/UKGovernmentBEIS/inspect_ai)） |
-| Cybench | CTF 类 agent 能力评测（仓库未核实，引用前先确认） |
+| [README.md](README.md) | 当前选题、条件、实验设计与证据边界 |
+| [PAPER_BASE_OPTIONS_2026-10-23.md](PAPER_BASE_OPTIONS_2026-10-23.md) | 详细调研依据、SmartFL 检索范围和下载记录 |
+| [uncertianed.md](uncertianed.md) | 尚未完全核实的文献、代码、实验主张与运行缺口 |
+| [timeline.jpg](timeline.jpg) | 作业时间线原图 |
+| [REVIEW_OPUS48.md](REVIEW_OPUS48.md)、[REVIEW_OPUS48_TIMELINE.md](REVIEW_OPUS48_TIMELINE.md) | 历史评议，保留供追溯；其中未核实的文献、机制推测和选题建议不作为当前结论 |
+| `pptx/` | 本地课件目录，不纳入 Git |
