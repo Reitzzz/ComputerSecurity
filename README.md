@@ -12,9 +12,9 @@
 
 ## Willow 源码
 
-- 官方仓库：[google/secure-aggregation](https://github.com/google/secure-aggregation)。
-- 本地仓库：[willow](willow/README.md)，协议代码位于 `willow/willow/`，共享组件位于 `willow/shell_wrapper/` 等目录。
-- 2026-11-04 浅克隆，提交为 `fef1e99f91617268189c56c2373fc2968c2b4d44`，与调研笔记的源码基线一致；只包含默认分支最近一次提交，不含完整历史。
-- `willow/` 保留独立 `.git`，由本仓库忽略，不是 Git submodule；源码改动在该目录内单独管理。
+- 官方仓库：[google/secure-aggregation](https://github.com/google/secure-aggregation)，Apache-2.0。
+- 源码已并入本仓库：[willow/](willow/README.md)，协议代码位于 `willow/willow/`，共享组件位于 `willow/shell_wrapper/` 等目录。
+- 基线为上游 `fef1e99f91617268189c56c2373fc2968c2b4d44`（2026-11-04 浅克隆所得默认分支最新提交），与调研笔记的源码基线一致。
+- 已移除上游 `.git`，不保留上游历史；复现与优化改动直接提交在本仓库。
 
-下载记录：源码 Git 对象包 295,627 字节（约 288.70 KiB），保存在 `willow/.git/objects/pack/`，源码检出到 `willow/`。首次连接失败未留下源码，获准联网重试后克隆成功；未下载或安装构建依赖。
+下载记录：源码 Git 对象包 295,627 字节（约 288.70 KiB），已检出到 `willow/`。首次连接失败未留下源码，获准联网重试后克隆成功；未下载或安装构建依赖。

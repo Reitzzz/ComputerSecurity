@@ -1,0 +1,144 @@
+// Copyright 2025 Google LLC
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package secure_aggregation.willow;
+
+import "google/protobuf/timestamp.proto";
+
+option java_multiple_files = true;
+option java_outer_classname = "DecryptorProto";
+
+message GenerateKeyRequest {
+  // The key ID to use for the generated key. If the key with the given ID
+  // already exists, it will be returned instead.
+  bytes key_id = 1;
+
+  // A permanent session_tag that is shared across all keys mapped to the same
+  // logical recurring task. To avoid race condition in a potentially costly,
+  // key generation operation, only one key per session tag can be generated at
+  // a time.
+  string session_tag = 2;
+
+  // The timestamp (without timezone information) that indicates when the key
+  // server innitiated the key generation. This is used to distinguish keys in
+  // the same series and it is verified to be monotonically increasing. Rolling
+  // back the clock will be rejected.
+  google.protobuf.Timestamp created_timestamp = 3;
+
+  // The timestamp (without timezone information) that indicates when the key
+  // expires. Keys that have expired will not be returned by ListKeys or be
+  // usable for decryption.
+  google.protobuf.Timestamp expiration_timestamp = 4;
+}
+
+message GenerateKeyResponse {
+  // The serialized bytes of the public key.
+  bytes public_key = 1;
+
+  // The key_id of the generated key.
+  bytes key_id = 2;
+}
+
+message DecryptRequest {
+  // The serialized bytes of the message to decrypt.
+  bytes decryption_request = 1;
+
+  // The serialized bytes of the public key as returned by GenerateKey.
+  bytes public_key = 2 [deprecated = true];
+
+  // The key ID of the public key that was used in the GenerateKey call. Each
+  // key can only be used once and will be marked as consumed after successful
+  // decryption use.
+  bytes key_id = 3;
+
+  // Session tag associated with the key. It is used for diagnostic purposes
+  // and must match the session tag associated with the key on the Decryptor
+  // side.
+  string session_tag = 4;
+
+  // The current timestamp (without timezone information). Rolling back the
+  // clock will be rejected. The timestamp will also be used for key expiration.
+  // NOTE: not enforced yet until all upstream callers are updated. A blank
+  // timestamp will be allowed for now.
+  google.protobuf.Timestamp current_timestamp = 5;
+}
+
+message DecryptResponse {
+  // The serialized bytes of the message decrypted.
+  bytes decryption_response = 1 [ctype = CORD];
+}
+
+message ListKeysRequest {
+  // Session tag (i.e. the fully qualified name of the customer Brella upload
+  // task) associated with the keys that will be returned in the response.
+  // If empty or if no keys match the session tag, the response will be empty.
+  string session_tag = 1;
+
+  // The current timestamp (without timezone information). Rolling back the
+  // clock will be rejected and used for key expiration. NOTE: not enforced yet
+  // until all upstream callers are updated. A blank timestamp will be allowed
+  // for now.
+  google.protobuf.Timestamp current_timestamp = 2;
+}
+
+message ListKeysResponse {
+  // All keys matching the session tag that haven't been consumed and
+  // haven't expired. Sorted from oldest to newest.
+  repeated bytes public_keys = 1;
+}
+
+// Error status.
+message Status {
+  // The error code.
+  int32 code = 1;
+
+  // The error message.
+  string message = 2;
+}
+
+// DecryptorRequest and DecryptorResponse combine individual request and
+// response messages above, and are used by the replicated implementation of the
+// Decryptor.
+message DecryptorRequest {
+  oneof msg {
+    // Creates a new key pair for encrypting messages with asymmetric
+    // encryption.
+    GenerateKeyRequest generate_key = 1;
+
+    // Decrypts a message encrypted with a generated public key.
+    DecryptRequest decrypt = 2;
+
+    // Lists all keys matching the given tag that haven't been consumed and
+    // haven't expired.
+    ListKeysRequest list_keys = 3;
+  }
+}
+
+message DecryptorResponse {
+  oneof msg {
+    // Response for GenerateKeyRequest.
+    GenerateKeyResponse generate_key = 1;
+
+    // Response for DecryptRequest.
+    DecryptResponse decrypt = 2;
+
+    // Response for ListKeysRequest.
+    ListKeysResponse list_keys = 4;
+
+    // Error status shared among requests.
+    Status error = 3;
+  }
+}
