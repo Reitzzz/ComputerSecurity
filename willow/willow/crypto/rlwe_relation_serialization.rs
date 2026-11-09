@@ -23,14 +23,14 @@ use zk_rlwe_relation::RlweRelationProof;
 
 pub fn rlwe_relation_proof_to_proto(proof: &RlweRelationProof) -> RlweRelationProofProto {
     proto!(RlweRelationProofProto {
-        comm_rev: proof.comm_rev.to_bytes().to_vec(),
-        comm_wrho: proof.comm_wrho.to_bytes().to_vec(),
-        comm_y_r: proof.comm_y_r.to_bytes().to_vec(),
-        comm_y_e: proof.comm_y_e.to_bytes().to_vec(),
-        comm_y_vw: proof.comm_y_vw.to_bytes().to_vec(),
-        z_r: proof.z_r.iter().map(|s| s.as_bytes().to_vec()),
-        z_e: proof.z_e.iter().map(|s| s.as_bytes().to_vec()),
-        z_vw: proof.z_vw.iter().map(|s| s.as_bytes().to_vec()),
+        comm_rev: proof.comm_rev.as_bytes().as_slice(),
+        comm_wrho: proof.comm_wrho.as_bytes().as_slice(),
+        comm_y_r: proof.comm_y_r.as_bytes().as_slice(),
+        comm_y_e: proof.comm_y_e.as_bytes().as_slice(),
+        comm_y_vw: proof.comm_y_vw.as_bytes().as_slice(),
+        z_r: proof.z_r.iter().map(|s| s.as_bytes().as_slice()),
+        z_e: proof.z_e.iter().map(|s| s.as_bytes().as_slice()),
+        z_vw: proof.z_vw.iter().map(|s| s.as_bytes().as_slice()),
         lip_proof: linear_inner_product_proof_to_proto(&proof.lip_proof),
     })
 }

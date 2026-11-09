@@ -23,10 +23,10 @@ pub fn linear_inner_product_proof_to_proto(
     proof: &LinearInnerProductProof,
 ) -> LinearInnerProductProofProto {
     proto!(LinearInnerProductProofProto {
-        a: proof.a_.iter().map(|s| s.as_bytes().to_vec()),
-        delta: proof.delta_.as_bytes().to_vec(),
-        c: proof.c_.as_bytes().to_vec(),
-        r: proof.R.to_bytes().to_vec(),
+        a: proof.a_.iter().map(|s| s.as_bytes().as_slice()),
+        delta: proof.delta_.as_bytes().as_slice(),
+        c: proof.c_.as_bytes().as_slice(),
+        r: proof.R.as_bytes().as_slice(),
     })
 }
 
