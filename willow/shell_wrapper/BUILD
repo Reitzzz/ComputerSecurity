@@ -93,6 +93,7 @@ rust_library(
 
 rust_cxx_bridge(
     name = "shell_types_cxx",
+    linkstatic = False,
     src = "shell_types.rs",
     deps = [
         ":shell_types",
@@ -154,6 +155,7 @@ rust_library(
 
 rust_cxx_bridge(
     name = "shell_serialization_cxx",
+    linkstatic = False,
     src = "shell_serialization.rs",
     deps = [
         ":shell_serialization",
@@ -178,6 +180,7 @@ cc_library(
 # KAHE
 rust_cxx_bridge(
     name = "kahe_cxx",
+    linkstatic = False,
     src = "kahe.rs",
     deps = [
         ":kahe",
@@ -302,6 +305,7 @@ cc_library(
 
 rust_cxx_bridge(
     name = "ahe_cxx",
+    linkstatic = False,
     src = "ahe.rs",
     deps = [
         ":ahe",
@@ -378,6 +382,7 @@ cc_library(
 
 rust_cxx_bridge(
     name = "single_thread_hkdf_cxx",
+    linkstatic = False,
     src = "single_thread_hkdf.rs",
     deps = [
         ":shell_types_cc",
