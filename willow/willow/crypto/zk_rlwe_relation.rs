@@ -346,12 +346,8 @@ pub fn try_matrices_and_compute_z(
     for j in 0..128 {
         let mut u = 0i128;
         for i in 0..n {
-            if R1[i] & (1u128 << j) != 0 {
-                u += v[i];
-            }
-            if R2[i] & (1u128 << j) != 0 {
-                u -= v[i];
-            }
+            u += v[i] & -(((R1[i] >> j) & 1) as i128);
+            u -= v[i] & -(((R2[i] >> j) & 1) as i128);
         }
         z[j] = u + y[j];
         if u.abs() > half_loose_bound / 128 || z[j].abs() > half_loose_bound {
@@ -375,8 +371,6 @@ pub fn flatten_challenge_matrix(
         return Err(status::failed_precondition("R1 and R2 have different lengths"));
     }
 
-    let mut Rplus = vec![0u128; n];
-    let mut Rminus = vec![0u128; n];
     let mut Rscalar = vec![Scalar::from(0u64); n];
 
     let mut psi = [0u128; 128];
@@ -388,16 +382,26 @@ pub fn flatten_challenge_matrix(
         psi[j] = u128::from_le_bytes(buf) >> 7;
         psi_scalar[j] = Scalar::from(psi[j]);
     }
-    for i in 0..n {
-        for j in 0..128 {
-            if R1[i] & (1u128 << j) != 0 {
-                Rplus[i] += psi[j];
-            }
-            if R2[i] & (1u128 << j) != 0 {
-                Rminus[i] += psi[j];
-            }
+    // Both the table entries and indices are public transcript challenges.
+    let mut sums = [[0u128; 16]; 32];
+    for (group, table) in sums.iter_mut().enumerate() {
+        for mask in 1usize..16 {
+            let bit = mask.trailing_zeros() as usize;
+            table[mask] = table[mask & (mask - 1)] + psi[4 * group + bit];
         }
-        Rscalar[i] = Scalar::from(Rplus[i]) - Scalar::from(Rminus[i]);
+    }
+    for i in 0..n {
+        let mut plus = 0u128;
+        let mut minus = 0u128;
+        let mut first = R1[i];
+        let mut second = R2[i];
+        for table in &sums {
+            plus += table[(first & 15) as usize];
+            minus += table[(second & 15) as usize];
+            first >>= 4;
+            second >>= 4;
+        }
+        Rscalar[i] = Scalar::from(plus) - Scalar::from(minus);
     }
 
     Ok((Rscalar, psi_scalar))
@@ -1016,6 +1020,78 @@ mod tests {
     use sha3::Sha3_512;
     use shell_types::read_small_rns_polynomial_from_buffer;
     use single_thread_hkdf::generate_seed;
+
+    #[test]
+    fn test_range_product_public_bits_match_signed_dot_products() {
+        let mut transcript = MerlinTranscript::new(b"range-product-differential");
+        let mut first = vec![0, u128::MAX];
+        first.extend((0..128).map(|bit| 1u128 << bit));
+        first.extend(generate_challenge_matrix(&mut transcript, b"columns", 259));
+        let second: Vec<_> = first.iter().rev().copied().collect();
+        let witness: Vec<_> = (0..first.len()).map(|i| (i as i128 % 17) - 8).collect();
+        let mask: Vec<_> = (0..128).map(|i| i - 64).collect();
+        let expected: Vec<_> = (0..128)
+            .map(|bit| {
+                let mut value = mask[bit];
+                for i in 0..witness.len() {
+                    if first[i] & (1u128 << bit) != 0 {
+                        value += witness[i];
+                    }
+                    if second[i] & (1u128 << bit) != 0 {
+                        value -= witness[i];
+                    }
+                }
+                value
+            })
+            .collect();
+        let actual = try_matrices_and_compute_z(&witness, &first, &second, &mask, 1 << 30).unwrap();
+        assert_eq!(actual, expected);
+    }
+
+    #[test]
+    fn test_flatten_challenge_matrix_preserves_columns_and_transcript() {
+        let mut first = vec![0, u128::MAX, 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa];
+        first.extend((0..128).map(|bit| 1u128 << bit));
+        let mut transcript = MerlinTranscript::new(b"flatten-differential");
+        first.extend(generate_challenge_matrix(&mut transcript, b"columns", 4096));
+        let second: Vec<_> = first.iter().rev().copied().collect();
+        let mut expected_transcript = transcript.clone();
+        let mut challenges = Vec::new();
+        for _ in 0..128 {
+            let mut bytes = [0; 16];
+            expected_transcript.challenge_bytes(b"flatten", &mut bytes);
+            challenges.push(Scalar::from(u128::from_le_bytes(bytes) >> 7));
+        }
+        let expected: Vec<Scalar> = first
+            .iter()
+            .zip(&second)
+            .map(|(first, second)| {
+                challenges
+                    .iter()
+                    .enumerate()
+                    .map(|(bit, value)| {
+                        let plus = Scalar::from(((first >> bit) & 1) as u64);
+                        let minus = Scalar::from(((second >> bit) & 1) as u64);
+                        (plus - minus) * value
+                    })
+                    .sum()
+            })
+            .collect();
+        let (actual, actual_challenges) =
+            flatten_challenge_matrix(&mut transcript, first, second, b"flatten").unwrap();
+        assert_eq!(actual, expected);
+        assert_eq!(actual_challenges, challenges);
+        let mut actual_next = [0; 32];
+        let mut expected_next = [0; 32];
+        transcript.challenge_bytes(b"next", &mut actual_next);
+        expected_transcript.challenge_bytes(b"next", &mut expected_next);
+        assert_eq!(actual_next, expected_next);
+        assert!(flatten_challenge_matrix(&mut transcript, vec![0], vec![], b"flatten").is_err());
+        assert!(flatten_challenge_matrix(&mut transcript, vec![], vec![], b"flatten")
+            .unwrap()
+            .0
+            .is_empty());
+    }
 
     #[test]
     fn test_multiply_and_divide_small() -> googletest::Result<()> {
