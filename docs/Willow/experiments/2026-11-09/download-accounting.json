@@ -1,0 +1,17 @@
+{
+  "timestamp_utc": "2026-11-09T09:13:27.380635+00:00",
+  "vmdk_path": "F:\\WillowBuild\\willow-build.vmdk",
+  "vmdk_file_bytes": 4001562624,
+  "build_fs_used_bytes": 3236974592,
+  "build_fs_initial_used_bytes": 1769472,
+  "bazel_download_bytes": 64058427,
+  "repository_cache_payload_bytes": 287279162,
+  "rustfmt_download_bytes": 2525904,
+  "apt_payload_estimate_bytes": 71944406,
+  "dalek_source_and_license_bytes": 18768,
+  "duplicate_archives": [
+    "boringssl-0.20251002.0.tar.gz",
+    "rules_python-1.9.0.tar.gz"
+  ],
+  "known_download_payload_estimate_bytes": 425826667
+}

@@ -1,0 +1,42 @@
+["/mnt/willow-build/bin/bazel", "--output_user_root=/mnt/willow-build/bazel", "--host_jvm_args=-Xmx1024m", "test", "-c", "opt", "--jobs=2", "--local_resources=memory=2048", "--repository_cache=/mnt/willow-build/repository-cache", "--distdir=/mnt/willow-build/downloads", "--define=willow_proof=linear", "--test_output=errors", "//willow/crypto:zk_rlwe_relation_test", "//willow/crypto:shell_vahe_test", "//willow/api:secure_session_test", "//willow/tests:e2e_shell", "//willow/benches:run_shell_benchmark"]
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build option --define has changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: 5 targets (4 packages loaded, 0 targets configured)
+Analyzing: 5 targets (4 packages loaded, 0 targets configured)
+
+Analyzing: 5 targets (153 packages loaded, 3022 targets configured)
+
+Analyzing: 5 targets (264 packages loaded, 7550 targets configured)
+
+Analyzing: 5 targets (348 packages loaded, 12386 targets configured)
+[1 / 1] no actions running
+INFO: Analyzed 5 targets (348 packages loaded, 12386 targets configured).
+[2,857 / 2,945] Compiling Rust rlib kahe (1 file); 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,933 / 2,945] Compiling Rust rlib zk_linear_innerproduct (2 files); 0s processwrapper-sandbox
+[2,935 / 2,945] Compiling Rust bin zk_rlwe_relation_test (1 file); 0s processwrapper-sandbox ... (2 actions running)
+[2,937 / 2,945] Compiling Rust bin zk_rlwe_relation_test (1 file); 1s processwrapper-sandbox ... (2 actions running)
+[2,940 / 2,946] 1 / 4 tests; Compiling Rust bin secure_session_test (1 file); 0s processwrapper-sandbox ... (2 actions running)
+[2,941 / 2,946] 1 / 4 tests; Compiling Rust bin secure_session_test (1 file); 2s processwrapper-sandbox ... (2 actions running)
+[2,942 / 2,947] 1 / 4 tests; Compiling Rust rlib shell_benchmarks (1 file); 2s processwrapper-sandbox ... (2 actions running)
+[2,943 / 2,947] 1 / 4 tests; Compiling Rust bin shell_vahe_test (1 file); 1s processwrapper-sandbox ... (2 actions running)
+[2,944 / 2,948] 1 / 4 tests; Compiling Rust bin e2e_shell (1 file); 1s processwrapper-sandbox ... (2 actions running)
+[2,946 / 2,949] 1 / 4 tests; Testing //willow/api:secure_session_test; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,946 / 2,949] 1 / 4 tests; Testing //willow/api:secure_session_test; 2s processwrapper-sandbox ... (2 actions running)
+[2,946 / 2,949] 1 / 4 tests; Testing //willow/api:secure_session_test; 7s processwrapper-sandbox ... (2 actions running)
+[2,947 / 2,949] 2 / 4 tests; Testing //willow/crypto:shell_vahe_test; 7s processwrapper-sandbox ... (2 actions running)
+[2,947 / 2,949] 2 / 4 tests; Testing //willow/crypto:shell_vahe_test; 9s processwrapper-sandbox ... (2 actions running)
+[2,948 / 2,949] 3 / 4 tests; Testing //willow/tests:e2e_shell; 5s processwrapper-sandbox
+[2,948 / 2,949] 3 / 4 tests; Testing //willow/tests:e2e_shell; 13s processwrapper-sandbox
+INFO: Found 1 target and 4 test targets...
+INFO: Elapsed time: 35.867s, Critical Path: 19.74s
+INFO: 35 processes: 2955 action cache hit, 37 processwrapper-sandbox.
+INFO: Build completed successfully, 35 total actions
+//willow/api:secure_session_test                                         PASSED in 7.0s
+//willow/crypto:shell_vahe_test                                          PASSED in 9.7s
+//willow/crypto:zk_rlwe_relation_test                                    PASSED in 0.5s
+//willow/tests:e2e_shell                                                 PASSED in 13.8s
+
+Executed 4 out of 4 tests: 4 tests pass.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.

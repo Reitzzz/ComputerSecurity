@@ -1,0 +1,7 @@
+{
+  "file": "willow/crypto/compact_ip.rs",
+  "condition": "proof.left.len() != rounds",
+  "mutated_condition": "proof.left.len() == rounds",
+  "mutant_exit": 3,
+  "restored_sha256": "aa4f83a04d1987ded97457a52145ebc32816204e0ded029e194eeda341419eee"
+}

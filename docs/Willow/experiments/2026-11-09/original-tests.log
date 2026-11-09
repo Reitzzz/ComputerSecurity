@@ -1,0 +1,1990 @@
+Computing main repo mapping: 
+WARNING: For repository 'rules_cc', the root module requires module version rules_cc@0.2.16, but got rules_cc@0.2.17 in the resolved dependency graph. Please update the version in your MODULE.bazel or set --check_direct_dependencies=off
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 7 targets (0 packages loaded, 0 targets configured)
+Analyzing: 7 targets (0 packages loaded, 0 targets configured)
+
+Analyzing: 7 targets (32 packages loaded, 316 targets configured)
+
+Analyzing: 7 targets (39 packages loaded, 1872 targets configured)
+
+Analyzing: 7 targets (47 packages loaded, 2083 targets configured)
+
+Analyzing: 7 targets (57 packages loaded, 2732 targets configured)
+
+Analyzing: 7 targets (83 packages loaded, 3391 targets configured)
+
+Analyzing: 7 targets (88 packages loaded, 3657 targets configured)
+
+Analyzing: 7 targets (96 packages loaded, 3875 targets configured)
+
+Analyzing: 7 targets (109 packages loaded, 4597 targets configured)
+
+Analyzing: 7 targets (113 packages loaded, 4733 targets configured)
+
+Analyzing: 7 targets (127 packages loaded, 5075 targets configured)
+
+Analyzing: 7 targets (134 packages loaded, 5211 targets configured)
+
+Analyzing: 7 targets (139 packages loaded, 5417 targets configured)
+
+Analyzing: 7 targets (146 packages loaded, 5632 targets configured)
+
+Analyzing: 7 targets (153 packages loaded, 6061 targets configured)
+
+Analyzing: 7 targets (160 packages loaded, 6285 targets configured)
+
+Analyzing: 7 targets (170 packages loaded, 6839 targets configured)
+[1 / 1] no actions running
+INFO: Analyzed 7 targets (170 packages loaded, 6839 targets configured).
+[713 / 2,907] [Prepa] Creating symlink external/rules_rust++rust+rust_linux_x86_64__x86_64-unknown-linux-gnu__stable_tools/rust_toolchain/lib/rustlib/x86_64-unknown-linux-gnu/lib/libobject-07d1981fc698c677.rlib
+[1,013 / 2,907] Compiling Rust (without process_wrapper) rlib tinyjson (4 files) [for tool]; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,016 / 2,907] Compiling Rust (without process_wrapper) bin process_wrapper (6 files) [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[1,028 / 2,907] Compiling absl/crc/internal/crc.cc; 0s processwrapper-sandbox
+[1,034 / 2,907] Compiling absl/crc/internal/crc_x86_arm_combined.cc; 0s processwrapper-sandbox ... (2 actions running)
+[1,039 / 2,907] Compiling Rust bin runner (1 file) [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,126 / 2,912] Compiling absl/debugging/internal/address_is_readable.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,194 / 2,925] Compiling absl/time/internal/cctz/src/time_zone_info.cc [for tool]; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,199 / 2,925] Compiling absl/time/internal/cctz/src/time_zone_libc.cc [for tool]; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,207 / 2,925] Compiling absl/time/internal/cctz/src/civil_time_detail.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,212 / 2,925] Compiling absl/time/internal/cctz/src/time_zone_if.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,222 / 2,925] Compiling absl/time/internal/cctz/src/time_zone_info.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,232 / 2,925] Compiling absl/log/internal/structured_proto.cc [for tool]; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,239 / 2,925] Compiling absl/debugging/internal/borrowed_fixup_buffer.cc [for tool]; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,242 / 2,925] Compiling absl/debugging/internal/demangle.cc [for tool]; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,246 / 2,925] Compiling absl/crc/internal/crc.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,252 / 2,925] Compiling absl/time/clock.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,256 / 2,925] Compiling absl/crc/internal/crc_cord_state.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,260 / 2,925] Compiling absl/crc/internal/crc_memcpy_fallback.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,264 / 2,925] Compiling absl/crc/internal/crc_non_temporal_memcpy.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,267 / 2,925] Compiling absl/log/internal/log_message.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,270 / 2,925] Compiling absl/log/internal/log_sink_set.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,271 / 2,925] Compiling absl/strings/internal/str_format/float_conversion.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[1,274 / 2,925] Compiling src/google/protobuf/stubs/common.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,279 / 2,925] Compiling absl/strings/internal/memutil.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,284 / 2,925] Compiling absl/strings/numbers.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,285 / 2,925] Compiling src/google/protobuf/io/coded_stream.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[1,289 / 2,925] Compiling src/google/protobuf/io/zero_copy_stream.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,291 / 2,925] Compiling src/google/protobuf/io/zero_copy_stream_impl.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,295 / 2,925] Compiling src/google/protobuf/io/zero_copy_stream_impl_lite.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,300 / 2,925] Compiling src/google/protobuf/any_lite.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,301 / 2,925] Compiling src/google/protobuf/any_lite.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[1,304 / 2,925] Compiling src/google/protobuf/arenastring.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/arenastring.cc [for tool]:
+external/protobuf+/src/google/protobuf/arenastring.cc:60:6: warning: 'Lock' is deprecated [-Wdeprecated-declarations]
+   60 |   mu.Lock();
+      |      ^
+external/abseil-cpp+/absl/synchronization/mutex.h:181:3: note: 'Lock' has been explicitly marked deprecated here
+  181 |   ABSL_DEPRECATE_AND_INLINE()
+      |   ^
+external/abseil-cpp+/absl/base/macros.h:229:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
+  229 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
+      |                                       ^
+external/protobuf+/src/google/protobuf/arenastring.cc:68:6: warning: 'Unlock' is deprecated [-Wdeprecated-declarations]
+   68 |   mu.Unlock();
+      |      ^
+external/abseil-cpp+/absl/synchronization/mutex.h:190:3: note: 'Unlock' has been explicitly marked deprecated here
+  190 |   ABSL_DEPRECATE_AND_INLINE()
+      |   ^
+external/abseil-cpp+/absl/base/macros.h:229:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
+  229 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
+      |                                       ^
+2 warnings generated.
+[1,308 / 2,925] Compiling absl/debugging/internal/borrowed_fixup_buffer.cc; 0s processwrapper-sandbox ... (2 actions running)
+[1,313 / 2,925] Compiling src/google/protobuf/extension_set.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[1,317 / 2,925] Compiling src/google/protobuf/extension_set.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[1,320 / 2,925] Compiling src/google/protobuf/generated_enum_util.cc [for tool]; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,321 / 2,925] Compiling absl/strings/internal/str_format/float_conversion.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[1,324 / 2,925] Compiling src/google/protobuf/generated_message_tctable_lite.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[1,325 / 2,925] Compiling src/google/protobuf/generated_message_tctable_lite.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[1,327 / 2,925] Compiling src/google/protobuf/generated_message_tctable_lite.cc [for tool]; 3s processwrapper-sandbox ... (2 actions running)
+[1,333 / 2,925] Compiling src/google/protobuf/generated_message_util.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,336 / 2,925] Compiling src/google/protobuf/generated_message_util.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[1,339 / 2,925] Compiling absl/synchronization/notification.cc; 0s processwrapper-sandbox ... (2 actions running)
+[1,342 / 2,925] Compiling absl/log/internal/vlog_config.cc; 0s processwrapper-sandbox ... (2 actions running)
+[1,344 / 2,925] Compiling src/google/protobuf/inlined_string_field.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[1,347 / 2,925] Compiling absl/log/internal/log_message.cc; 0s processwrapper-sandbox ... (2 actions running)
+[1,351 / 2,925] Compiling src/google/protobuf/map.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[1,352 / 2,925] Compiling src/google/protobuf/stubs/common.cc; 1s processwrapper-sandbox ... (2 actions running)
+[1,356 / 2,925] Compiling src/google/protobuf/message_lite.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/message_lite.cc [for tool]:
+external/protobuf+/src/google/protobuf/message_lite.cc:794:19: warning: 'MutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+  794 |   absl::MutexLock lock(&shutdown_data->mutex);
+      |                   ^
+external/abseil-cpp+/absl/synchronization/mutex.h:620:5: note: 'MutexLock' has been explicitly marked deprecated here
+  620 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+1 warning generated.
+[1,361 / 2,925] Compiling src/google/protobuf/parse_context.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,362 / 2,925] Compiling src/google/protobuf/parse_context.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[1,365 / 2,925] Compiling src/google/protobuf/repeated_field.cc [for tool]; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,367 / 2,925] Compiling src/google/protobuf/repeated_ptr_field.cc [for tool]; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,369 / 2,925] Compiling src/google/protobuf/io/zero_copy_sink.cc [for tool]; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,371 / 2,925] Compiling src/google/protobuf/any_lite.cc; 1s processwrapper-sandbox ... (2 actions running)
+[1,372 / 2,925] Compiling src/google/protobuf/io/printer.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/arenastring.cc:
+external/protobuf+/src/google/protobuf/arenastring.cc:60:6: warning: 'Lock' is deprecated [-Wdeprecated-declarations]
+   60 |   mu.Lock();
+      |      ^
+external/abseil-cpp+/absl/synchronization/mutex.h:181:3: note: 'Lock' has been explicitly marked deprecated here
+  181 |   ABSL_DEPRECATE_AND_INLINE()
+      |   ^
+external/abseil-cpp+/absl/base/macros.h:229:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
+  229 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
+      |                                       ^
+external/protobuf+/src/google/protobuf/arenastring.cc:68:6: warning: 'Unlock' is deprecated [-Wdeprecated-declarations]
+   68 |   mu.Unlock();
+      |      ^
+external/abseil-cpp+/absl/synchronization/mutex.h:190:3: note: 'Unlock' has been explicitly marked deprecated here
+  190 |   ABSL_DEPRECATE_AND_INLINE()
+      |   ^
+external/abseil-cpp+/absl/base/macros.h:229:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
+  229 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
+      |                                       ^
+2 warnings generated.
+[1,375 / 2,925] Compiling src/google/protobuf/extension_set.cc; 0s processwrapper-sandbox ... (2 actions running)
+[1,376 / 2,925] Compiling src/google/protobuf/extension_set.cc; 1s processwrapper-sandbox ... (2 actions running)
+[1,377 / 2,925] Compiling src/google/protobuf/extension_set.cc; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[1,379 / 2,925] Compiling src/google/protobuf/generated_enum_util.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,380 / 2,925] Compiling src/google/protobuf/descriptor.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[1,381 / 2,925] Compiling src/google/protobuf/descriptor.cc [for tool]; 4s processwrapper-sandbox ... (2 actions, 1 running)
+[1,381 / 2,925] Compiling src/google/protobuf/descriptor.cc [for tool]; 6s processwrapper-sandbox ... (2 actions running)
+[1,382 / 2,925] Compiling src/google/protobuf/descriptor.cc [for tool]; 7s processwrapper-sandbox ... (2 actions running)
+[1,383 / 2,925] Compiling src/google/protobuf/descriptor.cc [for tool]; 8s processwrapper-sandbox ... (2 actions running)
+[1,384 / 2,925] Compiling src/google/protobuf/descriptor.cc [for tool]; 9s processwrapper-sandbox ... (2 actions, 1 running)
+[1,384 / 2,925] Compiling src/google/protobuf/descriptor.cc [for tool]; 11s processwrapper-sandbox ... (2 actions running)
+[1,385 / 2,925] Compiling src/google/protobuf/descriptor.cc [for tool]; 12s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/message_lite.cc:
+external/protobuf+/src/google/protobuf/message_lite.cc:794:19: warning: 'MutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+  794 |   absl::MutexLock lock(&shutdown_data->mutex);
+      |                   ^
+external/abseil-cpp+/absl/synchronization/mutex.h:620:5: note: 'MutexLock' has been explicitly marked deprecated here
+  620 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+1 warning generated.
+[1,386 / 2,925] Compiling src/google/protobuf/descriptor.cc [for tool]; 13s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: From Compiling src/google/protobuf/descriptor.cc [for tool]:
+external/protobuf+/src/google/protobuf/descriptor.cc:1984:27: warning: 'ReaderMutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+ 1984 |     absl::ReaderMutexLock lock(pool->mutex_);
+      |                           ^
+external/abseil-cpp+/absl/synchronization/mutex.h:663:5: note: 'ReaderMutexLock' has been explicitly marked deprecated here
+  663 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+external/protobuf+/src/google/protobuf/descriptor.cc:2141:27: warning: 'ReaderMutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+ 2141 |     absl::ReaderMutexLock l(&unknown_enum_values_mu_);
+      |                           ^
+external/abseil-cpp+/absl/synchronization/mutex.h:663:5: note: 'ReaderMutexLock' has been explicitly marked deprecated here
+  663 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+external/protobuf+/src/google/protobuf/descriptor.cc:2150:27: warning: 'WriterMutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+ 2150 |     absl::WriterMutexLock l(&unknown_enum_values_mu_);
+      |                           ^
+external/abseil-cpp+/absl/synchronization/mutex.h:703:5: note: 'WriterMutexLock' has been explicitly marked deprecated here
+  703 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+external/protobuf+/src/google/protobuf/descriptor.cc:2649:27: warning: 'ReaderMutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+ 2649 |     absl::ReaderMutexLock lock(mutex_);
+      |                           ^
+external/abseil-cpp+/absl/synchronization/mutex.h:663:5: note: 'ReaderMutexLock' has been explicitly marked deprecated here
+  663 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+external/protobuf+/src/google/protobuf/descriptor.cc:3958:45: warning: 'has_optional_keyword' is deprecated: Use has_presence() instead. [-Wdeprecated-declarations]
+ 3958 |       (!is_required() && !is_repeated() && !has_optional_keyword())) {
+      |                                             ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.h:1140:3: note: 'has_optional_keyword' has been explicitly marked deprecated here
+ 1140 |   ABSL_DEPRECATED("Use has_presence() instead.")
+      |   ^
+external/abseil-cpp+/absl/base/attributes.h:693:49: note: expanded from macro 'ABSL_DEPRECATED'
+  693 | #define ABSL_DEPRECATED(message) __attribute__((deprecated(message)))
+      |                                                 ^
+external/protobuf+/src/google/protobuf/descriptor.cc:7957:61: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 7957 |     bool is_weak = !pool_->enforce_weak_ && proto.options().weak();
+      |                                                             ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/descriptor.cc:10545:58: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 10545 |   if (field->real_containing_oneof() || field->options().weak() ||
+       |                                                          ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+7 warnings generated.
+[1,387 / 2,925] Compiling src/google/protobuf/parse_context.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[1,388 / 2,925] Compiling src/google/protobuf/descriptor_database.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[1,390 / 2,925] Compiling src/google/protobuf/descriptor_database.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[1,390 / 2,925] Compiling src/google/protobuf/descriptor_database.cc [for tool]; 3s processwrapper-sandbox ... (2 actions running)
+[1,391 / 2,925] Compiling src/google/protobuf/descriptor_database.cc [for tool]; 4s processwrapper-sandbox ... (2 actions running)
+[1,394 / 2,925] Compiling src/google/protobuf/io/printer.cc; 0s processwrapper-sandbox ... (2 actions running)
+[1,395 / 2,925] Compiling src/google/protobuf/extension_set_heavy.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[1,398 / 2,925] Compiling src/google/protobuf/generated_message_bases.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[1,401 / 2,925] Compiling src/google/protobuf/generated_message_tctable_gen.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,402 / 2,925] Compiling src/google/protobuf/generated_message_tctable_gen.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/generated_message_tctable_gen.cc [for tool]:
+external/protobuf+/src/google/protobuf/generated_message_tctable_gen.cc:699:41: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  699 |     if (descriptor->field(i)->options().weak()) {
+      |                                         ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/generated_message_tctable_gen.cc:738:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  738 |       field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/generated_message_tctable_gen.cc:773:50: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  773 |            !field->is_map() && !field->options().weak() &&
+      |                                                  ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/generated_message_tctable_gen.cc:813:35: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  813 |       } else if (field->options().weak()) {
+      |                                   ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+4 warnings generated.
+[1,403 / 2,925] Compiling src/google/protobuf/descriptor.cc; 2s processwrapper-sandbox ... (2 actions running)
+[1,404 / 2,925] Compiling src/google/protobuf/descriptor.cc; 4s processwrapper-sandbox ... (2 actions running)
+[1,405 / 2,925] Compiling src/google/protobuf/descriptor.cc; 6s processwrapper-sandbox ... (2 actions, 1 running)
+[1,409 / 2,925] Compiling src/google/protobuf/descriptor.cc; 7s processwrapper-sandbox ... (2 actions, 1 running)
+[1,412 / 2,925] Compiling src/google/protobuf/descriptor.cc; 8s processwrapper-sandbox ... (2 actions running)
+[1,413 / 2,925] Compiling src/google/protobuf/descriptor.cc; 9s processwrapper-sandbox ... (2 actions, 1 running)
+[1,418 / 2,925] Compiling src/google/protobuf/descriptor.cc; 11s processwrapper-sandbox ... (2 actions, 1 running)
+[1,420 / 2,925] Compiling src/google/protobuf/descriptor.cc; 12s processwrapper-sandbox ... (2 actions, 1 running)
+[1,421 / 2,925] Compiling src/google/protobuf/descriptor.cc; 13s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/descriptor.cc:
+external/protobuf+/src/google/protobuf/descriptor.cc:1984:27: warning: 'ReaderMutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+ 1984 |     absl::ReaderMutexLock lock(pool->mutex_);
+      |                           ^
+external/abseil-cpp+/absl/synchronization/mutex.h:663:5: note: 'ReaderMutexLock' has been explicitly marked deprecated here
+  663 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+external/protobuf+/src/google/protobuf/descriptor.cc:2141:27: warning: 'ReaderMutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+ 2141 |     absl::ReaderMutexLock l(&unknown_enum_values_mu_);
+      |                           ^
+external/abseil-cpp+/absl/synchronization/mutex.h:663:5: note: 'ReaderMutexLock' has been explicitly marked deprecated here
+  663 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+external/protobuf+/src/google/protobuf/descriptor.cc:2150:27: warning: 'WriterMutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+ 2150 |     absl::WriterMutexLock l(&unknown_enum_values_mu_);
+      |                           ^
+external/abseil-cpp+/absl/synchronization/mutex.h:703:5: note: 'WriterMutexLock' has been explicitly marked deprecated here
+  703 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+external/protobuf+/src/google/protobuf/descriptor.cc:2649:27: warning: 'ReaderMutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+ 2649 |     absl::ReaderMutexLock lock(mutex_);
+      |                           ^
+external/abseil-cpp+/absl/synchronization/mutex.h:663:5: note: 'ReaderMutexLock' has been explicitly marked deprecated here
+  663 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+external/protobuf+/src/google/protobuf/descriptor.cc:3958:45: warning: 'has_optional_keyword' is deprecated: Use has_presence() instead. [-Wdeprecated-declarations]
+ 3958 |       (!is_required() && !is_repeated() && !has_optional_keyword())) {
+      |                                             ^
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.h:1140:3: note: 'has_optional_keyword' has been explicitly marked deprecated here
+ 1140 |   ABSL_DEPRECATED("Use has_presence() instead.")
+      |   ^
+external/abseil-cpp+/absl/base/attributes.h:693:49: note: expanded from macro 'ABSL_DEPRECATED'
+  693 | #define ABSL_DEPRECATED(message) __attribute__((deprecated(message)))
+      |                                                 ^
+external/protobuf+/src/google/protobuf/descriptor.cc:7957:61: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 7957 |     bool is_weak = !pool_->enforce_weak_ && proto.options().weak();
+      |                                                             ^
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/descriptor.cc:10545:58: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 10545 |   if (field->real_containing_oneof() || field->options().weak() ||
+       |                                                          ^
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+7 warnings generated.
+[1,422 / 2,925] Compiling Rust rlib syn v2.0.98 (96 files) [for tool]; 6s processwrapper-sandbox ... (2 actions, 1 running)
+[1,423 / 2,925] Compiling src/google/protobuf/descriptor_database.cc; 1s processwrapper-sandbox ... (2 actions running)
+[1,424 / 2,925] Compiling src/google/protobuf/descriptor_database.cc; 6s processwrapper-sandbox ... (2 actions, 1 running)
+[1,424 / 2,925] Compiling src/google/protobuf/descriptor_database.cc; 8s processwrapper-sandbox ... (2 actions running)
+[1,428 / 2,925] Compiling Rust rlib toml_edit v0.22.24 (58 files) [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,429 / 2,925] Compiling src/google/protobuf/extension_set_heavy.cc; 4s processwrapper-sandbox ... (2 actions, 1 running)
+[1,430 / 2,925] Compiling Rust rlib toml v0.8.20 (29 files) [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[1,434 / 2,925] Compiling src/google/protobuf/generated_message_bases.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[1,441 / 2,925] Compiling src/google/protobuf/generated_message_tctable_gen.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,442 / 2,925] Compiling src/google/protobuf/generated_message_tctable_gen.cc; 1s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/generated_message_tctable_gen.cc:
+external/protobuf+/src/google/protobuf/generated_message_tctable_gen.cc:699:41: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  699 |     if (descriptor->field(i)->options().weak()) {
+      |                                         ^
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/generated_message_tctable_gen.cc:738:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  738 |       field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/generated_message_tctable_gen.cc:773:50: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  773 |            !field->is_map() && !field->options().weak() &&
+      |                                                  ^
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/generated_message_tctable_gen.cc:813:35: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  813 |       } else if (field->options().weak()) {
+      |                                   ^
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+4 warnings generated.
+[1,449 / 2,925] Compiling absl/strings/escaping.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,451 / 2,925] Compiling src/google/protobuf/unknown_field_set.cc; 1s processwrapper-sandbox ... (2 actions running)
+[1,454 / 2,925] Compiling src/google/protobuf/wire_format.cc; 0s processwrapper-sandbox ... (2 actions running)
+[1,458 / 2,925] Compiling src/google/protobuf/wire_format.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[1,461 / 2,925] Compiling src/google/protobuf/wire_format.cc; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[1,466 / 2,925] Compiling absl/crc/internal/crc_memcpy_x86_arm_combined.cc; 0s processwrapper-sandbox ... (2 actions running)
+[1,469 / 2,925] Compiling absl/crc/internal/crc_memcpy_x86_arm_combined.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,474 / 2,925] Compiling absl/time/internal/cctz/src/time_zone_lookup.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,479 / 2,925] Compiling absl/time/internal/cctz/src/time_zone_format.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,481 / 2,925] Compiling absl/time/time.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,485 / 2,925] Compiling absl/time/duration.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,490 / 2,925] Compiling absl/base/internal/low_level_alloc.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,492 / 2,925] Compiling Rust proc-macro displaydoc v0.2.5 (21 files) [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[1,495 / 2,925] Compiling Rust proc-macro zerovec_derive v0.10.3 (9 files) [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,496 / 2,925] Compiling Rust proc-macro zerovec_derive v0.10.3 (9 files) [for tool]; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[1,497 / 2,925] Compiling Rust proc-macro zerofrom_derive v0.1.5 (3 files) [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[1,498 / 2,925] Compiling Rust proc-macro yoke_derive v0.7.5 (3 files) [for tool]; 5s processwrapper-sandbox ... (2 actions, 1 running)
+[1,502 / 2,925] Compiling Rust proc-macro icu_provider_macros v1.5.0 (2 files) [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,510 / 2,925] Compiling Rust rlib icu_collections v1.5.0 (26 files) [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,514 / 2,925] Compiling Rust rlib icu_locid v1.5.0 (48 files) [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,515 / 2,925] Compiling Rust proc-macro thiserror_impl v1.0.69 (10 files) [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[1,515 / 2,925] Compiling Rust proc-macro thiserror_impl v1.0.69 (10 files) [for tool]; 3s processwrapper-sandbox ... (2 actions running)
+[1,519 / 2,925] Compiling Rust rlib icu_locid_transform v1.5.0 (15 files) [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,521 / 2,925] Compiling Rust rlib erased_serde v0.4.5 (15 files) [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,523 / 2,925] Compiling Rust rlib icu_properties v1.5.1 (14 files) [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[1,526 / 2,925] Compiling Rust rlib icu_normalizer v1.5.0 (13 files) [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,529 / 2,925] Compiling absl/synchronization/mutex.cc; 0s processwrapper-sandbox ... (2 actions running)
+[1,530 / 2,925] Compiling Rust rlib idna v1.0.3 (11 files) [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[1,531 / 2,925] Compiling absl/synchronization/mutex.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[1,536 / 2,925] Compiling Rust rlib cargo_util_schemas v0.3.1 (8 files) [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,537 / 2,925] Compiling Rust rlib cargo_util_schemas v0.3.1 (8 files) [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[1,540 / 2,925] Compiling Rust bin cargo_toml_variable_extractor (1 file) [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,541 / 2,925] Compiling Rust bin cargo_toml_variable_extractor (1 file) [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[1,542 / 2,925] Compiling Rust bin cargo_toml_variable_extractor (1 file) [for tool]; 4s processwrapper-sandbox ... (2 actions, 1 running)
+[1,544 / 2,925] Compiling Rust bin cargo_toml_variable_extractor (1 file) [for tool]; 5s processwrapper-sandbox ... (2 actions, 1 running)
+[1,544 / 2,925] Compiling Rust bin cargo_toml_variable_extractor (1 file) [for tool]; 6s processwrapper-sandbox ... (2 actions running)
+[1,545 / 2,925] Compiling Rust bin cargo_toml_variable_extractor (1 file) [for tool]; 7s processwrapper-sandbox ... (2 actions running)
+[1,546 / 2,925] Compiling Rust bin cargo_toml_variable_extractor (1 file) [for tool]; 10s processwrapper-sandbox ... (2 actions, 1 running)
+[1,546 / 2,925] Compiling Rust bin cargo_toml_variable_extractor (1 file) [for tool]; 11s processwrapper-sandbox ... (2 actions running)
+[1,549 / 2,925] Compiling Rust bin cargo_toml_variable_extractor (1 file) [for tool]; 13s processwrapper-sandbox ... (2 actions, 1 running)
+[1,550 / 2,925] Compiling Rust bin cargo_toml_variable_extractor (1 file) [for tool]; 14s processwrapper-sandbox ... (2 actions running)
+[1,578 / 2,925] Compiling absl/synchronization/barrier.cc; 0s processwrapper-sandbox ... (2 actions running)
+[1,584 / 2,925] Compiling Rust rlib aho_corasick v1.1.5 (32 files); 1s processwrapper-sandbox ... (2 actions, 1 running)
+[1,585 / 2,925] Compiling Rust rlib aho_corasick v1.1.5 (32 files); 2s processwrapper-sandbox ... (2 actions running)
+[1,598 / 2,925] Compiling Rust rlib memchr v2.8.3 (45 files); 0s processwrapper-sandbox ... (2 actions running)
+[1,605 / 2,925] Compiling Rust rlib aho_corasick v1.1.5 (32 files); 0s processwrapper-sandbox ... (2 actions running)
+[1,606 / 2,925] Compiling Rust rlib aho_corasick v1.1.5 (32 files); 1s processwrapper-sandbox ... (2 actions running)
+[1,607 / 2,925] Compiling Rust rlib aho_corasick v1.1.5 (32 files); 2s processwrapper-sandbox ... (2 actions, 1 running)
+[1,613 / 2,925] Compiling Rust rlib regex_syntax v0.8.11 (34 files); 1s processwrapper-sandbox ... (2 actions, 1 running)
+[1,617 / 2,925] Compiling Rust rlib regex_syntax v0.8.11 (34 files); 2s processwrapper-sandbox ... (2 actions running)
+[1,618 / 2,925] Compiling absl/strings/internal/cord_rep_consume.cc; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[1,620 / 2,925] Compiling Rust rlib regex_automata v0.4.18 (100 files); 1s processwrapper-sandbox ... (2 actions running)
+[1,621 / 2,925] Compiling Rust rlib regex_automata v0.4.18 (100 files); 2s processwrapper-sandbox ... (2 actions running)
+[1,622 / 2,925] Compiling Rust rlib regex_automata v0.4.18 (100 files); 5s processwrapper-sandbox ... (2 actions, 1 running)
+[1,630 / 2,925] Compiling absl/strings/internal/cord_rep_btree_navigator.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[1,646 / 2,925] Compiling absl/strings/internal/cord_rep_btree_navigator.cc [for tool]; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,650 / 2,925] Compiling absl/strings/internal/cord_internal.cc [for tool]; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,652 / 2,925] Compiling absl/strings/internal/cord_rep_btree.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[1,659 / 2,925] Compiling absl/strings/internal/cordz_info.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,664 / 2,925] Compiling Rust rlib proc_macro2 v1.0.103 (22 files) [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,666 / 2,925] Compiling Rust rlib codespan_reporting v0.13.1 (15 files) [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,674 / 2,925] Compiling Rust rlib syn v2.0.111 (97 files) [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,675 / 2,925] Compiling Rust rlib syn v2.0.111 (97 files) [for tool]; 11s processwrapper-sandbox ... (2 actions, 1 running)
+[1,676 / 2,925] Compiling Rust rlib syn v2.0.111 (97 files) [for tool]; 12s processwrapper-sandbox ... (2 actions running)
+[1,677 / 2,925] Compiling absl/strings/cord_analysis.cc; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[1,678 / 2,925] Compiling Rust bin cxxbridge v1.0.192 (58 files) [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[1,679 / 2,925] Compiling Rust bin cxxbridge v1.0.192 (58 files) [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[1,680 / 2,925] Compiling Rust bin cxxbridge v1.0.192 (58 files) [for tool]; 9s processwrapper-sandbox ... (2 actions, 1 running)
+[1,695 / 2,925] Compiling ffi_utils/status.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,701 / 2,925] Compiling ffi_utils/status.rs.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[1,706 / 2,925] Compiling Rust proc-macro cxxbridge-macro v1.0.192 (45 files) [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[1,706 / 2,925] Compiling Rust proc-macro cxxbridge-macro v1.0.192 (45 files) [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[1,707 / 2,925] Compiling hwy/per_target.cc; 9s processwrapper-sandbox ... (2 actions, 1 running)
+[1,716 / 2,925] Compiling Rust rlib ahe (1 file); 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,729 / 2,925] Compiling shell_encryption/ntt_parameters.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,736 / 2,925] Compiling shell_encryption/dft_transformations.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,752 / 2,925] Compiling absl/strings/cord.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,756 / 2,925] Compiling absl/strings/cord.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[1,762 / 2,925] Compiling absl/strings/cord.cc [for tool]; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,767 / 2,925] Compiling absl/strings/cord.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[1,779 / 2,925] Compiling absl/status/status_payload_printer.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,785 / 2,925] Compiling absl/status/status_payload_printer.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,787 / 2,925] Compiling absl/status/status.cc; 0s processwrapper-sandbox ... (2 actions running)
+[1,790 / 2,925] Compiling crypto/dh/params.cc; 0s processwrapper-sandbox ... (2 actions running)
+[1,794 / 2,925] Compiling crypto/ec/ec_derive.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,798 / 2,925] Compiling absl/status/internal/status_internal.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[1,805 / 2,925] Compiling absl/status/internal/status_internal.cc [for tool]; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,810 / 2,925] Compiling absl/status/statusor.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,816 / 2,925] Compiling absl/status/statusor.cc [for tool]; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,824 / 2,925] Compiling crypto/hrss/hrss.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,831 / 2,925] Compiling crypto/lhash/lhash.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,844 / 2,925] Compiling crypto/pem/pem_info.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,853 / 2,925] Compiling crypto/pem/pem_pk8.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,862 / 2,925] Compiling crypto/pem/pem_xaux.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,872 / 2,925] Compiling absl/log/internal/globals.cc; 0s processwrapper-sandbox ... (2 actions running)
+[1,886 / 2,925] Compiling upb/wire/decode.c [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,899 / 2,925] Compiling upb_generator/stage0/google/protobuf/compiler/plugin.upb.c [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,907 / 2,925] Compiling absl/log/internal/log_format.cc; 0s processwrapper-sandbox ... (2 actions running)
+[1,915 / 2,925] Compiling upb/reflection/service_def.c [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,925 / 2,925] Compiling upb/reflection/message.c [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,931 / 2,925] Compiling upb/reflection/field_def.c [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,939 / 2,925] Compiling crypto/x509/name_print.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,947 / 2,925] Compiling crypto/x509/v3_bcons.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,950 / 2,925] Compiling upb_generator/file_layout.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[1,958 / 2,925] Compiling src/google/protobuf/compiler/code_generator_lite.cc [for tool]; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,961 / 2,925] Compiling src/google/protobuf/compiler/code_generator_lite.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[1,964 / 2,925] Compiling crypto/x509/v3_ocsp.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,968 / 2,925] Compiling upb_generator/plugin.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[1,970 / 2,925] Compiling upb_generator/plugin.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[1,981 / 2,925] Compiling src/google/protobuf/compiler/php/names.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,983 / 2,925] Compiling src/google/protobuf/compiler/php/names.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[1,987 / 2,925] Compiling src/google/protobuf/compiler/cpp/helpers.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[1,990 / 2,925] Compiling src/google/protobuf/compiler/cpp/helpers.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[1,992 / 2,925] Compiling src/google/protobuf/compiler/cpp/helpers.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[1,995 / 2,925] Compiling src/google/protobuf/compiler/cpp/helpers.cc [for tool]; 3s processwrapper-sandbox ... (2 actions running)
+[1,998 / 2,925] Compiling src/google/protobuf/compiler/cpp/helpers.cc [for tool]; 4s processwrapper-sandbox ... (2 actions running)
+[2,012 / 2,925] Compiling src/google/protobuf/compiler/cpp/helpers.cc [for tool]; 5s processwrapper-sandbox ... (2 actions running)
+[2,028 / 2,925] Compiling src/google/protobuf/compiler/cpp/helpers.cc [for tool]; 6s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/compiler/cpp/helpers.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/cpp/helpers.cc:12:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/compiler/cpp/helpers.cc:1802:28: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 1802 |       if (field->options().weak()) {
+      |                            ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/compiler/cpp/helpers.cc:2065:19: warning: 'MutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+ 2065 |   absl::MutexLock lock(&bootstrap_cache.mutex);
+      |                   ^
+external/abseil-cpp+/absl/synchronization/mutex.h:620:5: note: 'MutexLock' has been explicitly marked deprecated here
+  620 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+3 warnings generated.
+[2,044 / 2,925] Compiling src/google/protobuf/compiler/code_generator.cc [for tool]; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,059 / 2,925] Compiling src/google/protobuf/compiler/code_generator.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,075 / 2,925] Compiling src/google/protobuf/compiler/plugin.cc [for tool]; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,084 / 2,925] Compiling src/google/protobuf/compiler/plugin.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[2,089 / 2,925] Compiling src/google/protobuf/compiler/plugin.pb.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[2,091 / 2,925] Compiling src/google/protobuf/compiler/plugin.pb.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,094 / 2,925] Compiling src/google/protobuf/compiler/versions.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[2,095 / 2,925] Compiling src/google/protobuf/compiler/versions.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,098 / 2,925] Compiling upb_generator/minitable/main.cc [for tool]; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,099 / 2,925] Compiling upb_generator/minitable/main.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,102 / 2,925] Compiling shell_encryption/prng/hkdf_prng_util.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,104 / 2,925] Compiling upb_generator/minitable/generator.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,106 / 2,925] Compiling upb_generator/minitable/generator.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[2,109 / 2,925] Compiling absl/container/internal/hashtablez_sampler.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[2,111 / 2,925] Compiling absl/container/internal/raw_hash_set.cc; 1s processwrapper-sandbox ... (2 actions running)
+[2,115 / 2,925] Compiling absl/container/internal/raw_hash_set.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[2,118 / 2,925] Compiling src/google/protobuf/compiler/parser.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[2,119 / 2,925] Compiling src/google/protobuf/compiler/parser.cc [for tool]; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[2,123 / 2,925] Compiling src/google/protobuf/arena.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: From Compiling src/google/protobuf/arena.cc:
+external/protobuf+/src/google/protobuf/arena.cc:703:19: warning: 'MutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+  703 |   absl::MutexLock lock(&mutex_);
+      |                   ^
+external/abseil-cpp+/absl/synchronization/mutex.h:620:5: note: 'MutexLock' has been explicitly marked deprecated here
+  620 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+1 warning generated.
+[2,125 / 2,925] Compiling src/google/protobuf/compiler/subprocess.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/arena.cc [for tool]:
+external/protobuf+/src/google/protobuf/arena.cc:703:19: warning: 'MutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+  703 |   absl::MutexLock lock(&mutex_);
+      |                   ^
+external/abseil-cpp+/absl/synchronization/mutex.h:620:5: note: 'MutexLock' has been explicitly marked deprecated here
+  620 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+1 warning generated.
+[2,127 / 2,925] Compiling src/google/protobuf/compiler/command_line_interface.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[2,128 / 2,925] Compiling src/google/protobuf/compiler/command_line_interface.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,130 / 2,925] Compiling src/google/protobuf/compiler/command_line_interface.cc [for tool]; 4s processwrapper-sandbox ... (2 actions, 1 running)
+[2,130 / 2,925] Compiling src/google/protobuf/compiler/command_line_interface.cc [for tool]; 5s processwrapper-sandbox ... (2 actions running)
+[2,131 / 2,925] Compiling upb_generator/c/generator.cc [for tool]; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[2,141 / 2,925] Compiling upb_generator/c/generator.cc [for tool]; 4s processwrapper-sandbox ... (2 actions, 1 running)
+[2,149 / 2,925] Compiling upb_generator/c/generator.cc [for tool]; 5s processwrapper-sandbox ... (2 actions running)
+[2,152 / 2,925] Compiling src/google/protobuf/wire_format_lite.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,155 / 2,925] Compiling src/google/protobuf/text_format.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,156 / 2,925] Compiling src/google/protobuf/text_format.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,156 / 2,925] Compiling src/google/protobuf/text_format.cc; 3s processwrapper-sandbox ... (2 actions running)
+[2,157 / 2,925] Compiling src/google/protobuf/text_format.cc; 4s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/text_format.cc:
+external/protobuf+/src/google/protobuf/text_format.cc:663:50: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  663 |       if (consumed_semicolon && field->options().weak() &&
+      |                                                  ^
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+In file included from external/protobuf+/src/google/protobuf/text_format.cc:12:
+In file included from bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/text_format.h:27:
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.h:2575:29: warning: 'ReaderMutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+ 2575 |       absl::ReaderMutexLock lock(&pool->field_memo_table_mutex_);
+      |                             ^
+external/protobuf+/src/google/protobuf/text_format.cc:3041:23: note: in instantiation of function template specialization 'google::protobuf::DescriptorPool::MemoizeProjection<google::protobuf::FieldDescriptor, (lambda at external/protobuf+/src/google/protobuf/text_format.cc:3042:18)>' requested here
+ 3041 |       DescriptorPool::MemoizeProjection(
+      |                       ^
+external/abseil-cpp+/absl/synchronization/mutex.h:663:5: note: 'ReaderMutexLock' has been explicitly marked deprecated here
+  663 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+In file included from external/protobuf+/src/google/protobuf/text_format.cc:12:
+In file included from bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/text_format.h:27:
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.h:2584:23: warning: 'MutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+ 2584 |       absl::MutexLock lock(&pool->field_memo_table_mutex_);
+      |                       ^
+external/abseil-cpp+/absl/synchronization/mutex.h:620:5: note: 'MutexLock' has been explicitly marked deprecated here
+  620 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+3 warnings generated.
+[2,158 / 2,925] Compiling src/google/protobuf/symbol_checker.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,159 / 2,925] Compiling src/google/protobuf/text_format.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,161 / 2,925] Compiling src/google/protobuf/text_format.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[2,162 / 2,925] Compiling src/google/protobuf/text_format.cc [for tool]; 4s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: From Compiling src/google/protobuf/text_format.cc [for tool]:
+external/protobuf+/src/google/protobuf/text_format.cc:663:50: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  663 |       if (consumed_semicolon && field->options().weak() &&
+      |                                                  ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+In file included from external/protobuf+/src/google/protobuf/text_format.cc:12:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/text_format.h:27:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.h:2575:29: warning: 'ReaderMutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+ 2575 |       absl::ReaderMutexLock lock(&pool->field_memo_table_mutex_);
+      |                             ^
+external/protobuf+/src/google/protobuf/text_format.cc:3041:23: note: in instantiation of function template specialization 'google::protobuf::DescriptorPool::MemoizeProjection<google::protobuf::FieldDescriptor, (lambda at external/protobuf+/src/google/protobuf/text_format.cc:3042:18)>' requested here
+ 3041 |       DescriptorPool::MemoizeProjection(
+      |                       ^
+external/abseil-cpp+/absl/synchronization/mutex.h:663:5: note: 'ReaderMutexLock' has been explicitly marked deprecated here
+  663 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+In file included from external/protobuf+/src/google/protobuf/text_format.cc:12:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/text_format.h:27:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.h:2584:23: warning: 'MutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+ 2584 |       absl::MutexLock lock(&pool->field_memo_table_mutex_);
+      |                       ^
+external/abseil-cpp+/absl/synchronization/mutex.h:620:5: note: 'MutexLock' has been explicitly marked deprecated here
+  620 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+3 warnings generated.
+[2,165 / 2,925] Compiling src/google/protobuf/reflection_ops.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,166 / 2,925] Compiling src/google/protobuf/message.cc; 2s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: From Compiling src/google/protobuf/message.cc:
+In file included from external/protobuf+/src/google/protobuf/message.cc:46:
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/reflection_visit_fields.h:109:35: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  109 |     ABSL_DCHECK(!field->options().weak()) << "weak fields are not supported";
+      |                                   ^
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/message.cc:382:29: warning: 'WriterMutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+  382 |       absl::WriterMutexLock lock(&mutex_);
+      |                             ^
+external/abseil-cpp+/absl/synchronization/mutex.h:703:5: note: 'WriterMutexLock' has been explicitly marked deprecated here
+  703 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+external/protobuf+/src/google/protobuf/message.cc:397:27: warning: 'ReaderMutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+  397 |     absl::ReaderMutexLock lock(&mutex_);
+      |                           ^
+external/abseil-cpp+/absl/synchronization/mutex.h:663:5: note: 'ReaderMutexLock' has been explicitly marked deprecated here
+  663 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+external/protobuf+/src/google/protobuf/message.cc:419:27: warning: 'WriterMutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+  419 |     absl::WriterMutexLock lock(&mutex_);
+      |                           ^
+external/abseil-cpp+/absl/synchronization/mutex.h:703:5: note: 'WriterMutexLock' has been explicitly marked deprecated here
+  703 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+4 warnings generated.
+[2,167 / 2,925] Compiling src/google/protobuf/map_field.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: From Compiling src/google/protobuf/map_field.cc:
+external/protobuf+/src/google/protobuf/map_field.cc:268:21: warning: 'MutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+  268 |     absl::MutexLock lock(&p->mutex());
+      |                     ^
+external/abseil-cpp+/absl/synchronization/mutex.h:620:5: note: 'MutexLock' has been explicitly marked deprecated here
+  620 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+external/protobuf+/src/google/protobuf/map_field.cc:318:23: warning: 'MutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+  318 |       absl::MutexLock lock(&p->mutex());
+      |                       ^
+external/abseil-cpp+/absl/synchronization/mutex.h:620:5: note: 'MutexLock' has been explicitly marked deprecated here
+  620 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+external/protobuf+/src/google/protobuf/map_field.cc:427:23: warning: 'MutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+  427 |       absl::MutexLock lock(&p.mutex());
+      |                       ^
+external/abseil-cpp+/absl/synchronization/mutex.h:620:5: note: 'MutexLock' has been explicitly marked deprecated here
+  620 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+3 warnings generated.
+[2,168 / 2,925] Compiling src/google/protobuf/message.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/map_field.cc [for tool]:
+external/protobuf+/src/google/protobuf/map_field.cc:268:21: warning: 'MutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+  268 |     absl::MutexLock lock(&p->mutex());
+      |                     ^
+external/abseil-cpp+/absl/synchronization/mutex.h:620:5: note: 'MutexLock' has been explicitly marked deprecated here
+  620 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+external/protobuf+/src/google/protobuf/map_field.cc:318:23: warning: 'MutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+  318 |       absl::MutexLock lock(&p->mutex());
+      |                       ^
+external/abseil-cpp+/absl/synchronization/mutex.h:620:5: note: 'MutexLock' has been explicitly marked deprecated here
+  620 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+external/protobuf+/src/google/protobuf/map_field.cc:427:23: warning: 'MutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+  427 |       absl::MutexLock lock(&p.mutex());
+      |                       ^
+external/abseil-cpp+/absl/synchronization/mutex.h:620:5: note: 'MutexLock' has been explicitly marked deprecated here
+  620 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+3 warnings generated.
+[2,169 / 2,925] Compiling src/google/protobuf/message.cc [for tool]; 3s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: From Compiling src/google/protobuf/message.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/message.cc:46:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/reflection_visit_fields.h:109:35: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  109 |     ABSL_DCHECK(!field->options().weak()) << "weak fields are not supported";
+      |                                   ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/message.cc:382:29: warning: 'WriterMutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+  382 |       absl::WriterMutexLock lock(&mutex_);
+      |                             ^
+external/abseil-cpp+/absl/synchronization/mutex.h:703:5: note: 'WriterMutexLock' has been explicitly marked deprecated here
+  703 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+external/protobuf+/src/google/protobuf/message.cc:397:27: warning: 'ReaderMutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+  397 |     absl::ReaderMutexLock lock(&mutex_);
+      |                           ^
+external/abseil-cpp+/absl/synchronization/mutex.h:663:5: note: 'ReaderMutexLock' has been explicitly marked deprecated here
+  663 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+external/protobuf+/src/google/protobuf/message.cc:419:27: warning: 'WriterMutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+  419 |     absl::WriterMutexLock lock(&mutex_);
+      |                           ^
+external/abseil-cpp+/absl/synchronization/mutex.h:703:5: note: 'WriterMutexLock' has been explicitly marked deprecated here
+  703 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+4 warnings generated.
+[2,170 / 2,925] Compiling src/google/protobuf/internal_feature_helper.cc; 1s processwrapper-sandbox ... (2 actions running)
+[2,172 / 2,925] Compiling src/google/protobuf/generated_message_tctable_full.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[2,173 / 2,925] Compiling src/google/protobuf/internal_feature_helper.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,174 / 2,925] Compiling src/google/protobuf/generated_message_reflection.cc; 1s processwrapper-sandbox ... (2 actions running)
+[2,175 / 2,925] Compiling src/google/protobuf/generated_message_reflection.cc; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[2,175 / 2,925] Compiling src/google/protobuf/generated_message_reflection.cc; 4s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/generated_message_reflection.cc:
+In file included from external/protobuf+/src/google/protobuf/generated_message_reflection.cc:58:
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/reflection_visit_fields.h:109:35: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  109 |     ABSL_DCHECK(!field->options().weak()) << "weak fields are not supported";
+      |                                   ^
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/generated_message_reflection.cc:2532:51: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 2532 |   if (!field->is_extension() && !field->options().weak() &&
+      |                                                   ^
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/generated_message_reflection.cc:3303:33: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 3303 |   ABSL_DCHECK(!field->options().weak());
+      |                                 ^
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/generated_message_reflection.cc:3336:33: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 3336 |   ABSL_DCHECK(!field->options().weak());
+      |                                 ^
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/generated_message_reflection.cc:3345:33: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 3345 |   ABSL_DCHECK(!field->options().weak());
+      |                                 ^
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/generated_message_reflection.cc:3354:33: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 3354 |   ABSL_DCHECK(!field->options().weak());
+      |                                 ^
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+In file included from external/protobuf+/src/google/protobuf/generated_message_reflection.cc:12:
+In file included from bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/generated_message_reflection.h:26:
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.h:2575:29: warning: 'ReaderMutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+ 2575 |       absl::ReaderMutexLock lock(&pool->field_memo_table_mutex_);
+      |                             ^
+external/protobuf+/src/google/protobuf/generated_message_reflection.cc:3768:29: note: in instantiation of function template specialization 'google::protobuf::DescriptorPool::MemoizeProjection<google::protobuf::EnumDescriptor, (lambda at external/protobuf+/src/google/protobuf/generated_message_reflection.cc:3770:17)>' requested here
+ 3768 |             DescriptorPool::MemoizeProjection(
+      |                             ^
+external/abseil-cpp+/absl/synchronization/mutex.h:663:5: note: 'ReaderMutexLock' has been explicitly marked deprecated here
+  663 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+In file included from external/protobuf+/src/google/protobuf/generated_message_reflection.cc:12:
+In file included from bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/generated_message_reflection.h:26:
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.h:2584:23: warning: 'MutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+ 2584 |       absl::MutexLock lock(&pool->field_memo_table_mutex_);
+      |                       ^
+external/abseil-cpp+/absl/synchronization/mutex.h:620:5: note: 'MutexLock' has been explicitly marked deprecated here
+  620 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+external/protobuf+/src/google/protobuf/generated_message_reflection.cc:4003:8: warning: 'Lock' is deprecated [-Wdeprecated-declarations]
+ 4003 |     mu.Lock();
+      |        ^
+external/abseil-cpp+/absl/synchronization/mutex.h:181:3: note: 'Lock' has been explicitly marked deprecated here
+  181 |   ABSL_DEPRECATE_AND_INLINE()
+      |   ^
+external/abseil-cpp+/absl/base/macros.h:229:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
+  229 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
+      |                                       ^
+external/protobuf+/src/google/protobuf/generated_message_reflection.cc:4005:8: warning: 'Unlock' is deprecated [-Wdeprecated-declarations]
+ 4005 |     mu.Unlock();
+      |        ^
+external/abseil-cpp+/absl/synchronization/mutex.h:190:3: note: 'Unlock' has been explicitly marked deprecated here
+  190 |   ABSL_DEPRECATE_AND_INLINE()
+      |   ^
+external/abseil-cpp+/absl/base/macros.h:229:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
+  229 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
+      |                                       ^
+In file included from external/protobuf+/src/google/protobuf/generated_message_reflection.cc:58:
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/reflection_visit_fields.h:109:35: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  109 |     ABSL_DCHECK(!field->options().weak()) << "weak fields are not supported";
+      |                                   ^
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/reflection_visit_fields.h:447:20: note: in instantiation of function template specialization 'google::protobuf::internal::ReflectionVisit::VisitFields<google::protobuf::Message, (lambda at bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/reflection_visit_fields.h:449:7)>' requested here
+  447 |   ReflectionVisit::VisitFields(
+      |                    ^
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/reflection_visit_fields.h:502:20: note: in instantiation of function template specialization 'google::protobuf::internal::ReflectionVisit::VisitMessageFields<(lambda at external/protobuf+/src/google/protobuf/generated_message_reflection.cc:1393:48)>' requested here
+  502 |   ReflectionVisit::VisitMessageFields(message, std::forward<CallbackFn>(func));
+      |                    ^
+external/protobuf+/src/google/protobuf/generated_message_reflection.cc:1393:15: note: in instantiation of function template specialization 'google::protobuf::internal::VisitMutableMessageFields<(lambda at external/protobuf+/src/google/protobuf/generated_message_reflection.cc:1393:48)>' requested here
+ 1393 |     internal::VisitMutableMessageFields(*curr, [&](Message& msg) {
+      |               ^
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+11 warnings generated.
+[2,176 / 2,925] Compiling src/google/protobuf/feature_resolver.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,177 / 2,925] Compiling src/google/protobuf/generated_message_reflection.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/dynamic_message.cc:
+external/protobuf+/src/google/protobuf/dynamic_message.cc:838:27: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  838 |         !field->options().weak() && !InRealOneof(field) &&
+      |                           ^
+bazel-out/k8-opt/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/dynamic_message.cc:873:19: warning: 'MutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+  873 |   absl::MutexLock lock(&prototypes_mutex_);
+      |                   ^
+external/abseil-cpp+/absl/synchronization/mutex.h:620:5: note: 'MutexLock' has been explicitly marked deprecated here
+  620 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+2 warnings generated.
+[2,178 / 2,925] Compiling src/google/protobuf/generated_message_reflection.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,178 / 2,925] Compiling src/google/protobuf/generated_message_reflection.cc [for tool]; 4s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/dynamic_message.cc [for tool]:
+external/protobuf+/src/google/protobuf/dynamic_message.cc:838:27: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  838 |         !field->options().weak() && !InRealOneof(field) &&
+      |                           ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/dynamic_message.cc:873:19: warning: 'MutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+  873 |   absl::MutexLock lock(&prototypes_mutex_);
+      |                   ^
+external/abseil-cpp+/absl/synchronization/mutex.h:620:5: note: 'MutexLock' has been explicitly marked deprecated here
+  620 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+2 warnings generated.
+[2,179 / 2,925] Compiling src/google/protobuf/generated_message_reflection.cc [for tool]; 5s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: From Compiling src/google/protobuf/generated_message_reflection.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/generated_message_reflection.cc:58:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/reflection_visit_fields.h:109:35: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  109 |     ABSL_DCHECK(!field->options().weak()) << "weak fields are not supported";
+      |                                   ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/generated_message_reflection.cc:2532:51: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 2532 |   if (!field->is_extension() && !field->options().weak() &&
+      |                                                   ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/generated_message_reflection.cc:3303:33: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 3303 |   ABSL_DCHECK(!field->options().weak());
+      |                                 ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/generated_message_reflection.cc:3336:33: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 3336 |   ABSL_DCHECK(!field->options().weak());
+      |                                 ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/generated_message_reflection.cc:3345:33: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 3345 |   ABSL_DCHECK(!field->options().weak());
+      |                                 ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/generated_message_reflection.cc:3354:33: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 3354 |   ABSL_DCHECK(!field->options().weak());
+      |                                 ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+In file included from external/protobuf+/src/google/protobuf/generated_message_reflection.cc:12:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/generated_message_reflection.h:26:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.h:2575:29: warning: 'ReaderMutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+ 2575 |       absl::ReaderMutexLock lock(&pool->field_memo_table_mutex_);
+      |                             ^
+external/protobuf+/src/google/protobuf/generated_message_reflection.cc:3768:29: note: in instantiation of function template specialization 'google::protobuf::DescriptorPool::MemoizeProjection<google::protobuf::EnumDescriptor, (lambda at external/protobuf+/src/google/protobuf/generated_message_reflection.cc:3770:17)>' requested here
+ 3768 |             DescriptorPool::MemoizeProjection(
+      |                             ^
+external/abseil-cpp+/absl/synchronization/mutex.h:663:5: note: 'ReaderMutexLock' has been explicitly marked deprecated here
+  663 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+In file included from external/protobuf+/src/google/protobuf/generated_message_reflection.cc:12:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/generated_message_reflection.h:26:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.h:2584:23: warning: 'MutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+ 2584 |       absl::MutexLock lock(&pool->field_memo_table_mutex_);
+      |                       ^
+external/abseil-cpp+/absl/synchronization/mutex.h:620:5: note: 'MutexLock' has been explicitly marked deprecated here
+  620 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+external/protobuf+/src/google/protobuf/generated_message_reflection.cc:4003:8: warning: 'Lock' is deprecated [-Wdeprecated-declarations]
+ 4003 |     mu.Lock();
+      |        ^
+external/abseil-cpp+/absl/synchronization/mutex.h:181:3: note: 'Lock' has been explicitly marked deprecated here
+  181 |   ABSL_DEPRECATE_AND_INLINE()
+      |   ^
+external/abseil-cpp+/absl/base/macros.h:229:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
+  229 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
+      |                                       ^
+external/protobuf+/src/google/protobuf/generated_message_reflection.cc:4005:8: warning: 'Unlock' is deprecated [-Wdeprecated-declarations]
+ 4005 |     mu.Unlock();
+      |        ^
+external/abseil-cpp+/absl/synchronization/mutex.h:190:3: note: 'Unlock' has been explicitly marked deprecated here
+  190 |   ABSL_DEPRECATE_AND_INLINE()
+      |   ^
+external/abseil-cpp+/absl/base/macros.h:229:39: note: expanded from macro 'ABSL_DEPRECATE_AND_INLINE'
+  229 | #define ABSL_DEPRECATE_AND_INLINE() [[deprecated]] ABSL_REFACTOR_INLINE
+      |                                       ^
+In file included from external/protobuf+/src/google/protobuf/generated_message_reflection.cc:58:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/reflection_visit_fields.h:109:35: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  109 |     ABSL_DCHECK(!field->options().weak()) << "weak fields are not supported";
+      |                                   ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/reflection_visit_fields.h:447:20: note: in instantiation of function template specialization 'google::protobuf::internal::ReflectionVisit::VisitFields<google::protobuf::Message, (lambda at bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/reflection_visit_fields.h:449:7)>' requested here
+  447 |   ReflectionVisit::VisitFields(
+      |                    ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/reflection_visit_fields.h:502:20: note: in instantiation of function template specialization 'google::protobuf::internal::ReflectionVisit::VisitMessageFields<(lambda at external/protobuf+/src/google/protobuf/generated_message_reflection.cc:1393:48)>' requested here
+  502 |   ReflectionVisit::VisitMessageFields(message, std::forward<CallbackFn>(func));
+      |                    ^
+external/protobuf+/src/google/protobuf/generated_message_reflection.cc:1393:15: note: in instantiation of function template specialization 'google::protobuf::internal::VisitMutableMessageFields<(lambda at external/protobuf+/src/google/protobuf/generated_message_reflection.cc:1393:48)>' requested here
+ 1393 |     internal::VisitMutableMessageFields(*curr, [&](Message& msg) {
+      |               ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+11 warnings generated.
+[2,180 / 2,925] Compiling src/google/protobuf/descriptor.pb.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,180 / 2,925] Compiling src/google/protobuf/descriptor.pb.cc; 2s processwrapper-sandbox ... (2 actions running)
+[2,181 / 2,925] Compiling src/google/protobuf/descriptor.pb.cc; 3s processwrapper-sandbox ... (2 actions running)
+[2,183 / 2,925] Compiling src/google/protobuf/cpp_features.pb.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,184 / 2,925] Compiling src/google/protobuf/descriptor.pb.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,185 / 2,925] Compiling src/google/protobuf/descriptor.pb.cc [for tool]; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[2,196 / 2,925] Compiling src/google/protobuf/compiler/cpp/tracker.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/compiler/cpp/tracker.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/cpp/tracker.cc:20:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,197 / 2,925] Compiling src/google/protobuf/compiler/cpp/service.cc [for tool]; 3s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: From Compiling src/google/protobuf/compiler/cpp/service.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/cpp/service.cc:17:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,198 / 2,925] Compiling src/google/protobuf/compiler/cpp/parse_function_generator.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,199 / 2,925] Compiling src/google/protobuf/compiler/cpp/parse_function_generator.cc [for tool]; 3s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/compiler/cpp/parse_function_generator.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/cpp/parse_function_generator.cc:8:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/cpp/google/protobuf/compiler/cpp/parse_function_generator.h:18:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,200 / 2,925] Compiling src/google/protobuf/compiler/cpp/message_layout_helper.cc [for tool]; 3s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: From Compiling src/google/protobuf/compiler/cpp/message_layout_helper.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/cpp/message_layout_helper.cc:1:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/cpp/google/protobuf/compiler/cpp/message_layout_helper.h:20:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,201 / 2,925] Compiling src/google/protobuf/compiler/cpp/message.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,202 / 2,925] Compiling src/google/protobuf/compiler/cpp/message.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,202 / 2,925] Compiling src/google/protobuf/compiler/cpp/message.cc [for tool]; 4s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/compiler/cpp/generator.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/cpp/generator.cc:31:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/cpp/google/protobuf/compiler/cpp/file.h:26:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/cpp/google/protobuf/compiler/cpp/extension.h:19:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,203 / 2,925] Compiling src/google/protobuf/compiler/cpp/message.cc [for tool]; 6s processwrapper-sandbox ... (2 actions, 1 running)
+[2,203 / 2,925] Compiling src/google/protobuf/compiler/cpp/message.cc [for tool]; 8s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/compiler/cpp/message.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/cpp/message.cc:12:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/cpp/google/protobuf/compiler/cpp/message.h:25:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/cpp/google/protobuf/compiler/cpp/extension.h:19:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/compiler/cpp/message.cc:198:25: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  198 |   if (!field->options().weak()) {
+      |                         ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/compiler/cpp/message.cc:798:62: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  798 |     if (!field->real_containing_oneof() && !field->options().weak()) {
+      |                                                              ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/compiler/cpp/message.cc:1170:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 1170 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/compiler/cpp/message.cc:1393:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 1393 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/compiler/cpp/message.cc:1426:55: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 1426 |   if (!HasHasbit(field, options_) || field->options().weak()) return;
+      |                                                       ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/compiler/cpp/message.cc:2215:60: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 2215 |             if (!field->is_repeated() && !field->options().weak() &&
+      |                                                            ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/compiler/cpp/message.cc:2749:26: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 2749 |     if (field->options().weak()) {
+      |                          ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/compiler/cpp/message.cc:4444:35: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 4444 |       } else if (field->options().weak() ||
+      |                                   ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/compiler/cpp/message.cc:4792:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 4792 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/compiler/cpp/message.cc:5099:39: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 5099 |                  if (field->options().weak()) {
+      |                                       ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/compiler/cpp/message.cc:5643:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 5643 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+external/protobuf+/src/google/protobuf/compiler/cpp/message.cc:1393:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+ 1393 |   if (field->options().weak()) {
+      |                        ^
+external/protobuf+/src/google/protobuf/compiler/cpp/message.cc:1448:11: note: in instantiation of function template specialization 'google::protobuf::compiler::cpp::MessageGenerator::EmitCheckAndUpdateByteSizeForField<false>' requested here
+ 1448 |           EmitCheckAndUpdateByteSizeForField</*kIsV2=*/false>(
+      |           ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+13 warnings generated.
+[2,204 / 2,925] Compiling src/google/protobuf/compiler/cpp/file.cc [for tool]; 6s processwrapper-sandbox ... (2 actions, 1 running)
+[2,204 / 2,925] Compiling src/google/protobuf/compiler/cpp/file.cc [for tool]; 7s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/compiler/cpp/file.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/cpp/file.cc:12:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/cpp/google/protobuf/compiler/cpp/file.h:26:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/cpp/google/protobuf/compiler/cpp/extension.h:19:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,205 / 2,925] Compiling src/google/protobuf/compiler/cpp/field_generators/string_view_field.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,205 / 2,925] Compiling src/google/protobuf/compiler/cpp/field_generators/string_view_field.cc [for tool]; 4s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/compiler/cpp/field_generators/string_view_field.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/cpp/field_generators/string_view_field.cc:19:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/cpp/google/protobuf/compiler/cpp/field.h:26:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,206 / 2,925] Compiling src/google/protobuf/compiler/cpp/field_generators/string_field.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/compiler/cpp/field_generators/string_field.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/cpp/field_generators/string_field.cc:20:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/cpp/google/protobuf/compiler/cpp/field.h:26:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,207 / 2,925] Compiling src/google/protobuf/compiler/cpp/field_generators/primitive_field.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: From Compiling src/google/protobuf/compiler/cpp/field_generators/primitive_field.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/cpp/field_generators/primitive_field.cc:22:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/cpp/google/protobuf/compiler/cpp/field.h:26:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,208 / 2,925] Compiling src/google/protobuf/compiler/cpp/field_generators/message_field.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,208 / 2,925] Compiling src/google/protobuf/compiler/cpp/field_generators/message_field.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/compiler/cpp/field_generators/message_field.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/cpp/field_generators/message_field.cc:21:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/cpp/google/protobuf/compiler/cpp/field.h:26:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,209 / 2,925] Compiling src/google/protobuf/compiler/cpp/field_generators/map_field.cc [for tool]; 3s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: From Compiling src/google/protobuf/compiler/cpp/field_generators/map_field.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/cpp/field_generators/map_field.cc:19:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/cpp/google/protobuf/compiler/cpp/field.h:26:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,210 / 2,925] Compiling src/google/protobuf/compiler/cpp/field_generators/enum_field.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/compiler/cpp/field_generators/enum_field.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/cpp/field_generators/enum_field.cc:20:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/cpp/google/protobuf/compiler/cpp/field.h:26:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,211 / 2,925] Compiling src/google/protobuf/compiler/cpp/field_generators/cord_field.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: From Compiling src/google/protobuf/compiler/cpp/field_generators/cord_field.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/cpp/field_generators/cord_field.cc:23:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/cpp/google/protobuf/compiler/cpp/field.h:26:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,212 / 2,925] Compiling src/google/protobuf/compiler/cpp/field_chunk.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/compiler/cpp/field_chunk.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/cpp/field_chunk.cc:1:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/cpp/google/protobuf/compiler/cpp/field_chunk.h:10:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,213 / 2,925] Compiling src/google/protobuf/compiler/cpp/field.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,213 / 2,925] Compiling src/google/protobuf/compiler/cpp/field.cc [for tool]; 3s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/compiler/cpp/field.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/cpp/field.cc:12:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/cpp/google/protobuf/compiler/cpp/field.h:26:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,214 / 2,925] Compiling src/google/protobuf/compiler/cpp/extension.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/compiler/cpp/extension.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/cpp/extension.cc:12:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/cpp/google/protobuf/compiler/cpp/extension.h:19:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,215 / 2,925] Compiling src/google/protobuf/compiler/cpp/enum.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,215 / 2,925] Compiling src/google/protobuf/compiler/cpp/enum.cc [for tool]; 3s processwrapper-sandbox ... (2 actions running)
+[2,217 / 2,925] Compiling src/google/protobuf/compiler/cpp/enum.cc [for tool]; 4s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/compiler/cpp/enum.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/cpp/enum.cc:29:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,220 / 2,925] Compiling src/google/protobuf/compiler/rust/rust_field_type.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,221 / 2,925] Compiling willow/proto/zk/proofs.pb.cc; 1s processwrapper-sandbox ... (2 actions running)
+[2,226 / 2,925] Compiling src/google/protobuf/compiler/rust/context.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,227 / 2,925] Compiling external/shell-encryption+/shell_encryption/serialization.pb.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,230 / 2,925] Compiling src/google/protobuf/compiler/rust/naming.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/compiler/rust/naming.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/rust/naming.cc:26:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,231 / 2,925] Compiling shell_encryption/montgomery.cc; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[2,232 / 2,925] Compiling shell_encryption/montgomery.cc; 4s processwrapper-sandbox ... (2 actions, 1 running)
+[2,239 / 2,925] Compiling shell_encryption/rns/rns_polynomial_hwy.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,246 / 2,925] Compiling shell_encryption/rns/rns_polynomial_hwy.cc; 2s processwrapper-sandbox ... (2 actions running)
+[2,247 / 2,925] Compiling shell_encryption/rns/rns_polynomial_hwy.cc; 4s processwrapper-sandbox ... (2 actions, 1 running)
+[2,248 / 2,925] Compiling upb_generator/minitable/generator.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,249 / 2,925] Compiling upb_generator/minitable/generator.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[2,250 / 2,925] Compiling shell_encryption/rns/rns_context.cc; 2s processwrapper-sandbox ... (2 actions running)
+[2,251 / 2,925] Compiling shell_encryption/rns/rns_context.cc; 6s processwrapper-sandbox ... (2 actions, 1 running)
+[2,253 / 2,925] Compiling upb_generator/minitable/main.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,254 / 2,925] Compiling shell_encryption/dft_transformations_hwy.cc; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,254 / 2,925] Compiling shell_encryption/dft_transformations_hwy.cc; 4s processwrapper-sandbox ... (2 actions running)
+[2,255 / 2,925] Compiling shell_encryption/dft_transformations_hwy.cc; 5s processwrapper-sandbox ... (2 actions running)
+[2,256 / 2,925] Compiling shell_encryption/dft_transformations_hwy.cc; 6s processwrapper-sandbox ... (2 actions, 1 running)
+[2,260 / 2,925] Compiling external/shell-encryption+/shell_encryption/rns/rns_serialization.pb.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,267 / 2,925] Compiling external/shell-encryption+/shell_encryption/rns/rns_serialization.pb.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,274 / 2,925] Compiling external/shell-encryption+/shell_encryption/multi_party/mp_serialization.pb.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,280 / 2,925] Compiling external/shell-encryption+/shell_encryption/multi_party/mp_serialization.pb.cc; 1s processwrapper-sandbox ... (2 actions running)
+[2,284 / 2,925] Compiling src/google/protobuf/compiler/rust/upb_helpers.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[2,285 / 2,925] Compiling shell_encryption/rns/rns_polynomial.cc; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,291 / 2,925] Compiling shell_encryption/rns/rns_polynomial.cc; 4s processwrapper-sandbox ... (2 actions running)
+[2,292 / 2,925] Compiling shell_encryption/rns/rns_polynomial.cc; 5s processwrapper-sandbox ... (2 actions, 1 running)
+[2,292 / 2,925] Compiling shell_encryption/rns/rns_polynomial.cc; 7s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling shell_encryption/rns/rns_polynomial.cc:
+In file included from external/shell-encryption+/shell_encryption/rns/rns_polynomial.cc:16:
+external/shell-encryption+/shell_encryption/rns/rns_polynomial.h:154:5: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+  154 |     output.NegateInPlace(moduli);
+      |     ^~~~~~~~~~~~~~~~~~~~ ~~~~~~
+external/shell-encryption+/shell_encryption/rns/rns_polynomial.cc:854:16: note: in instantiation of member function 'rlwe::RnsPolynomial<rlwe::MontgomeryInt<Uint16>>::Negate' requested here
+  854 | template class RnsPolynomial<MontgomeryInt<Uint16>>;
+      |                ^
+In file included from external/shell-encryption+/shell_encryption/rns/rns_polynomial.cc:16:
+external/shell-encryption+/shell_encryption/rns/rns_polynomial.h:154:5: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+  154 |     output.NegateInPlace(moduli);
+      |     ^~~~~~~~~~~~~~~~~~~~ ~~~~~~
+external/shell-encryption+/shell_encryption/rns/rns_polynomial.cc:855:16: note: in instantiation of member function 'rlwe::RnsPolynomial<rlwe::MontgomeryInt<Uint32>>::Negate' requested here
+  855 | template class RnsPolynomial<MontgomeryInt<Uint32>>;
+      |                ^
+In file included from external/shell-encryption+/shell_encryption/rns/rns_polynomial.cc:16:
+external/shell-encryption+/shell_encryption/rns/rns_polynomial.h:154:5: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+  154 |     output.NegateInPlace(moduli);
+      |     ^~~~~~~~~~~~~~~~~~~~ ~~~~~~
+external/shell-encryption+/shell_encryption/rns/rns_polynomial.cc:856:16: note: in instantiation of member function 'rlwe::RnsPolynomial<rlwe::MontgomeryInt<Uint64>>::Negate' requested here
+  856 | template class RnsPolynomial<MontgomeryInt<Uint64>>;
+      |                ^
+In file included from external/shell-encryption+/shell_encryption/rns/rns_polynomial.cc:16:
+external/shell-encryption+/shell_encryption/rns/rns_polynomial.h:154:5: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+  154 |     output.NegateInPlace(moduli);
+      |     ^~~~~~~~~~~~~~~~~~~~ ~~~~~~
+external/shell-encryption+/shell_encryption/rns/rns_polynomial.cc:857:16: note: in instantiation of member function 'rlwe::RnsPolynomial<rlwe::MontgomeryInt<absl::uint128>>::Negate' requested here
+  857 | template class RnsPolynomial<MontgomeryInt<absl::uint128>>;
+      |                ^
+In file included from external/shell-encryption+/shell_encryption/rns/rns_polynomial.cc:16:
+external/shell-encryption+/shell_encryption/rns/rns_polynomial.h:154:5: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+  154 |     output.NegateInPlace(moduli);
+      |     ^~~~~~~~~~~~~~~~~~~~ ~~~~~~
+external/shell-encryption+/shell_encryption/rns/rns_polynomial.cc:859:16: note: in instantiation of member function 'rlwe::RnsPolynomial<rlwe::MontgomeryInt<unsigned __int128>>::Negate' requested here
+  859 | template class RnsPolynomial<MontgomeryInt<unsigned __int128>>;
+      |                ^
+5 warnings generated.
+[2,294 / 2,925] Compiling src/google/protobuf/compiler/rust/accessors/map.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/compiler/rust/accessors/map.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/rust/accessors/map.cc:11:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,295 / 2,925] Compiling shell_encryption/rns/rns_ciphertext.cc; 2s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/compiler/rust/accessors/repeated_field.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/rust/accessors/repeated_field.cc:12:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,296 / 2,925] Compiling shell_encryption/rns/rns_ciphertext.cc; 5s processwrapper-sandbox ... (2 actions, 1 running)
+[2,298 / 2,925] Compiling src/google/protobuf/compiler/rust/accessors/singular_cord.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/compiler/rust/accessors/singular_cord.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/rust/accessors/singular_cord.cc:12:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,299 / 2,925] Compiling shell_encryption/rns/lazy_rns_polynomial.cc; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,301 / 2,925] Compiling src/google/protobuf/compiler/rust/accessors/singular_message.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,302 / 2,925] Compiling src/google/protobuf/compiler/rust/accessors/singular_message.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: From Compiling src/google/protobuf/compiler/rust/accessors/singular_message.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/rust/accessors/singular_message.cc:12:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,304 / 2,925] Compiling shell_wrapper/single_thread_hkdf.rs.cc; 1s processwrapper-sandbox ... (2 actions running)
+[2,306 / 2,925] Compiling src/google/protobuf/compiler/rust/accessors/singular_scalar.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/compiler/rust/accessors/singular_scalar.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/rust/accessors/singular_scalar.cc:12:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,307 / 2,925] Compiling shell_wrapper/shell_types.rs.cc; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,310 / 2,925] Compiling src/google/protobuf/compiler/rust/accessors/singular_string.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,312 / 2,925] Compiling src/google/protobuf/compiler/rust/accessors/singular_string.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/compiler/rust/accessors/singular_string.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/rust/accessors/singular_string.cc:12:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,313 / 2,925] Compiling src/google/protobuf/compiler/rust/accessors/with_presence.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/compiler/rust/accessors/with_presence.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/rust/accessors/with_presence.cc:13:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,314 / 2,925] Compiling src/google/protobuf/compiler/rust/accessors/unsupported_field.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,320 / 2,925] Compiling src/google/protobuf/compiler/rust/accessors/default_value.cc [for tool]; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,321 / 2,925] Compiling src/google/protobuf/compiler/rust/accessors/default_value.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[2,322 / 2,925] Compiling src/google/protobuf/compiler/rust/oneof.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: From Compiling src/google/protobuf/compiler/rust/oneof.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/rust/oneof.cc:16:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,326 / 2,925] Compiling src/google/protobuf/compiler/rust/message.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,327 / 2,925] Compiling src/google/protobuf/compiler/rust/message.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/compiler/rust/message.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/rust/message.cc:20:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,328 / 2,925] Compiling src/google/protobuf/compiler/rust/generator.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,329 / 2,925] Compiling src/google/protobuf/compiler/rust/generator.cc [for tool]; 4s processwrapper-sandbox ... (2 actions running)
+[2,334 / 2,925] Compiling src/google/protobuf/compiler/rust/crate_mapping.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[2,337 / 2,925] Compiling src/google/protobuf/compiler/ruby/ruby_generator.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,338 / 2,925] Compiling src/google/protobuf/compiler/python/generator.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,341 / 2,925] Compiling src/google/protobuf/compiler/python/generator.cc [for tool]; 3s processwrapper-sandbox ... (2 actions running)
+[2,342 / 2,925] Compiling src/google/protobuf/compiler/python/generator.cc [for tool]; 4s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: From Compiling src/google/protobuf/compiler/python/generator.cc [for tool]:
+external/protobuf+/src/google/protobuf/compiler/python/generator.cc:240:19: warning: 'MutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+  240 |   absl::MutexLock lock(&mutex_);
+      |                   ^
+external/abseil-cpp+/absl/synchronization/mutex.h:620:5: note: 'MutexLock' has been explicitly marked deprecated here
+  620 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+1 warning generated.
+[2,344 / 2,925] Compiling src/google/protobuf/compiler/php/php_generator.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/compiler/python/pyi_generator.cc [for tool]:
+external/protobuf+/src/google/protobuf/compiler/python/pyi_generator.cc:593:19: warning: 'MutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+  593 |   absl::MutexLock lock(&mutex_);
+      |                   ^
+external/abseil-cpp+/absl/synchronization/mutex.h:620:5: note: 'MutexLock' has been explicitly marked deprecated here
+  620 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+1 warning generated.
+[2,345 / 2,925] Compiling src/google/protobuf/compiler/php/php_generator.cc [for tool]; 4s processwrapper-sandbox ... (2 actions, 1 running)
+[2,349 / 2,925] Compiling src/google/protobuf/compiler/objectivec/line_consumer.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,354 / 2,925] Compiling src/google/protobuf/compiler/objectivec/names.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,355 / 2,925] Compiling src/google/protobuf/compiler/objectivec/enum.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,356 / 2,925] Compiling src/google/protobuf/compiler/objectivec/tf_decode_data.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,357 / 2,925] Compiling src/google/protobuf/compiler/objectivec/field.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,358 / 2,925] Compiling src/google/protobuf/compiler/objectivec/field.cc [for tool]; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[2,359 / 2,925] Compiling src/google/protobuf/compiler/objectivec/message.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,360 / 2,925] Compiling src/google/protobuf/compiler/objectivec/message.cc [for tool]; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[2,361 / 2,925] Compiling src/google/protobuf/compiler/objectivec/import_writer.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,362 / 2,925] Compiling src/google/protobuf/compiler/objectivec/helpers.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,362 / 2,925] Compiling src/google/protobuf/compiler/objectivec/helpers.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[2,363 / 2,925] Compiling src/google/protobuf/compiler/objectivec/map_field.cc [for tool]; 3s processwrapper-sandbox ... (2 actions running)
+[2,364 / 2,925] Compiling src/google/protobuf/compiler/objectivec/file.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[2,365 / 2,925] Compiling src/google/protobuf/compiler/objectivec/message_field.cc [for tool]; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[2,366 / 2,925] Compiling src/google/protobuf/compiler/objectivec/extension.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,367 / 2,925] Compiling src/google/protobuf/compiler/objectivec/extension.cc [for tool]; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[2,368 / 2,925] Compiling src/google/protobuf/compiler/objectivec/enum_field.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,369 / 2,925] Compiling src/google/protobuf/compiler/objectivec/enum_field.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,377 / 2,925] Compiling src/google/protobuf/compiler/java/internal_helpers.cc [for tool]; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,377 / 2,925] Compiling src/google/protobuf/compiler/java/internal_helpers.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/google/protobuf/compiler/java/name_resolver.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/java/name_resolver.cc:19:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/java/_virtual_includes/java_features_bootstrap/google/protobuf/compiler/java/java_features.pb.h:23:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/generated_message_bases.h:21:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/message.h:112:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.h:2575:29: warning: 'ReaderMutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+ 2575 |       absl::ReaderMutexLock lock(&pool->field_memo_table_mutex_);
+      |                             ^
+external/protobuf+/src/google/protobuf/compiler/java/name_resolver.cc:140:28: note: in instantiation of function template specialization 'google::protobuf::DescriptorPool::MemoizeProjection<google::protobuf::FileDescriptor, bool (*)(const google::protobuf::FileDescriptor *)>' requested here
+  140 |     return DescriptorPool::MemoizeProjection(descriptor, func);
+      |                            ^
+external/protobuf+/src/google/protobuf/compiler/java/name_resolver.cc:152:29: note: in instantiation of function template specialization 'google::protobuf::compiler::java::MemoizeProjection::operator()<google::protobuf::FileDescriptor, bool (*)(const google::protobuf::FileDescriptor *)>' requested here
+  152 |   return MemoizeProjection()(file, ComputeNeedsOuterClassSuffix);
+      |                             ^
+external/abseil-cpp+/absl/synchronization/mutex.h:663:5: note: 'ReaderMutexLock' has been explicitly marked deprecated here
+  663 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+In file included from external/protobuf+/src/google/protobuf/compiler/java/name_resolver.cc:19:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/java/_virtual_includes/java_features_bootstrap/google/protobuf/compiler/java/java_features.pb.h:23:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/generated_message_bases.h:21:
+In file included from bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/message.h:112:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.h:2584:23: warning: 'MutexLock' is deprecated: Use the constructor that takes a reference instead [-Wdeprecated-declarations]
+ 2584 |       absl::MutexLock lock(&pool->field_memo_table_mutex_);
+      |                       ^
+external/abseil-cpp+/absl/synchronization/mutex.h:620:5: note: 'MutexLock' has been explicitly marked deprecated here
+  620 |   [[deprecated("Use the constructor that takes a reference instead")]]
+      |     ^
+2 warnings generated.
+[2,378 / 2,925] Compiling src/google/protobuf/compiler/java/internal_helpers.cc [for tool]; 4s processwrapper-sandbox ... (2 actions, 1 running)
+[2,387 / 2,925] Compiling src/google/protobuf/compiler/java/full/string_field.cc [for tool]; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,388 / 2,925] Compiling src/google/protobuf/compiler/java/full/string_field.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[2,389 / 2,925] Compiling src/google/protobuf/compiler/java/full/string_field.cc [for tool]; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[2,390 / 2,925] Compiling src/google/protobuf/compiler/java/full/primitive_field.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,390 / 2,925] Compiling src/google/protobuf/compiler/java/full/primitive_field.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[2,391 / 2,925] Compiling src/google/protobuf/compiler/java/lite/enum_field.cc [for tool]; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[2,392 / 2,925] Compiling src/google/protobuf/compiler/java/full/message_field.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,393 / 2,925] Compiling src/google/protobuf/compiler/java/full/message_field.cc [for tool]; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[2,394 / 2,925] Compiling src/google/protobuf/compiler/java/lite/make_field_gens.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,395 / 2,925] Compiling src/google/protobuf/compiler/java/full/map_field.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,395 / 2,925] Compiling src/google/protobuf/compiler/java/full/map_field.cc [for tool]; 4s processwrapper-sandbox ... (2 actions running)
+[2,396 / 2,925] Compiling src/google/protobuf/compiler/java/lite/map_field.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[2,397 / 2,925] Compiling src/google/protobuf/compiler/java/full/enum_field.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,397 / 2,925] Compiling src/google/protobuf/compiler/java/full/enum_field.cc [for tool]; 3s processwrapper-sandbox ... (2 actions running)
+[2,399 / 2,925] Compiling src/google/protobuf/compiler/java/lite/message_field.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[2,400 / 2,925] Compiling src/google/protobuf/compiler/java/full/make_field_gens.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,401 / 2,925] Compiling src/google/protobuf/compiler/java/lite/primitive_field.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,402 / 2,925] Compiling src/google/protobuf/compiler/java/lite/primitive_field.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[2,403 / 2,925] Compiling src/google/protobuf/compiler/java/full/enum.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,408 / 2,925] Compiling src/google/protobuf/compiler/java/lite/string_field.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,413 / 2,925] Compiling src/google/protobuf/compiler/java/lite/string_field.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[2,414 / 2,925] Compiling src/google/protobuf/compiler/java/lite/string_field.cc [for tool]; 3s processwrapper-sandbox ... (2 actions running)
+[2,415 / 2,925] Compiling src/google/protobuf/compiler/csharp/csharp_enum_field.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,416 / 2,925] Compiling src/google/protobuf/compiler/java/full/extension.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,417 / 2,925] Compiling src/google/protobuf/compiler/csharp/csharp_generator.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,418 / 2,925] Compiling src/google/protobuf/compiler/java/full/generator_factory.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,419 / 2,925] Compiling src/google/protobuf/compiler/csharp/csharp_map_field.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,419 / 2,925] Compiling src/google/protobuf/compiler/csharp/csharp_map_field.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[2,420 / 2,925] Compiling src/google/protobuf/compiler/java/full/message.cc [for tool]; 3s processwrapper-sandbox ... (2 actions running)
+[2,421 / 2,925] Compiling src/google/protobuf/compiler/csharp/csharp_message_field.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,422 / 2,925] Compiling src/google/protobuf/compiler/java/full/message_builder.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,423 / 2,925] Compiling src/google/protobuf/compiler/java/full/message_builder.cc [for tool]; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[2,424 / 2,925] Compiling src/google/protobuf/compiler/csharp/csharp_source_generator_base.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,425 / 2,925] Compiling src/google/protobuf/compiler/csharp/csharp_source_generator_base.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,426 / 2,925] Compiling src/google/protobuf/compiler/kotlin/generator.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,427 / 2,925] Compiling src/google/protobuf/compiler/kotlin/generator.cc [for tool]; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[2,428 / 2,925] Compiling src/google/protobuf/compiler/csharp/names.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,429 / 2,925] Compiling src/google/protobuf/compiler/kotlin/field.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,429 / 2,925] Compiling src/google/protobuf/compiler/kotlin/field.cc [for tool]; 3s processwrapper-sandbox ... (2 actions running)
+[2,431 / 2,925] Compiling src/google/protobuf/compiler/kotlin/file.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,432 / 2,925] Compiling src/google/protobuf/compiler/csharp/csharp_repeated_message_field.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,433 / 2,925] Compiling src/google/protobuf/compiler/kotlin/message.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,434 / 2,925] Compiling src/google/protobuf/compiler/kotlin/message.cc [for tool]; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[2,435 / 2,925] Compiling src/google/protobuf/compiler/csharp/csharp_primitive_field.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,436 / 2,925] Compiling src/google/protobuf/compiler/java/context.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,437 / 2,925] Compiling src/google/protobuf/compiler/csharp/csharp_message.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,438 / 2,925] Compiling src/google/protobuf/compiler/java/file.cc [for tool]; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[2,439 / 2,925] Compiling src/google/protobuf/compiler/csharp/csharp_helpers.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,439 / 2,925] Compiling src/google/protobuf/compiler/csharp/csharp_helpers.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[2,440 / 2,925] Compiling src/google/protobuf/compiler/java/generator.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[2,441 / 2,925] Compiling src/google/protobuf/compiler/csharp/csharp_field_base.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,442 / 2,925] Compiling src/google/protobuf/compiler/java/shared_code_generator.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,443 / 2,925] Compiling src/google/protobuf/compiler/csharp/csharp_enum.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,444 / 2,925] Compiling src/google/protobuf/compiler/java/lite/enum.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,449 / 2,925] Compiling src/google/protobuf/compiler/java/lite/enum.cc [for tool]; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[2,456 / 2,925] Compiling src/google/protobuf/compiler/java/lite/extension.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,458 / 2,925] Compiling src/google/protobuf/compiler/java/lite/extension.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[2,459 / 2,925] Compiling Rust rlib syn v2.0.119 (97 files) [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,459 / 2,925] Compiling Rust rlib syn v2.0.119 (97 files) [for tool]; 3s processwrapper-sandbox ... (2 actions running)
+[2,460 / 2,925] Compiling src/google/protobuf/compiler/java/lite/generator_factory.cc [for tool]; 9s processwrapper-sandbox ... (2 actions, 1 running)
+[2,461 / 2,925] Compiling Rust proc-macro protobuf_macros (1 file) [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,462 / 2,925] Compiling src/google/protobuf/compiler/java/lite/message.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,467 / 2,925] Compiling src/google/protobuf/compiler/java/lite/message.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[2,468 / 2,925] Compiling src/google/protobuf/compiler/java/lite/message.cc [for tool]; 5s processwrapper-sandbox ... (2 actions, 1 running)
+[2,470 / 2,925] Compiling src/google/protobuf/compiler/java/lite/message.cc [for tool]; 7s processwrapper-sandbox ... (2 actions running)
+[2,471 / 2,925] Compiling src/google/protobuf/compiler/java/lite/message.cc [for tool]; 8s processwrapper-sandbox ... (2 actions, 1 running)
+[2,477 / 2,925] Compiling src/google/protobuf/compiler/java/lite/message_builder.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,478 / 2,925] Compiling src/google/protobuf/compiler/java/lite/message_builder.cc [for tool]; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[2,480 / 2,925] Compiling willow/proto/shell/ciphertexts.pb.cc; 1s processwrapper-sandbox ... (2 actions running)
+[2,483 / 2,925] Compiling src/google/protobuf/compiler/java/full/service.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[2,484 / 2,925] Compiling Rust rlib syn v2.0.119 (97 files) [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,484 / 2,925] Compiling Rust rlib syn v2.0.119 (97 files) [for tool]; 3s processwrapper-sandbox ... (2 actions running)
+[2,485 / 2,925] Compiling src/google/protobuf/compiler/java/field_common.cc [for tool]; 10s processwrapper-sandbox ... (2 actions, 1 running)
+[2,485 / 2,925] Compiling src/google/protobuf/compiler/java/field_common.cc [for tool]; 11s processwrapper-sandbox ... (2 actions running)
+[2,486 / 2,925] Compiling Rust proc-macro thiserror_impl v1.0.69 (10 files) [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[2,487 / 2,925] Compiling src/google/protobuf/compiler/java/doc_comment.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,487 / 2,925] Compiling src/google/protobuf/compiler/java/doc_comment.cc [for tool]; 3s processwrapper-sandbox ... (2 actions running)
+[2,488 / 2,925] Compiling src/google/protobuf/compiler/java/doc_comment.cc [for tool]; 6s processwrapper-sandbox ... (2 actions, 1 running)
+[2,495 / 2,925] Compiling src/google/protobuf/compiler/java/doc_comment.cc [for tool]; 7s processwrapper-sandbox ... (2 actions, 1 running)
+[2,497 / 2,925] Compiling shell_wrapper/shell_serialization.rs.cc; 1s processwrapper-sandbox ... (2 actions running)
+[2,498 / 2,925] Compiling src/google/protobuf/compiler/java/helpers.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,500 / 2,925] Compiling shell_wrapper/shell_serialization.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: From Compiling shell_wrapper/shell_serialization.cc:
+In file included from shell_wrapper/shell_serialization.cc:22:
+external/abseil-cpp+/absl/log/log.h:218:9: warning: 'LOG' macro redefined [-Wmacro-redefined]
+  218 | #define LOG(severity) ABSL_LOG_INTERNAL_LOG_IMPL(_##severity)
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:476:9: note: previous definition is here
+  476 | #define LOG(severity) COMPACT_GOOGLE_LOG_##severity.stream()
+      |         ^
+In file included from shell_wrapper/shell_serialization.cc:22:
+external/abseil-cpp+/absl/log/log.h:224:9: warning: 'PLOG' macro redefined [-Wmacro-redefined]
+  224 | #define PLOG(severity) ABSL_LOG_INTERNAL_PLOG_IMPL(_##severity)
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:881:9: note: previous definition is here
+  881 | #define PLOG(severity) GOOGLE_PLOG(severity, 0).stream()
+      |         ^
+In file included from shell_wrapper/shell_serialization.cc:22:
+external/abseil-cpp+/absl/log/log.h:231:9: warning: 'DLOG' macro redefined [-Wmacro-redefined]
+  231 | #define DLOG(severity) ABSL_LOG_INTERNAL_DLOG_IMPL(_##severity)
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1088:11: note: previous definition is here
+ 1088 | #  define DLOG(severity)  \
+      |           ^
+In file included from shell_wrapper/shell_serialization.cc:22:
+external/abseil-cpp+/absl/log/log.h:250:9: warning: 'VLOG' macro redefined [-Wmacro-redefined]
+  250 | #define VLOG(verbose_level) ABSL_LOG_INTERNAL_VLOG_IMPL(verbose_level)
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1182:9: note: previous definition is here
+ 1182 | #define VLOG(verboselevel) LOG_IF(INFO, VLOG_IS_ON(verboselevel))
+      |         ^
+In file included from shell_wrapper/shell_serialization.cc:22:
+external/abseil-cpp+/absl/log/log.h:254:9: warning: 'DVLOG' macro redefined [-Wmacro-redefined]
+  254 | #define DVLOG(verbose_level) ABSL_LOG_INTERNAL_DVLOG_IMPL(verbose_level)
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1093:11: note: previous definition is here
+ 1093 | #  define DVLOG(verboselevel)               \
+      |           ^
+In file included from shell_wrapper/shell_serialization.cc:22:
+external/abseil-cpp+/absl/log/log.h:264:9: warning: 'LOG_IF' macro redefined [-Wmacro-redefined]
+  264 | #define LOG_IF(severity, condition) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:581:9: note: previous definition is here
+  581 | #define LOG_IF(severity, condition) \
+      |         ^
+In file included from shell_wrapper/shell_serialization.cc:22:
+external/abseil-cpp+/absl/log/log.h:266:9: warning: 'PLOG_IF' macro redefined [-Wmacro-redefined]
+  266 | #define PLOG_IF(severity, condition) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:887:9: note: previous definition is here
+  887 | #define PLOG_IF(severity, condition) \
+      |         ^
+In file included from shell_wrapper/shell_serialization.cc:22:
+external/abseil-cpp+/absl/log/log.h:268:9: warning: 'DLOG_IF' macro redefined [-Wmacro-redefined]
+  268 | #define DLOG_IF(severity, condition) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1099:11: note: previous definition is here
+ 1099 | #  define DLOG_IF(severity, condition) \
+      |           ^
+In file included from shell_wrapper/shell_serialization.cc:22:
+external/abseil-cpp+/absl/log/log.h:315:9: warning: 'LOG_EVERY_N' macro redefined [-Wmacro-redefined]
+  315 | #define LOG_EVERY_N(severity, n) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1011:9: note: previous definition is here
+ 1011 | #define LOG_EVERY_N(severity, n) \
+      |         ^
+In file included from shell_wrapper/shell_serialization.cc:22:
+external/abseil-cpp+/absl/log/log.h:317:9: warning: 'LOG_FIRST_N' macro redefined [-Wmacro-redefined]
+  317 | #define LOG_FIRST_N(severity, n) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1023:9: note: previous definition is here
+ 1023 | #define LOG_FIRST_N(severity, n) \
+      |         ^
+In file included from shell_wrapper/shell_serialization.cc:22:
+external/abseil-cpp+/absl/log/log.h:324:9: warning: 'PLOG_EVERY_N' macro redefined [-Wmacro-redefined]
+  324 | #define PLOG_EVERY_N(severity, n) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1020:9: note: previous definition is here
+ 1020 | #define PLOG_EVERY_N(severity, n) \
+      |         ^
+In file included from shell_wrapper/shell_serialization.cc:22:
+external/abseil-cpp+/absl/log/log.h:333:9: warning: 'DLOG_EVERY_N' macro redefined [-Wmacro-redefined]
+  333 | #define DLOG_EVERY_N(severity, n) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1105:11: note: previous definition is here
+ 1105 | #  define DLOG_EVERY_N(severity, n) \
+      |           ^
+In file included from shell_wrapper/shell_serialization.cc:22:
+external/abseil-cpp+/absl/log/log.h:335:9: warning: 'DLOG_FIRST_N' macro redefined [-Wmacro-redefined]
+  335 | #define DLOG_FIRST_N(severity, n) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1116:11: note: previous definition is here
+ 1116 | #  define DLOG_FIRST_N(severity, n) \
+      |           ^
+In file included from shell_wrapper/shell_serialization.cc:22:
+external/abseil-cpp+/absl/log/log.h:342:9: warning: 'VLOG_EVERY_N' macro redefined [-Wmacro-redefined]
+  342 | #define VLOG_EVERY_N(severity, n) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1187:9: note: previous definition is here
+ 1187 | #define VLOG_EVERY_N(verboselevel, n) \
+      |         ^
+In file included from shell_wrapper/shell_serialization.cc:22:
+external/abseil-cpp+/absl/log/log.h:351:9: warning: 'LOG_IF_EVERY_N' macro redefined [-Wmacro-redefined]
+  351 | #define LOG_IF_EVERY_N(severity, condition, n) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1026:9: note: previous definition is here
+ 1026 | #define LOG_IF_EVERY_N(severity, condition, n)            \
+      |         ^
+In file included from shell_wrapper/shell_serialization.cc:22:
+external/abseil-cpp+/absl/log/log.h:369:9: warning: 'DLOG_IF_EVERY_N' macro redefined [-Wmacro-redefined]
+  369 | #define DLOG_IF_EVERY_N(severity, condition, n) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1110:11: note: previous definition is here
+ 1110 | #  define DLOG_IF_EVERY_N(severity, condition, n) \
+      |           ^
+16 warnings generated.
+[2,507 / 2,925] Compiling src/google/protobuf/compiler/java/names.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,508 / 2,925] Compiling src/google/protobuf/compiler/java/names.cc [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[2,509 / 2,925] Compiling shell_encryption/sampler/discrete_gaussian.cc; 1s processwrapper-sandbox ... (2 actions running)
+[2,518 / 2,925] Compiling shell_encryption/rns/coefficient_encoder.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,519 / 2,925] Compiling src/google/protobuf/compiler/rust/message.cc [for tool]; 3s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: From Compiling src/google/protobuf/compiler/rust/message.cc [for tool]:
+In file included from external/protobuf+/src/google/protobuf/compiler/rust/message.cc:20:
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/compiler/cpp/_virtual_includes/names_internal/google/protobuf/compiler/cpp/helpers.h:348:24: warning: 'weak' is deprecated [-Wdeprecated-declarations]
+  348 |   if (field->options().weak()) {
+      |                        ^
+bazel-out/k8-opt-exec-ST-d57f47055a04/bin/external/protobuf+/src/google/protobuf/_virtual_includes/protobuf/google/protobuf/descriptor.pb.h:7785:5: note: 'weak' has been explicitly marked deprecated here
+ 7785 |   [[deprecated]] bool weak() const;
+      |     ^
+1 warning generated.
+[2,521 / 2,925] Compiling Rust rlib regex_syntax v0.8.11 (34 files); 1s processwrapper-sandbox ... (2 actions running)
+[2,522 / 2,925] Compiling src/google/protobuf/compiler/rust/enum.cc [for tool]; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[2,523 / 2,925] Compiling src/google/protobuf/compiler/rust/enum.cc [for tool]; 5s processwrapper-sandbox ... (2 actions running)
+[2,524 / 2,925] Compiling src/google/protobuf/compiler/rust/enum.cc [for tool]; 9s processwrapper-sandbox ... (2 actions, 1 running)
+[2,526 / 2,925] Compiling src/google/protobuf/compiler/rust/main.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,527 / 2,925] Compiling src/google/protobuf/compiler/rust/main.cc [for tool]; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,528 / 2,925] Compiling shell_encryption/multi_party/secret_key_share.cc; 1s processwrapper-sandbox ... (2 actions running)
+[2,529 / 2,925] Compiling shell_encryption/multi_party/secret_key_share.cc; 4s processwrapper-sandbox ... (2 actions, 1 running)
+[2,533 / 2,925] Compiling upb_generator/plugin.cc [for tool]; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,535 / 2,925] Compiling ssl/dtls_record.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,536 / 2,925] Compiling upb_generator/file_layout.cc [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,538 / 2,925] Compiling upb_generator/common.cc [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[2,544 / 2,925] Compiling ssl/handshake_server.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,550 / 2,925] Compiling ssl/s3_lib.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,557 / 2,925] Compiling ssl/ssl_buffer.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,566 / 2,925] Compiling willow/proto/willow/messages.pb.thunks.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,567 / 2,925] Compiling willow/proto/willow/messages.pb.thunks.cc; 2s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling willow/proto/willow/messages.pb.thunks.cc:
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:310:15: warning: 'has_partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  310 |   return msg->has_partial_decryption_sum();
+      |               ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2504:19: note: 'has_partial_decryption_sum' has been explicitly marked deprecated here
+ 2504 |   [[nodiscard]] [[deprecated]]  bool has_partial_decryption_sum()
+      |                   ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:312:146: warning: 'clear_partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  312 | void proto2_rust_thunk_secure_aggregation_willow_ServerState_partial_decryption_sum_clear(::secure_aggregation::willow::ServerState* msg) { msg->clear_partial_decryption_sum(); }
+      |                                                                                                                                                  ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2506:5: note: 'clear_partial_decryption_sum' has been explicitly marked deprecated here
+ 2506 |   [[deprecated]]  void clear_partial_decryption_sum() ;
+      |     ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:314:41: warning: 'partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  314 |   return static_cast<const void*>(&msg->partial_decryption_sum());
+      |                                         ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2507:5: note: 'partial_decryption_sum' has been explicitly marked deprecated here
+ 2507 |   [[deprecated]] const ::secure_aggregation::willow::ShellAhePartialDecryption& partial_decryption_sum() const;
+      |     ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:317:34: warning: 'mutable_partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  317 |   return static_cast<void*>(msg->mutable_partial_decryption_sum());
+      |                                  ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2509:5: note: 'mutable_partial_decryption_sum' has been explicitly marked deprecated here
+ 2509 |   [[deprecated]] ::secure_aggregation::willow::ShellAhePartialDecryption* PROTOBUF_NONNULL mutable_partial_decryption_sum();
+      |     ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:320:8: warning: 'set_allocated_partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  320 |   msg->set_allocated_partial_decryption_sum(sub_msg);
+      |        ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2510:5: note: 'set_allocated_partial_decryption_sum' has been explicitly marked deprecated here
+ 2510 |   [[deprecated]] void set_allocated_partial_decryption_sum(::secure_aggregation::willow::ShellAhePartialDecryption* PROTOBUF_NULLABLE value);
+      |     ^
+5 warnings generated.
+[2,572 / 2,925] Compiling willow/proto/zk/proofs.pb.thunks.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,574 / 2,925] Compiling willow/proto/zk/proofs.pb.thunks.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,580 / 2,925] Compiling willow/proto/shell/ciphertexts.pb.thunks.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,584 / 2,925] Compiling external/shell-encryption+/shell_encryption/rns/rns_serialization.pb.thunks.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,585 / 2,925] Compiling external/shell-encryption+/shell_encryption/rns/rns_serialization.pb.thunks.cc; 1s processwrapper-sandbox ... (2 actions running)
+[2,592 / 2,925] Compiling willow/proto/willow/aggregation_config.pb.thunks.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,594 / 2,925] Compiling willow/proto/willow/aggregation_config.pb.thunks.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: From Compiling willow/proto/willow/aggregation_config.pb.thunks.cc:
+bazel-out/k8-opt/bin/willow/proto/willow/aggregation_config.pb.thunks.cc:39:32: warning: 'session_id' is deprecated [-Wdeprecated-declarations]
+   39 |   absl::string_view val = msg->session_id();
+      |                                ^
+bazel-out/k8-opt/bin/willow/proto/willow/aggregation_config.pb.h:482:5: note: 'session_id' has been explicitly marked deprecated here
+  482 |   [[deprecated]] const ::std::string& session_id() const;
+      |     ^
+bazel-out/k8-opt/bin/willow/proto/willow/aggregation_config.pb.thunks.cc:43:8: warning: 'set_session_id' is deprecated [-Wdeprecated-declarations]
+   43 |   msg->set_session_id(std::move(*s));
+      |        ^
+bazel-out/k8-opt/bin/willow/proto/willow/aggregation_config.pb.h:711:53: note: 'set_session_id' has been explicitly marked deprecated here
+  711 | PROTOBUF_ALWAYS_INLINE void AggregationConfigProto::set_session_id(Arg_&& arg, Args_... args) {
+      |                                                     ^
+bazel-out/k8-opt/bin/willow/proto/willow/aggregation_config.pb.thunks.cc:43:8: warning: 'set_session_id<std::basic_string<char>>' is deprecated [-Wdeprecated-declarations]
+   43 |   msg->set_session_id(std::move(*s));
+      |        ^
+bazel-out/k8-opt/bin/willow/proto/willow/aggregation_config.pb.h:484:5: note: 'set_session_id<std::basic_string<char>>' has been explicitly marked deprecated here
+  484 |   [[deprecated]] void set_session_id(Arg_&& arg, Args_... args);
+      |     ^
+3 warnings generated.
+[2,601 / 2,925] Compiling Rust rlib messages_proto (2 files); 0s processwrapper-sandbox ... (2 actions running)
+[2,611 / 2,925] Compiling ssl/ssl_lib.cc; 1s processwrapper-sandbox ... (2 actions running)
+[2,617 / 2,925] Compiling ssl/ssl_key_share.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,618 / 2,925] Compiling external/shell-encryption+/shell_encryption/serialization.pb.thunks.cc; 1s processwrapper-sandbox ... (2 actions running)
+[2,622 / 2,925] Compiling ssl/ssl_asn1.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,624 / 2,925] Compiling ssl/s3_both.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,627 / 2,925] Compiling ssl/encrypted_client_hello.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,629 / 2,925] Compiling ssl/d1_pkt.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,634 / 2,925] Compiling shell_encryption/prng/chacha_prng_util.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,645 / 2,925] Compiling shell_encryption/prng/single_thread_chacha_prng.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,647 / 2,925] Compiling shell_encryption/multi_party/public_parameter.cc; 2s processwrapper-sandbox ... (2 actions running)
+[2,648 / 2,925] Compiling shell_encryption/multi_party/public_key_share.cc; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,654 / 2,925] Compiling shell_encryption/multi_party/public_key_share.cc; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[2,660 / 2,925] Compiling shell_encryption/multi_party/public_key_share.cc; 4s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: From Compiling shell_encryption/multi_party/public_key_share.cc:
+In file included from external/shell-encryption+/shell_encryption/multi_party/public_key_share.cc:15:
+In file included from external/shell-encryption+/shell_encryption/multi_party/public_key_share.h:24:
+In file included from external/shell-encryption+/shell_encryption/multi_party/public_parameter.h:30:
+external/shell-encryption+/shell_encryption/rns/rns_polynomial.h:154:5: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+  154 |     output.NegateInPlace(moduli);
+      |     ^~~~~~~~~~~~~~~~~~~~ ~~~~~~
+external/shell-encryption+/shell_encryption/multi_party/public_key_share.cc:123:65: note: in instantiation of member function 'rlwe::RnsPolynomial<rlwe::MontgomeryInt<Uint32>>::Negate' requested here
+  123 |                         public_parameter->PublicKeyComponentA().Negate(moduli));
+      |                                                                 ^
+In file included from external/shell-encryption+/shell_encryption/multi_party/public_key_share.cc:15:
+In file included from external/shell-encryption+/shell_encryption/multi_party/public_key_share.h:24:
+In file included from external/shell-encryption+/shell_encryption/multi_party/public_parameter.h:30:
+external/shell-encryption+/shell_encryption/rns/rns_polynomial.h:154:5: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+  154 |     output.NegateInPlace(moduli);
+      |     ^~~~~~~~~~~~~~~~~~~~ ~~~~~~
+external/shell-encryption+/shell_encryption/multi_party/public_key_share.cc:123:65: note: in instantiation of member function 'rlwe::RnsPolynomial<rlwe::MontgomeryInt<Uint64>>::Negate' requested here
+  123 |                         public_parameter->PublicKeyComponentA().Negate(moduli));
+      |                                                                 ^
+In file included from external/shell-encryption+/shell_encryption/multi_party/public_key_share.cc:15:
+In file included from external/shell-encryption+/shell_encryption/multi_party/public_key_share.h:24:
+In file included from external/shell-encryption+/shell_encryption/multi_party/public_parameter.h:30:
+external/shell-encryption+/shell_encryption/rns/rns_polynomial.h:154:5: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+  154 |     output.NegateInPlace(moduli);
+      |     ^~~~~~~~~~~~~~~~~~~~ ~~~~~~
+external/shell-encryption+/shell_encryption/multi_party/public_key_share.cc:123:65: note: in instantiation of member function 'rlwe::RnsPolynomial<rlwe::MontgomeryInt<absl::uint128>>::Negate' requested here
+  123 |                         public_parameter->PublicKeyComponentA().Negate(moduli));
+      |                                                                 ^
+In file included from external/shell-encryption+/shell_encryption/multi_party/public_key_share.cc:15:
+In file included from external/shell-encryption+/shell_encryption/multi_party/public_key_share.h:24:
+In file included from external/shell-encryption+/shell_encryption/multi_party/public_parameter.h:30:
+external/shell-encryption+/shell_encryption/rns/rns_polynomial.h:154:5: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+  154 |     output.NegateInPlace(moduli);
+      |     ^~~~~~~~~~~~~~~~~~~~ ~~~~~~
+external/shell-encryption+/shell_encryption/multi_party/public_key_share.cc:123:65: note: in instantiation of member function 'rlwe::RnsPolynomial<rlwe::MontgomeryInt<unsigned __int128>>::Negate' requested here
+  123 |                         public_parameter->PublicKeyComponentA().Negate(moduli));
+      |                                                                 ^
+4 warnings generated.
+[2,663 / 2,925] Compiling shell_encryption/rns/rns_bfv_ciphertext.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,663 / 2,925] Compiling shell_encryption/rns/rns_bfv_ciphertext.cc; 2s processwrapper-sandbox ... (2 actions running)
+[2,664 / 2,925] Compiling shell_encryption/rns/rns_bfv_ciphertext.cc; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[2,665 / 2,925] Compiling shell_encryption/rns/rns_bfv_ciphertext.cc; 5s processwrapper-sandbox ... (2 actions running)
+[2,667 / 2,925] Compiling shell_encryption/rns/rns_bfv_ciphertext.cc; 6s processwrapper-sandbox
+[2,675 / 2,925] Compiling shell_wrapper/ahe.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,678 / 2,925] Compiling shell_wrapper/ahe.cc; 2s processwrapper-sandbox ... (2 actions running)
+[2,683 / 2,925] Compiling shell_wrapper/ahe.cc; 3s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: From Compiling shell_wrapper/ahe.cc:
+In file included from shell_wrapper/ahe.cc:35:
+external/shell-encryption+/shell_encryption/multi_party/public_key.h:163:11: warning: unused variable 't' [-Wunused-variable]
+  163 |   Integer t = encoder->PlaintextModulus();
+      |           ^
+shell_wrapper/ahe.cc:226:35: note: in instantiation of function template specialization 'rlwe::multi_party::PublicKey<rlwe::MontgomeryInt<Uint64>>::EncryptExplicit<rlwe::CoefficientEncoder<rlwe::MontgomeryInt<Uint64>>>' requested here
+  226 |   return MakeFfiStatus(public_key.EncryptExplicit(
+      |                                   ^
+1 warning generated.
+[2,687 / 2,925] Compiling Rust rlib zerocopy v0.8.63 (142 files); 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,696 / 2,925] Compiling Rust rlib zerocopy v0.8.63 (142 files); 2s processwrapper-sandbox ... (2 actions running)
+[2,697 / 2,925] Compiling Rust proc-macro zeroize_derive v1.5.0 (1 file) [for tool]; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[2,703 / 2,925] Compiling Rust proc-macro curve25519_dalek_derive v0.1.1 (2 files) [for tool]; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,703 / 2,925] Compiling Rust proc-macro curve25519_dalek_derive v0.1.1 (2 files) [for tool]; 2s processwrapper-sandbox ... (2 actions running)
+[2,712 / 2,925] Compiling Rust bin _bs_ (20 files) [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[2,718 / 2,925] Compiling Rust rlib syn v3.0.10 (96 files) [for tool]; 0s processwrapper-sandbox ... (2 actions running)
+[2,721 / 2,925] Compiling Rust rlib syn v3.0.10 (96 files) [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,722 / 2,925] Compiling shell_wrapper/kahe.rs.cc; 9s processwrapper-sandbox ... (2 actions, 1 running)
+[2,724 / 2,925] Compiling Rust proc-macro serde_derive v1.0.229 (28 files) [for tool]; 1s processwrapper-sandbox ... (2 actions running)
+[2,725 / 2,925] Compiling shell_wrapper/kahe.cc; 7s processwrapper-sandbox ... (2 actions, 1 running)
+[2,728 / 2,925] Compiling Rust rlib curve25519_dalek v4.1.3 (50 files); 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,734 / 2,925] Compiling rust/cpp_kernel/repeated.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,737 / 2,925] Compiling rust/cpp_kernel/repeated.cc; 1s processwrapper-sandbox ... (2 actions running)
+[2,739 / 2,925] Compiling rust/cpp_kernel/repeated.cc; 2s processwrapper-sandbox ... (2 actions running)
+[2,740 / 2,925] Compiling rust/cpp_kernel/message.cc; 1s processwrapper-sandbox ... (2 actions running)
+[2,741 / 2,925] Compiling rust/cpp_kernel/map.cc; 1s processwrapper-sandbox ... (2 actions running)
+[2,743 / 2,925] Compiling rust/cpp_kernel/compare.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,746 / 2,925] Compiling src/gflags.cc; 0s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling src/signalhandler.cc:
+external/glog+/src/signalhandler.cc:246:11: warning: Symbolize functionality is not available for target platform: stack dump will contain empty frames. [-W#pragma-messages]
+  246 | #  pragma message( \
+      |           ^
+1 warning generated.
+[2,755 / 2,925] Compiling src/logging.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,770 / 2,925] Compiling src/logging.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,784 / 2,925] Compiling src/logging.cc; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,793 / 2,925] Compiling src/logging.cc; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[2,800 / 2,925] Compiling crypto/x509/x509name.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,806 / 2,925] Compiling crypto/x509/x509_def.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,809 / 2,925] Compiling tink/internal/aes_util.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,815 / 2,925] Compiling crypto/x509/rsa_pss.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,821 / 2,925] Compiling crypto/trust_token/voprf.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,831 / 2,925] Compiling crypto/refcount.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,840 / 2,925] Compiling tink/aead/internal/aead_from_zero_copy.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,847 / 2,925] Compiling crypto/evp/p_ec.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,853 / 2,925] Compiling crypto/curve25519/spake25519.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,861 / 2,925] Compiling crypto/cipher/e_tls.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,871 / 2,925] Compiling crypto/bio/bio_mem.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,881 / 2,925] Compiling tink/subtle/common_enums.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,890 / 2,925] Compiling crypto/asn1/a_mbstr.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,899 / 2,925] Compiling crypto/fipsmodule/bcm.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,902 / 2,925] Compiling crypto/fipsmodule/bcm.cc; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,904 / 2,925] Compiling crypto/fipsmodule/bcm.cc; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[2,905 / 2,925] Compiling crypto/fipsmodule/bcm.cc; 4s processwrapper-sandbox ... (2 actions running)
+[2,907 / 2,925] Compiling crypto/fipsmodule/bcm.cc; 5s processwrapper-sandbox ... (2 actions running)
+[2,908 / 2,925] Compiling crypto/fipsmodule/bcm.cc; 6s processwrapper-sandbox ... (2 actions running)
+[2,909 / 2,925] Compiling crypto/fipsmodule/bcm.cc; 7s processwrapper-sandbox ... (2 actions running)
+[2,912 / 2,925] Compiling crypto/fipsmodule/bcm.cc; 8s processwrapper-sandbox ... (2 actions running)
+[2,914 / 2,925] Compiling crypto/fipsmodule/bcm.cc; 9s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling shell_wrapper/shell_types.cc:
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:218:9: warning: 'LOG' macro redefined [-Wmacro-redefined]
+  218 | #define LOG(severity) ABSL_LOG_INTERNAL_LOG_IMPL(_##severity)
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:476:9: note: previous definition is here
+  476 | #define LOG(severity) COMPACT_GOOGLE_LOG_##severity.stream()
+      |         ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:224:9: warning: 'PLOG' macro redefined [-Wmacro-redefined]
+  224 | #define PLOG(severity) ABSL_LOG_INTERNAL_PLOG_IMPL(_##severity)
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:881:9: note: previous definition is here
+  881 | #define PLOG(severity) GOOGLE_PLOG(severity, 0).stream()
+      |         ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:231:9: warning: 'DLOG' macro redefined [-Wmacro-redefined]
+  231 | #define DLOG(severity) ABSL_LOG_INTERNAL_DLOG_IMPL(_##severity)
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1088:11: note: previous definition is here
+ 1088 | #  define DLOG(severity)  \
+      |           ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:250:9: warning: 'VLOG' macro redefined [-Wmacro-redefined]
+  250 | #define VLOG(verbose_level) ABSL_LOG_INTERNAL_VLOG_IMPL(verbose_level)
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1182:9: note: previous definition is here
+ 1182 | #define VLOG(verboselevel) LOG_IF(INFO, VLOG_IS_ON(verboselevel))
+      |         ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:254:9: warning: 'DVLOG' macro redefined [-Wmacro-redefined]
+  254 | #define DVLOG(verbose_level) ABSL_LOG_INTERNAL_DVLOG_IMPL(verbose_level)
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1093:11: note: previous definition is here
+ 1093 | #  define DVLOG(verboselevel)               \
+      |           ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:264:9: warning: 'LOG_IF' macro redefined [-Wmacro-redefined]
+  264 | #define LOG_IF(severity, condition) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:581:9: note: previous definition is here
+  581 | #define LOG_IF(severity, condition) \
+      |         ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:266:9: warning: 'PLOG_IF' macro redefined [-Wmacro-redefined]
+  266 | #define PLOG_IF(severity, condition) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:887:9: note: previous definition is here
+  887 | #define PLOG_IF(severity, condition) \
+      |         ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:268:9: warning: 'DLOG_IF' macro redefined [-Wmacro-redefined]
+  268 | #define DLOG_IF(severity, condition) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1099:11: note: previous definition is here
+ 1099 | #  define DLOG_IF(severity, condition) \
+      |           ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:315:9: warning: 'LOG_EVERY_N' macro redefined [-Wmacro-redefined]
+  315 | #define LOG_EVERY_N(severity, n) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1011:9: note: previous definition is here
+ 1011 | #define LOG_EVERY_N(severity, n) \
+      |         ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:317:9: warning: 'LOG_FIRST_N' macro redefined [-Wmacro-redefined]
+  317 | #define LOG_FIRST_N(severity, n) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1023:9: note: previous definition is here
+ 1023 | #define LOG_FIRST_N(severity, n) \
+      |         ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:324:9: warning: 'PLOG_EVERY_N' macro redefined [-Wmacro-redefined]
+  324 | #define PLOG_EVERY_N(severity, n) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1020:9: note: previous definition is here
+ 1020 | #define PLOG_EVERY_N(severity, n) \
+      |         ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:333:9: warning: 'DLOG_EVERY_N' macro redefined [-Wmacro-redefined]
+  333 | #define DLOG_EVERY_N(severity, n) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1105:11: note: previous definition is here
+ 1105 | #  define DLOG_EVERY_N(severity, n) \
+      |           ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:335:9: warning: 'DLOG_FIRST_N' macro redefined [-Wmacro-redefined]
+  335 | #define DLOG_FIRST_N(severity, n) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1116:11: note: previous definition is here
+ 1116 | #  define DLOG_FIRST_N(severity, n) \
+      |           ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:342:9: warning: 'VLOG_EVERY_N' macro redefined [-Wmacro-redefined]
+  342 | #define VLOG_EVERY_N(severity, n) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1187:9: note: previous definition is here
+ 1187 | #define VLOG_EVERY_N(verboselevel, n) \
+      |         ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:351:9: warning: 'LOG_IF_EVERY_N' macro redefined [-Wmacro-redefined]
+  351 | #define LOG_IF_EVERY_N(severity, condition, n) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1026:9: note: previous definition is here
+ 1026 | #define LOG_IF_EVERY_N(severity, condition, n)            \
+      |         ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:369:9: warning: 'DLOG_IF_EVERY_N' macro redefined [-Wmacro-redefined]
+  369 | #define DLOG_IF_EVERY_N(severity, condition, n) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1110:11: note: previous definition is here
+ 1110 | #  define DLOG_IF_EVERY_N(severity, condition, n) \
+      |           ^
+16 warnings generated.
+[2,915 / 2,925] Compiling crypto/fipsmodule/bcm.cc; 11s processwrapper-sandbox ... (2 actions, 1 running)
+[2,916 / 2,925] Compiling crypto/fipsmodule/bcm.cc; 12s processwrapper-sandbox
+[2,918 / 2,925] Compiling Rust bin zk_linear_innerproduct_test (1 file); 0s processwrapper-sandbox ... (2 actions running)
+[2,919 / 2,925] Compiling Rust bin shell_vahe_test (1 file); 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,921 / 2,928] Compiling Rust bin rlwe_relation_serialization_test (1 file); 0s processwrapper-sandbox ... (2 actions running)
+[2,923 / 2,930] Compiling Rust bin linear_ip_serialization_test (1 file); 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,927 / 2,931] 3 / 7 tests; Compiling Rust bin e2e_shell (1 file); 1s processwrapper-sandbox ... (2 actions running)
+[2,928 / 2,931] 4 / 7 tests; Compiling Rust bin e2e_shell (1 file); 2s processwrapper-sandbox ... (2 actions running)
+[2,930 / 2,932] 5 / 7 tests; Testing //willow/crypto:shell_vahe_test; 2s processwrapper-sandbox ... (2 actions running)
+[2,930 / 2,932] 5 / 7 tests; Testing //willow/crypto:shell_vahe_test; 6s processwrapper-sandbox ... (2 actions running)
+[2,931 / 2,932] 6 / 7 tests; Testing //willow/tests:e2e_shell; 5s processwrapper-sandbox
+[2,931 / 2,932] 6 / 7 tests; Testing //willow/tests:e2e_shell; 9s processwrapper-sandbox
+INFO: Found 7 test targets...
+INFO: Elapsed time: 848.831s, Critical Path: 100.33s
+INFO: 2932 processes: 1259 internal, 1673 processwrapper-sandbox.
+INFO: Build completed successfully, 2932 total actions
+//willow/crypto:linear_ip_serialization_test                             PASSED in 0.1s
+//willow/crypto:rlwe_relation_serialization_test                         PASSED in 0.3s
+//willow/crypto:shell_parameters_generation_test                         PASSED in 0.1s
+//willow/crypto:shell_vahe_test                                          PASSED in 6.2s
+//willow/crypto:zk_linear_innerproduct_test                              PASSED in 0.1s
+//willow/crypto:zk_rlwe_relation_test                                    PASSED in 0.2s
+//willow/tests:e2e_shell                                                 PASSED in 9.3s
+
+Executed 7 out of 7 tests: 7 tests pass.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.

@@ -1,0 +1,10 @@
+exec ${PAGER:-/usr/bin/less} "$0" || exit 1
+Executing tests from //willow/api:secure_session_test
+-----------------------------------------------------------------------------
+
+running 2 tests
+test tests::setup_threshold_and_identity_validation ... ok
+test tests::authenticated_masked_aggregate_and_attack_rejection ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.86s
+

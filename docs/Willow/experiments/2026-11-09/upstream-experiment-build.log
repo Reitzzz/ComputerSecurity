@@ -1,0 +1,98 @@
+["/mnt/willow-build/bin/bazel", "--output_user_root=/mnt/willow-build/bazel", "--host_jvm_args=-Xmx1024m", "test", "-c", "opt", "--jobs=2", "--local_resources=memory=2048", "--repository_cache=/mnt/willow-build/repository-cache", "--distdir=/mnt/willow-build/downloads", "--define=willow_baseline=upstream", "--test_output=errors", "//willow/tests:e2e_shell", "//willow/benches:run_shell_benchmark"]
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+Computing main repo mapping: 
+WARNING: For repository 'rules_cc', the root module requires module version rules_cc@0.2.16, but got rules_cc@0.2.17 in the resolved dependency graph. Please update the version in your MODULE.bazel or set --check_direct_dependencies=off
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build option --define has changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: 2 targets (2 packages loaded, 0 targets configured)
+Analyzing: 2 targets (2 packages loaded, 0 targets configured)
+
+Analyzing: 2 targets (93 packages loaded, 1166 targets configured)
+
+Analyzing: 2 targets (93 packages loaded, 1166 targets configured)
+
+Analyzing: 2 targets (195 packages loaded, 4611 targets configured)
+
+Analyzing: 2 targets (244 packages loaded, 6801 targets configured)
+
+Analyzing: 2 targets (277 packages loaded, 8316 targets configured)
+
+Analyzing: 2 targets (344 packages loaded, 12266 targets configured)
+
+INFO: Analyzed 2 targets (344 packages loaded, 12266 targets configured).
+[2,707 / 2,902] Compiling Rust rlib vahe_traits (1 file); 0s processwrapper-sandbox ... (2 actions running)
+[2,740 / 2,902] Compiling willow/proto/zk/proofs.pb.thunks.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,744 / 2,902] Compiling willow/proto/zk/proofs.pb.thunks.cc; 1s processwrapper-sandbox ... (2 actions running)
+[2,761 / 2,902] Compiling willow/proto/zk/proofs.pb.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,820 / 2,902] Compiling willow/proto/zk/proofs.pb.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,823 / 2,902] Compiling willow/proto/zk/proofs.pb.cc; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,862 / 2,902] Compiling Rust rlib shell_benchmarks (1 file); 1s processwrapper-sandbox ... (2 actions running)
+[2,876 / 2,902] Compiling shell_wrapper/kahe.rs.cc; 2s processwrapper-sandbox ... (2 actions running)
+[2,877 / 2,902] Compiling willow/proto/willow/messages.pb.thunks.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: From Compiling willow/proto/willow/messages.pb.thunks.cc:
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:310:15: warning: 'has_partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  310 |   return msg->has_partial_decryption_sum();
+      |               ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2504:19: note: 'has_partial_decryption_sum' has been explicitly marked deprecated here
+ 2504 |   [[nodiscard]] [[deprecated]]  bool has_partial_decryption_sum()
+      |                   ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:312:146: warning: 'clear_partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  312 | void proto2_rust_thunk_secure_aggregation_willow_ServerState_partial_decryption_sum_clear(::secure_aggregation::willow::ServerState* msg) { msg->clear_partial_decryption_sum(); }
+      |                                                                                                                                                  ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2506:5: note: 'clear_partial_decryption_sum' has been explicitly marked deprecated here
+ 2506 |   [[deprecated]]  void clear_partial_decryption_sum() ;
+      |     ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:314:41: warning: 'partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  314 |   return static_cast<const void*>(&msg->partial_decryption_sum());
+      |                                         ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2507:5: note: 'partial_decryption_sum' has been explicitly marked deprecated here
+ 2507 |   [[deprecated]] const ::secure_aggregation::willow::ShellAhePartialDecryption& partial_decryption_sum() const;
+      |     ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:317:34: warning: 'mutable_partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  317 |   return static_cast<void*>(msg->mutable_partial_decryption_sum());
+      |                                  ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2509:5: note: 'mutable_partial_decryption_sum' has been explicitly marked deprecated here
+ 2509 |   [[deprecated]] ::secure_aggregation::willow::ShellAhePartialDecryption* PROTOBUF_NONNULL mutable_partial_decryption_sum();
+      |     ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:320:8: warning: 'set_allocated_partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  320 |   msg->set_allocated_partial_decryption_sum(sub_msg);
+      |        ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2510:5: note: 'set_allocated_partial_decryption_sum' has been explicitly marked deprecated here
+ 2510 |   [[deprecated]] void set_allocated_partial_decryption_sum(::secure_aggregation::willow::ShellAhePartialDecryption* PROTOBUF_NULLABLE value);
+      |     ^
+5 warnings generated.
+[2,880 / 2,902] Compiling shell_wrapper/kahe.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[2,880 / 2,902] Compiling shell_wrapper/kahe.cc; 2s processwrapper-sandbox ... (2 actions running)
+[2,898 / 2,902] Compiling willow/proto/willow/messages.pb.cc; 2s processwrapper-sandbox
+[2,900 / 2,902] Compiling Rust bin e2e_shell (1 file); 0s processwrapper-sandbox ... (2 actions running)
+[2,901 / 2,902] Compiling Rust bin e2e_shell (1 file); 1s processwrapper-sandbox
+[2,902 / 2,903] Testing //willow/tests:e2e_shell; 0s processwrapper-sandbox
+[2,902 / 2,903] Testing //willow/tests:e2e_shell; 7s processwrapper-sandbox
+INFO: Found 1 target and 1 test target...
+INFO: Elapsed time: 64.281s, Critical Path: 12.84s
+INFO: 60 processes: 2884 action cache hit, 16 internal, 44 processwrapper-sandbox.
+INFO: Build completed successfully, 60 total actions
+//willow/tests:e2e_shell                                                 PASSED in 7.1s
+
+Executed 1 out of 1 test: 1 test passes.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.

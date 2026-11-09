@@ -1,0 +1,74 @@
+["/mnt/willow-build/bin/bazel", "--output_user_root=/mnt/willow-build/bazel", "--host_jvm_args=-Xmx1024m", "test", "-c", "opt", "--jobs=2", "--local_resources=memory=2048", "--repository_cache=/mnt/willow-build/repository-cache", "--distdir=/mnt/willow-build/downloads", "--test_output=errors", "--nocache_test_results", "//willow/crypto:zk_linear_innerproduct_test"]
+Computing main repo mapping: 
+WARNING: For repository 'rules_cc', the root module requires module version rules_cc@0.2.16, but got rules_cc@0.2.17 in the resolved dependency graph. Please update the version in your MODULE.bazel or set --check_direct_dependencies=off
+Loading: 
+Loading: 0 packages loaded
+WARNING: Build option --define has changed, discarding analysis cache (this can be expensive, see https://bazel.build/advanced/performance/iteration-speed).
+Analyzing: target //willow/crypto:zk_linear_innerproduct_test (1 packages loaded, 0 targets configured)
+Analyzing: target //willow/crypto:zk_linear_innerproduct_test (1 packages loaded, 0 targets configured)
+
+Analyzing: target //willow/crypto:zk_linear_innerproduct_test (151 packages loaded, 2536 targets configured)
+
+Analyzing: target //willow/crypto:zk_linear_innerproduct_test (270 packages loaded, 8066 targets configured)
+
+INFO: Analyzed target //willow/crypto:zk_linear_innerproduct_test (322 packages loaded, 10899 targets configured).
+[1 / 1] no actions running
+[2,442 / 2,799] Compiling willow/proto/zk/proofs.pb.cc; 0s processwrapper-sandbox ... (2 actions running)
+[2,443 / 2,799] Compiling willow/proto/zk/proofs.pb.cc; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[2,798 / 2,799] Compiling Rust bin zk_linear_innerproduct_test (2 files); 0s processwrapper-sandbox
+FAIL: //willow/crypto:zk_linear_innerproduct_test (Exit 101) (see /mnt/willow-build/bazel/a7c60d5f95a1d690c3db523dd1ed0e13/execroot/_main/bazel-out/k8-opt/testlogs/willow/crypto/zk_linear_innerproduct_test/test.log)
+INFO: From Testing //willow/crypto:zk_linear_innerproduct_test:
+==================== Test output for //willow/crypto:zk_linear_innerproduct_test:
+
+running 5 tests
+test tests::batch_does_not_cancel_invalid_equations_within_one_contribution ... FAILED
+test tests::compact_lengths_context_and_tampering ... FAILED
+test tests::test_invalid_linear_zk_inner_product_proof ... ok
+test tests::batch_isolates_invalid_contributions_with_mixed_proof_versions ... FAILED
+test tests::test_valid_linear_zk_inner_product_proof ... FAILED
+
+failures:
+
+---- tests::batch_does_not_cancel_invalid_equations_within_one_contribution stdout ----
+
+thread 'tests::batch_does_not_cancel_invalid_equations_within_one_contribution' panicked at willow/crypto/zk_linear_ip.rs:527:18:
+called `Result::unwrap()` on an `Err` value: StatusError { ffi_status: FfiStatus(7: Invalid compact proof length), loc: Some(Location { file: "willow/crypto/compact_ip.rs", line: 163, col: 24 }) }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tests::compact_lengths_context_and_tampering stdout ----
+
+thread 'tests::compact_lengths_context_and_tampering' panicked at willow/crypto/zk_linear_ip.rs:426:87:
+called `Result::unwrap()` on an `Err` value: StatusError { ffi_status: FfiStatus(7: Invalid compact proof length), loc: Some(Location { file: "willow/crypto/compact_ip.rs", line: 163, col: 24 }) }
+
+---- tests::batch_isolates_invalid_contributions_with_mixed_proof_versions stdout ----
+
+thread 'tests::batch_isolates_invalid_contributions_with_mixed_proof_versions' panicked at willow/crypto/zk_linear_ip.rs:491:18:
+called `Result::unwrap()` on an `Err` value: StatusError { ffi_status: FfiStatus(7: Invalid compact proof length), loc: Some(Location { file: "willow/crypto/compact_ip.rs", line: 163, col: 24 }) }
+
+---- tests::test_valid_linear_zk_inner_product_proof stdout ----
+PERMISSION_DENIED:willow/crypto/compact_ip.rs:163: Invalid compact proof length
+  at willow/crypto/zk_linear_ip.rs:557:9
+
+Error: See failure output above
+
+
+
+failures:
+    tests::batch_does_not_cancel_invalid_equations_within_one_contribution
+    tests::batch_isolates_invalid_contributions_with_mixed_proof_versions
+    tests::compact_lengths_context_and_tampering
+    tests::test_valid_linear_zk_inner_product_proof
+
+test result: FAILED. 1 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+================================================================================
+INFO: Found 1 test target...
+Target //willow/crypto:zk_linear_innerproduct_test up-to-date:
+  bazel-bin/willow/crypto/test-3228089276/zk_linear_innerproduct_test
+INFO: Elapsed time: 10.229s, Critical Path: 4.16s
+INFO: 22 processes: 2818 action cache hit, 12 internal, 10 processwrapper-sandbox.
+INFO: Build completed, 1 test FAILED, 22 total actions
+//willow/crypto:zk_linear_innerproduct_test                              FAILED in 0.0s
+  /mnt/willow-build/bazel/a7c60d5f95a1d690c3db523dd1ed0e13/execroot/_main/bazel-out/k8-opt/testlogs/willow/crypto/zk_linear_innerproduct_test/test.log
+
+Executed 1 out of 1 test: 1 fails locally.

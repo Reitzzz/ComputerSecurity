@@ -1,0 +1,3 @@
+["bazel-bin/willow/benches/run_shell_benchmark", "--handler", "experiment", "--actual-clients", "2", "--input-length", "1000", "--batch-size", "2", "--max-num-clients", "1000"]
+{"proof_format":"compact","actual_clients":2,"max_clients":1000,"length":1000,"batch_size":2,"invalid_clients":0,"accepted":2,"setup_ms":133.93698700000002,"generation_ms":1622.545356,"encoding_ms":1.5660889999999998,"verification_ms":105.19489,"queue_p95_ms":105.19447899999999,"total_ms":1912.186655,"setup_bytes":49168,"client_bytes":303044,"proof_bytes":14229,"verifier_bytes":126828,"request_bytes":49172,"response_bytes":49172}
+1.912186655s

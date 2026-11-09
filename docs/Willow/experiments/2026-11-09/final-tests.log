@@ -1,0 +1,92 @@
+["/mnt/willow-build/bin/bazel", "--output_user_root=/mnt/willow-build/bazel", "--host_jvm_args=-Xmx1024m", "test", "-c", "opt", "--jobs=2", "--local_resources=memory=2048", "--repository_cache=/mnt/willow-build/repository-cache", "--distdir=/mnt/willow-build/downloads", "--test_output=errors", "--nocache_test_results", "//willow/api:secure_session_test", "//willow/api:server_accumulator_test", "//willow/crypto:zk_linear_innerproduct_test", "//willow/crypto:linear_ip_serialization_test", "//willow/crypto:zk_rlwe_relation_test", "//willow/crypto:rlwe_relation_serialization_test", "//willow/crypto:shell_parameters_generation_test", "//willow/crypto:shell_vahe_test", "//willow/crypto:shell_kahe_test", "//willow/protocol:default_verifier_test", "//willow/tests:e2e_shell", "//willow/benches:run_shell_benchmark"]
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 12 targets (3 packages loaded, 0 targets configured)
+Analyzing: 12 targets (3 packages loaded, 0 targets configured)
+
+INFO: Analyzed 12 targets (39 packages loaded, 2219 targets configured).
+[610 / 649] 1 / 11 tests; Compiling Rust rlib zk_linear_innerproduct (2 files); 0s processwrapper-sandbox ... (2 actions, 1 running)
+[615 / 649] 1 / 11 tests; Compiling Rust rlib zk_rlwe_relation (1 file); 0s processwrapper-sandbox ... (2 actions, 1 running)
+[626 / 656] 1 / 11 tests; Compiling Rust bin rlwe_relation_serialization_test (1 file); 0s processwrapper-sandbox ... (2 actions, 1 running)
+[629 / 658] 1 / 11 tests; Compiling willow/proto/willow/messages.pb.thunks.cc; 1s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling willow/proto/willow/messages.pb.thunks.cc:
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:310:15: warning: 'has_partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  310 |   return msg->has_partial_decryption_sum();
+      |               ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2504:19: note: 'has_partial_decryption_sum' has been explicitly marked deprecated here
+ 2504 |   [[nodiscard]] [[deprecated]]  bool has_partial_decryption_sum()
+      |                   ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:312:146: warning: 'clear_partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  312 | void proto2_rust_thunk_secure_aggregation_willow_ServerState_partial_decryption_sum_clear(::secure_aggregation::willow::ServerState* msg) { msg->clear_partial_decryption_sum(); }
+      |                                                                                                                                                  ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2506:5: note: 'clear_partial_decryption_sum' has been explicitly marked deprecated here
+ 2506 |   [[deprecated]]  void clear_partial_decryption_sum() ;
+      |     ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:314:41: warning: 'partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  314 |   return static_cast<const void*>(&msg->partial_decryption_sum());
+      |                                         ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2507:5: note: 'partial_decryption_sum' has been explicitly marked deprecated here
+ 2507 |   [[deprecated]] const ::secure_aggregation::willow::ShellAhePartialDecryption& partial_decryption_sum() const;
+      |     ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:317:34: warning: 'mutable_partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  317 |   return static_cast<void*>(msg->mutable_partial_decryption_sum());
+      |                                  ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2509:5: note: 'mutable_partial_decryption_sum' has been explicitly marked deprecated here
+ 2509 |   [[deprecated]] ::secure_aggregation::willow::ShellAhePartialDecryption* PROTOBUF_NONNULL mutable_partial_decryption_sum();
+      |     ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:320:8: warning: 'set_allocated_partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  320 |   msg->set_allocated_partial_decryption_sum(sub_msg);
+      |        ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2510:5: note: 'set_allocated_partial_decryption_sum' has been explicitly marked deprecated here
+ 2510 |   [[deprecated]] void set_allocated_partial_decryption_sum(::secure_aggregation::willow::ShellAhePartialDecryption* PROTOBUF_NULLABLE value);
+      |     ^
+5 warnings generated.
+[635 / 663] 1 / 11 tests; Compiling willow/proto/willow/messages.pb.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[647 / 664] 1 / 11 tests; Compiling willow/proto/willow/messages.pb.cc; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[1,783 / 1,973] 1 / 11 tests; Compiling Rust rlib shell_testing_decryptor (1 file); 0s processwrapper-sandbox ... (2 actions running)
+[1,828 / 2,045] 3 / 11 tests; Testing //willow/crypto:zk_rlwe_relation_test; 0s processwrapper-sandbox ... (2 actions running)
+[1,950 / 2,045] 4 / 11 tests; Compiling shell_wrapper/kahe.rs.cc; 1s processwrapper-sandbox ... (2 actions running)
+[1,957 / 2,046] 4 / 11 tests; Compiling shell_wrapper/kahe.rs.cc; 3s processwrapper-sandbox ... (2 actions running)
+[2,013 / 2,047] 5 / 11 tests; Testing //willow/api:server_accumulator_test; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[2,014 / 2,047] 5 / 11 tests; Testing //willow/api:server_accumulator_test; 2s processwrapper-sandbox ... (2 actions running)
+[2,015 / 2,047] 5 / 11 tests; Testing //willow/api:server_accumulator_test; 4s processwrapper-sandbox ... (2 actions, 1 running)
+[2,016 / 2,047] 5 / 11 tests; Testing //willow/api:server_accumulator_test; 5s processwrapper-sandbox ... (2 actions running)
+[2,017 / 2,048] 5 / 11 tests; Testing //willow/api:server_accumulator_test; 6s processwrapper-sandbox ... (2 actions running)
+[2,018 / 2,049] 5 / 11 tests; Testing //willow/api:server_accumulator_test; 7s processwrapper-sandbox ... (2 actions running)
+[2,019 / 2,050] 5 / 11 tests; Testing //willow/api:server_accumulator_test; 8s processwrapper-sandbox ... (2 actions running)
+[2,020 / 2,051] 5 / 11 tests; Testing //willow/api:server_accumulator_test; 10s processwrapper-sandbox ... (2 actions, 1 running)
+[2,020 / 2,051] 5 / 11 tests; Testing //willow/api:server_accumulator_test; 11s processwrapper-sandbox ... (2 actions running)
+[2,020 / 2,051] 5 / 11 tests; Testing //willow/api:server_accumulator_test; 21s processwrapper-sandbox ... (2 actions running)
+[2,020 / 2,051] 5 / 11 tests; Testing //willow/api:server_accumulator_test; 33s processwrapper-sandbox ... (2 actions running)
+[2,021 / 2,051] 6 / 11 tests; Testing //willow/api:server_accumulator_test; 35s processwrapper-sandbox ... (2 actions running)
+[2,021 / 2,051] 6 / 11 tests; Testing //willow/api:server_accumulator_test; 39s processwrapper-sandbox ... (2 actions running)
+[2,023 / 2,051] 8 / 11 tests; Testing //willow/api:server_accumulator_test; 41s processwrapper-sandbox ... (2 actions running)
+[2,023 / 2,051] 8 / 11 tests; Testing //willow/api:server_accumulator_test; 50s processwrapper-sandbox ... (2 actions running)
+[2,023 / 2,051] 9 / 11 tests; Testing //willow/api:server_accumulator_test; 59s processwrapper-sandbox ... (2 actions running)
+[2,028 / 2,051] 9 / 11 tests; Testing //willow/tests:e2e_shell; 21s processwrapper-sandbox ... (2 actions running)
+[2,048 / 2,052] 9 / 11 tests; Testing //willow/tests:e2e_shell; 22s processwrapper-sandbox ... (2 actions running)
+[2,049 / 2,052] 9 / 11 tests; Testing //willow/tests:e2e_shell; 25s processwrapper-sandbox ... (2 actions, 1 running)
+[2,050 / 2,052] 9 / 11 tests; Testing //willow/tests:e2e_shell; 26s processwrapper-sandbox ... (2 actions, 1 running)
+[2,050 / 2,052] 9 / 11 tests; Testing //willow/tests:e2e_shell; 27s processwrapper-sandbox ... (2 actions running)
+[2,050 / 2,052] 9 / 11 tests; Testing //willow/tests:e2e_shell; 36s processwrapper-sandbox ... (2 actions running)
+[2,051 / 2,052] 10 / 11 tests; Testing //willow/tests:e2e_shell; 38s processwrapper-sandbox
+[2,051 / 2,052] 10 / 11 tests; Testing //willow/tests:e2e_shell; 42s processwrapper-sandbox
+INFO: Found 1 target and 11 test targets...
+INFO: Elapsed time: 96.340s, Critical Path: 64.74s
+INFO: 83 processes: 1459 action cache hit, 15 internal, 68 processwrapper-sandbox.
+INFO: Build completed successfully, 83 total actions
+//willow/api:secure_session_test                                         PASSED in 10.9s
+//willow/api:server_accumulator_test                                     PASSED in 59.5s
+//willow/crypto:linear_ip_serialization_test                             PASSED in 0.1s
+//willow/crypto:rlwe_relation_serialization_test                         PASSED in 0.2s
+//willow/crypto:shell_kahe_test                                          PASSED in 0.4s
+//willow/crypto:shell_parameters_generation_test                         PASSED in 0.0s
+//willow/crypto:shell_vahe_test                                          PASSED in 23.5s
+//willow/crypto:zk_linear_innerproduct_test                              PASSED in 0.1s
+//willow/crypto:zk_rlwe_relation_test                                    PASSED in 0.6s
+//willow/protocol:default_verifier_test                                  PASSED in 5.6s
+//willow/tests:e2e_shell                                                 PASSED in 42.6s
+
+Executed 11 out of 11 tests: 11 tests pass.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.
