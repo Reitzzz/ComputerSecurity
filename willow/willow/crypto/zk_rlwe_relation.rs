@@ -16,7 +16,9 @@ use curve25519_dalek::ristretto::{CompressedRistretto, RistrettoPoint};
 use curve25519_dalek::scalar::Scalar;
 use rand::Rng;
 use shell_types::{write_rns_polynomial_to_buffer_128, RnsContextRef, RnsPolynomial};
-use zk_linear_innerproduct::{LinearInnerProductProof, LinearInnerProductProverVerifier};
+use zk_linear_innerproduct::{
+    LinearInnerProductProof, LinearInnerProductProverVerifier, VerificationEquation,
+};
 use zk_traits::{
     LinearInnerProductProofStatement, LinearInnerProductProofWitness, RlweRelationProofStatement,
     RlweRelationProofWitness, Transcript, ZeroKnowledgeProver, ZeroKnowledgeVerifier,
@@ -875,16 +877,14 @@ impl<'a> ZeroKnowledgeProver<RlweRelationProofStatement<'a>, RlweRelationProofWi
     }
 }
 
-impl<'a> ZeroKnowledgeVerifier<RlweRelationProofStatement<'a>, RlweRelationProof>
-    for RlweRelationProverVerifier
-{
+impl RlweRelationProverVerifier {
     #[allow(non_snake_case)]
-    fn verify(
+    pub fn prepare_verification<'a>(
         &self,
-        statement: &RlweRelationProofStatement<'a>,
-        proof: &RlweRelationProof,
+        statement: &RlweRelationProofStatement<'_>,
+        proof: &'a RlweRelationProof,
         transcript: &mut impl Transcript,
-    ) -> status::Status {
+    ) -> Result<VerificationEquation<'a>, status::StatusError> {
         check_statement_can_be_handled(statement, self.n)?;
 
         let n = self.n;
@@ -1007,7 +1007,24 @@ impl<'a> ZeroKnowledgeVerifier<RlweRelationProofStatement<'a>, RlweRelationProof
             c: result,
             comm_a: private_vec_comm.compress(),
         };
-        self.lip.verify(&lip_statement, &proof.lip_proof, transcript)
+        self.lip.prepare_verification(&lip_statement, &proof.lip_proof, transcript)
+    }
+
+    pub fn verify_batch(&self, groups: &[Vec<VerificationEquation<'_>>]) -> Vec<bool> {
+        self.lip.verify_batch(groups)
+    }
+}
+
+impl<'a> ZeroKnowledgeVerifier<RlweRelationProofStatement<'a>, RlweRelationProof>
+    for RlweRelationProverVerifier
+{
+    fn verify(
+        &self,
+        statement: &RlweRelationProofStatement<'a>,
+        proof: &RlweRelationProof,
+        transcript: &mut impl Transcript,
+    ) -> status::Status {
+        self.lip.verify_equation(&self.prepare_verification(statement, proof, transcript)?)
     }
 }
 
@@ -1020,33 +1037,6 @@ mod tests {
     use sha3::Sha3_512;
     use shell_types::read_small_rns_polynomial_from_buffer;
     use single_thread_hkdf::generate_seed;
-
-    #[test]
-    fn test_range_product_public_bits_match_signed_dot_products() {
-        let mut transcript = MerlinTranscript::new(b"range-product-differential");
-        let mut first = vec![0, u128::MAX];
-        first.extend((0..128).map(|bit| 1u128 << bit));
-        first.extend(generate_challenge_matrix(&mut transcript, b"columns", 259));
-        let second: Vec<_> = first.iter().rev().copied().collect();
-        let witness: Vec<_> = (0..first.len()).map(|i| (i as i128 % 17) - 8).collect();
-        let mask: Vec<_> = (0..128).map(|i| i - 64).collect();
-        let expected: Vec<_> = (0..128)
-            .map(|bit| {
-                let mut value = mask[bit];
-                for i in 0..witness.len() {
-                    if first[i] & (1u128 << bit) != 0 {
-                        value += witness[i];
-                    }
-                    if second[i] & (1u128 << bit) != 0 {
-                        value -= witness[i];
-                    }
-                }
-                value
-            })
-            .collect();
-        let actual = try_matrices_and_compute_z(&witness, &first, &second, &mask, 1 << 30).unwrap();
-        assert_eq!(actual, expected);
-    }
 
     #[test]
     fn test_flatten_challenge_matrix_preserves_columns_and_transcript() {
@@ -1326,6 +1316,33 @@ mod tests {
         expected_z[2] += -5;
         verify_eq!(result, expected_z)?;
         Ok(())
+    }
+
+    #[test]
+    fn test_range_product_public_bits_match_signed_dot_products() {
+        let mut transcript = MerlinTranscript::new(b"range-product-differential");
+        let mut first = vec![0, u128::MAX];
+        first.extend((0..128).map(|bit| 1u128 << bit));
+        first.extend(generate_challenge_matrix(&mut transcript, b"columns", 259));
+        let second: Vec<_> = first.iter().rev().copied().collect();
+        let witness: Vec<_> = (0..first.len()).map(|i| (i as i128 % 17) - 8).collect();
+        let mask: Vec<_> = (0..128).map(|i| i - 64).collect();
+        let expected: Vec<_> = (0..128)
+            .map(|bit| {
+                let mut value = mask[bit];
+                for i in 0..witness.len() {
+                    if first[i] & (1u128 << bit) != 0 {
+                        value += witness[i];
+                    }
+                    if second[i] & (1u128 << bit) != 0 {
+                        value -= witness[i];
+                    }
+                }
+                value
+            })
+            .collect();
+        let actual = try_matrices_and_compute_z(&witness, &first, &second, &mask, 1 << 30).unwrap();
+        assert_eq!(actual, expected);
     }
 
     #[test]

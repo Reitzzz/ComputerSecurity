@@ -14,8 +14,8 @@
 
 use curve25519_dalek::ristretto::{CompressedRistretto, RistrettoPoint};
 use curve25519_dalek::scalar::Scalar;
-use curve25519_dalek::traits::VartimeMultiscalarMul;
-use rand;
+use curve25519_dalek::traits::{IsIdentity, VartimeMultiscalarMul};
+use rand::Rng;
 use std::iter;
 use zk_traits::{
     LinearInnerProductProofStatement, LinearInnerProductProofWitness, Transcript,
@@ -217,16 +217,23 @@ impl
     }
 }
 
-impl ZeroKnowledgeVerifier<LinearInnerProductProofStatement<Scalar>, LinearInnerProductProof>
-    for LinearInnerProductProverVerifier
-{
+pub struct VerificationEquation<'a> {
+    responses: &'a [Scalar],
+    value_response: Scalar,
+    blinding_response: Scalar,
+    challenge: Scalar,
+    mask_commitment: RistrettoPoint,
+    witness_commitment: RistrettoPoint,
+}
+
+impl LinearInnerProductProverVerifier {
     #[allow(non_snake_case)]
-    fn verify(
+    pub fn prepare_verification<'a>(
         &self,
         statement: &LinearInnerProductProofStatement<Scalar>,
-        proof: &LinearInnerProductProof,
+        proof: &'a LinearInnerProductProof,
         transcript: &mut impl Transcript,
-    ) -> status::Status {
+    ) -> Result<VerificationEquation<'a>, status::StatusError> {
         if self.params.G.len() != statement.n {
             return Err(status::permission_denied(
                 "Number of generators doesnt match length in statement",
@@ -269,24 +276,85 @@ impl ZeroKnowledgeVerifier<LinearInnerProductProofStatement<Scalar>, LinearInner
         let mut buf = [0u8; 64];
         transcript.challenge_bytes(b"x", &mut buf);
         let x = Scalar::from_bytes_mod_order_wide(&buf);
-        let expected_C = RistrettoPoint::vartime_multiscalar_mul(
-            proof
-                .a_
-                .iter()
-                .chain(iter::once(&inner_product(&proof.a_, &statement.b)))
-                .chain(iter::once(&proof.delta_))
-                .chain(iter::once(&(-x))),
-            self.params
-                .G
-                .iter()
-                .chain(iter::once(&self.params.F))
-                .chain(iter::once(&self.params.F_))
-                .chain(iter::once(&R)),
+        Ok(VerificationEquation {
+            responses: &proof.a_,
+            value_response: inner_product(&proof.a_, &statement.b),
+            blinding_response: proof.delta_,
+            challenge: x,
+            mask_commitment: R,
+            witness_commitment: C,
+        })
+    }
+
+    pub fn verify_equation(&self, equation: &VerificationEquation<'_>) -> status::Status {
+        let expected = RistrettoPoint::vartime_multiscalar_mul(
+            equation.responses.iter().chain([
+                &equation.value_response,
+                &equation.blinding_response,
+                &(-equation.challenge),
+            ]),
+            self.params.G.iter().chain([
+                &self.params.F,
+                &self.params.F_,
+                &equation.mask_commitment,
+            ]),
         );
-        if C != expected_C {
+        if equation.witness_commitment != expected {
             return Err(status::permission_denied("Proof verification failed at final check"));
         }
         Ok(())
+    }
+
+    pub fn verify_batch(&self, groups: &[Vec<VerificationEquation<'_>>]) -> Vec<bool> {
+        // Small batches avoid the fixed cost of a failed combined check.
+        if groups.len() <= 8 {
+            return groups
+                .iter()
+                .map(|group| group.iter().all(|eq| self.verify_equation(eq).is_ok()))
+                .collect();
+        }
+        let valid = {
+            let mut responses = vec![Scalar::ZERO; self.params.n];
+            let mut value = Scalar::ZERO;
+            let mut blinding = Scalar::ZERO;
+            let mut scalars = Vec::new();
+            let mut points = Vec::new();
+            let mut rng = rand::thread_rng();
+            for equation in groups.iter().flatten() {
+                // Independent weights prevent invalid relations in one contribution cancelling.
+                let weight = Scalar::from(rng.gen::<u128>()) + Scalar::ONE;
+                for (sum, response) in responses.iter_mut().zip(equation.responses) {
+                    *sum += weight * response;
+                }
+                value += weight * equation.value_response;
+                blinding += weight * equation.blinding_response;
+                scalars.extend([-weight * equation.challenge, -weight]);
+                points.extend([equation.mask_commitment, equation.witness_commitment]);
+            }
+            RistrettoPoint::vartime_multiscalar_mul(
+                responses.iter().chain([&value, &blinding]).chain(&scalars),
+                self.params.G.iter().chain([&self.params.F, &self.params.F_]).chain(&points),
+            )
+            .is_identity()
+        };
+        if valid {
+            return vec![true; groups.len()];
+        }
+        // Bound invalid-input overhead to one failed batch before individual checks.
+        groups.iter().map(|group| group.iter().all(|eq| self.verify_equation(eq).is_ok())).collect()
+    }
+}
+
+impl ZeroKnowledgeVerifier<LinearInnerProductProofStatement<Scalar>, LinearInnerProductProof>
+    for LinearInnerProductProverVerifier
+{
+    fn verify(
+        &self,
+        statement: &LinearInnerProductProofStatement<Scalar>,
+        proof: &LinearInnerProductProof,
+        transcript: &mut impl Transcript,
+    ) -> status::Status {
+        self.verify_equation(&self.prepare_verification(statement, proof, transcript)?)
     }
 }
 
@@ -295,6 +363,57 @@ mod tests {
     use super::*;
     use googletest::{gtest, verify_eq, verify_that};
     use merlin::Transcript as MerlinTranscript;
+
+    #[test]
+    fn batch_borrows_responses_and_isolates_invalid_relations() {
+        let prover = LinearInnerProductProverVerifier::new(b"batch-test", 17);
+        let witness = LinearInnerProductProofWitness {
+            a: vec![Scalar::from(3u64); 17],
+            delta_a: Scalar::from(9u64),
+        };
+        let statement = LinearInnerProductProofStatement {
+            n: 17,
+            b: vec![Scalar::ONE; 17],
+            c: Scalar::from(51u64),
+            comm_a: prover.commit(&witness.a, witness.delta_a).unwrap(),
+        };
+        let proof =
+            prover.prove(&statement, &witness, &mut MerlinTranscript::new(b"batch")).unwrap();
+        let mut groups = Vec::new();
+        for index in 0..9 {
+            let mut equation = prover
+                .prepare_verification(&statement, &proof, &mut MerlinTranscript::new(b"batch"))
+                .unwrap();
+            assert!(std::ptr::eq(equation.responses, proof.a_.as_slice()));
+            if index == 2 || index == 7 {
+                equation.blinding_response += Scalar::ONE;
+            }
+            groups.push(vec![equation]);
+        }
+        assert_eq!(
+            prover.verify_batch(&groups),
+            vec![true, true, false, true, true, true, true, false, true]
+        );
+        let mut positive = prover
+            .prepare_verification(&statement, &proof, &mut MerlinTranscript::new(b"batch"))
+            .unwrap();
+        let mut negative = prover
+            .prepare_verification(&statement, &proof, &mut MerlinTranscript::new(b"batch"))
+            .unwrap();
+        positive.blinding_response += Scalar::ONE;
+        negative.blinding_response -= Scalar::ONE;
+        let mut cancelling = vec![vec![positive, negative]];
+        for _ in 0..8 {
+            let good = prover
+                .prepare_verification(&statement, &proof, &mut MerlinTranscript::new(b"batch"))
+                .unwrap();
+            cancelling.push(vec![good]);
+        }
+        let mut expected = vec![true; 9];
+        expected[0] = false;
+        assert_eq!(prover.verify_batch(&cancelling), expected);
+        assert!(prover.verify_batch(&[]).is_empty());
+    }
     use status_matchers_rs::status_is;
 
     #[gtest]

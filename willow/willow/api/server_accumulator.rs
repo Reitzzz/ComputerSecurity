@@ -175,23 +175,6 @@ impl ServerAccumulator {
         Self::from_proto(serialized_server_accumulator_proto, ())
     }
 
-    // Updates the accumulator and verifier states with the given client message. In case of error,
-    // the states are UNDEFINED, and callers should not assume that they are in any particular
-    // state.
-    fn process_client_message(
-        &self,
-        accumulator_state: &mut CiphertextAccumulatorState<ShellKahe, ShellVahe>,
-        verifier_state: &mut VerifierState<ShellVahe>,
-        client_message: ClientMessage<ShellKahe, ShellVahe>,
-    ) -> Result<(), StatusError> {
-        let (ciphertext_contribution, decryption_request_contribution) =
-            self.accumulator.split_client_message(client_message)?;
-        self.verifier.verify_and_include(decryption_request_contribution, verifier_state)?;
-        self.accumulator
-            .accumulate_ciphertext_contribution(ciphertext_contribution, accumulator_state)?;
-        Ok(())
-    }
-
     // Updates the given verifier states and ranges processed with the new verifier state and nonce
     // range. Merges verifier states if the nonce range is adjacent to a range already processed.
     // In case of error, `verifier_states` is unchanged, but `ranges_processed` may be in an
@@ -266,32 +249,31 @@ impl ServerAccumulator {
         // Insert client messages into a new accumulator and verifier state.
         let mut new_verifier_state = VerifierState::default();
         let mut new_accumulator_state = CiphertextAccumulatorState::default();
-        // The nonce range boundaries are derived from the random suffix of the
-        // nonce (i.e., without the 4-byte timestamp prefix). To compare message
-        // nonces against these boundaries, we strip the same prefix.
-        const TIMESTAMP_PREFIX_SIZE: usize = 4;
+        let mut ciphertexts = Vec::new();
+        let mut contributions = Vec::new();
         for message in client_messages {
-            let nonce_suffix = if message.nonce.len() > TIMESTAMP_PREFIX_SIZE {
-                &message.nonce[TIMESTAMP_PREFIX_SIZE..]
-            } else {
-                &message.nonce[..]
-            };
-            if nonce_suffix < nonce_range.start.as_slice()
-                || nonce_suffix >= nonce_range.end.as_slice()
-            {
-                // Return immediately in case a message is out of range.
-                return Err(status::invalid_argument(&format!(
-                    "Invalid nonce: {:?} outside of range [{:?}, {:?})",
-                    message.nonce, nonce_range.start, nonce_range.end,
-                )));
+            validate_nonce_in_range(&message.nonce, &nonce_range)?;
+            match self.accumulator.split_client_message(message) {
+                Ok((ciphertext, contribution)) => {
+                    ciphertexts.push(ciphertext);
+                    contributions.push(contribution);
+                }
+                Err(status) => eprintln!("Failed to split client message: {}", status),
             }
+        }
+        for (ciphertext, verified) in
+            ciphertexts.into_iter().zip(self.verifier.verify_batch(contributions))
+        {
+            let Some(verified) = verified else {
+                eprintln!("Failed to verify client message");
+                continue;
+            };
             let old_accumulator_state = new_accumulator_state.clone();
             let old_verifier_state = new_verifier_state.clone();
-            if let Err(status) = self.process_client_message(
-                &mut new_accumulator_state,
-                &mut new_verifier_state,
-                message,
-            ) {
+            if let Err(status) = verified.include(&mut new_verifier_state).and_then(|()| {
+                self.accumulator
+                    .accumulate_ciphertext_contribution(ciphertext, &mut new_accumulator_state)
+            }) {
                 // Restore previous states on error, so we can continue processing messages.
                 new_accumulator_state = old_accumulator_state;
                 new_verifier_state = old_verifier_state;
@@ -328,14 +310,19 @@ impl ServerAccumulator {
             .map_err(|e| status::internal(&format!("Failed to parse ClientMessageRange: {}", e)))?;
         std::mem::drop(client_messages); // Release memory early. `client_messages` can be huge.
         if !client_range_proto.client_messages().is_empty() {
-            let client_messages: Result<Vec<_>, _> = client_range_proto
-                .client_messages()
-                .iter()
-                .map(|m| ClientMessage::from_proto(m, &self.accumulator))
-                .collect();
             let nonce_range = nonce_range_from_proto(client_range_proto.nonce_range())?;
+            let mut client_messages = Vec::new();
+            for message in client_range_proto.client_messages().iter() {
+                match ClientMessage::from_proto(message, &self.accumulator) {
+                    Ok(message) => client_messages.push(message),
+                    Err(status) => {
+                        validate_nonce_in_range(message.nonce(), &nonce_range)?;
+                        eprintln!("Failed to decode client message: {}", status);
+                    }
+                }
+            }
             std::mem::drop(client_range_proto);
-            self.process_client_messages(client_messages?, nonce_range)?;
+            self.process_client_messages(client_messages, nonce_range)?;
         }
         Ok(())
     }
@@ -422,6 +409,18 @@ impl ServerAccumulator {
     pub unsafe fn to_serialized_state_ffi(&self, out: *mut Vec<u8>) -> ffi::FfiStatus {
         self.to_serialized_state().map(|result| unsafe { *out = result }).into()
     }
+}
+
+fn validate_nonce_in_range(nonce: &[u8], range: &Range<Vec<u8>>) -> Result<(), StatusError> {
+    // Ranges describe the random suffix after the four-byte timestamp prefix.
+    let suffix = if nonce.len() > 4 { &nonce[4..] } else { nonce };
+    if suffix < range.start.as_slice() || suffix >= range.end.as_slice() {
+        return Err(status::invalid_argument(&format!(
+            "Invalid nonce: {:?} outside of range [{:?}, {:?})",
+            nonce, range.start, range.end,
+        )));
+    }
+    Ok(())
 }
 
 fn nonce_range_from_proto(

@@ -28,6 +28,74 @@ pub struct DefaultVerifier<Vahe: VaheBase> {
     pub vahe: Rc<Vahe>,
 }
 
+/// A contribution verified by the attached verifier. Construction is restricted to verification.
+pub struct VerifiedContribution<'a, Vahe: EncryptVerify> {
+    verifier: &'a DefaultVerifier<Vahe>,
+    contribution: DecryptionRequestContribution<Vahe>,
+}
+
+impl<Vahe: EncryptVerify> VerifiedContribution<'_, Vahe> {
+    pub fn include(self, state: &mut VerifierState<Vahe>) -> Result<(), StatusError> {
+        self.verifier.include_verified(self.contribution, state)
+    }
+}
+
+impl<Vahe: EncryptVerify> DefaultVerifier<Vahe> {
+    pub fn verify_batch(
+        &self,
+        contributions: Vec<DecryptionRequestContribution<Vahe>>,
+    ) -> Vec<Option<VerifiedContribution<'_, Vahe>>> {
+        let inputs: Vec<_> = contributions
+            .iter()
+            .map(|contribution| {
+                (
+                    &contribution.proof,
+                    &contribution.partial_dec_ciphertext,
+                    contribution.nonce.as_slice(),
+                )
+            })
+            .collect();
+        let accepted = self.vahe.verify_encrypt_batch(&inputs);
+        contributions
+            .into_iter()
+            .zip(accepted)
+            .map(|(contribution, valid)| {
+                valid.then_some(VerifiedContribution { verifier: self, contribution })
+            })
+            .collect()
+    }
+
+    fn include_verified(
+        &self,
+        contribution: DecryptionRequestContribution<Vahe>,
+        state: &mut VerifierState<Vahe>,
+    ) -> Result<(), StatusError> {
+        if let Some(ref mut state) = state.0 {
+            state.validate()?;
+            let smaller_than_left = contribution.nonce < state.nonce_bounds.0;
+            let larger_than_right = contribution.nonce > state.nonce_bounds.1;
+            if !smaller_than_left && !larger_than_right {
+                return Err(status::failed_precondition("`contribution.nonce` lies within the interval of nonces already processed. To avoid this, sort contributions by nonce."));
+            }
+            let mut sum = state.partial_dec_ciphertext_sum.clone();
+            self.vahe
+                .add_pd_ciphertexts_in_place(&contribution.partial_dec_ciphertext, &mut sum)?;
+            state.partial_dec_ciphertext_sum = sum;
+            if smaller_than_left {
+                state.nonce_bounds.0 = contribution.nonce;
+            } else {
+                state.nonce_bounds.1 = contribution.nonce;
+            }
+        } else {
+            state.0 = Some(NonemptyVerifierState {
+                partial_dec_ciphertext_sum: contribution.partial_dec_ciphertext,
+                nonce_bounds: (contribution.nonce.clone(), contribution.nonce),
+            });
+        }
+        Ok(())
+    }
+}
+
 impl<Vahe: VaheBase> HasVahe for DefaultVerifier<Vahe> {
     type Vahe = Vahe;
     fn vahe(&self) -> &Self::Vahe {
@@ -179,28 +247,7 @@ where
             &contribution.partial_dec_ciphertext,
             &contribution.nonce,
         )?;
-        if let Some(ref mut state) = state.0 {
-            state.validate()?;
-            let smaller_than_left = &contribution.nonce < &state.nonce_bounds.0;
-            let larger_than_right = &contribution.nonce > &state.nonce_bounds.1;
-            if smaller_than_left {
-                state.nonce_bounds.0 = contribution.nonce;
-            } else if larger_than_right {
-                state.nonce_bounds.1 = contribution.nonce;
-            } else {
-                return Err(status::failed_precondition("`contribution.nonce` lies within the interval of nonces already processed. To avoid this, sort contributions by nonce."))?;
-            }
-            self.vahe.add_pd_ciphertexts_in_place(
-                &contribution.partial_dec_ciphertext,
-                &mut state.partial_dec_ciphertext_sum,
-            )?;
-        } else {
-            state.0 = Some(NonemptyVerifierState {
-                partial_dec_ciphertext_sum: contribution.partial_dec_ciphertext,
-                nonce_bounds: (contribution.nonce.clone(), contribution.nonce),
-            });
-        }
-        Ok(())
+        self.include_verified(contribution, state)
     }
 
     /// Merges two states into one. Fails if the intervals in the two states overlap.
