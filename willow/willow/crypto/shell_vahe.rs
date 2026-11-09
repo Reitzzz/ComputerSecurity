@@ -27,6 +27,7 @@ use vahe_traits::{
     EncryptVerify, KeyGenVerify, PartialDecVerify, Recover, VaheBase, VerifiableEncrypt,
     VerifiableKeyGen, VerifiablePartialDec,
 };
+use zk_linear_innerproduct::VerificationEquation;
 use zk_rlwe_relation::{RlweRelationProof, RlweRelationProverVerifier};
 use zk_traits::{
     RlweRelationProofStatement, RlweRelationProofWitness, ZeroKnowledgeProver,
@@ -333,8 +334,57 @@ impl EncryptVerify for ShellVahe {
         ciphertext_component_a: &Self::PartialDecCiphertext,
         nonce: &[u8],
     ) -> Status {
+        let equations =
+            self.prepare_encryption_verification(proof, ciphertext_component_a, nonce)?;
+        if !self.rlwe_zk.verify_batch(&[equations])[0] {
+            return Err(status::permission_denied("Encryption proof verification failed"));
+        }
+        Ok(())
+    }
+
+    fn verify_encrypt_batch(
+        &self,
+        contributions: &[(&Self::EncryptionProof, &Self::PartialDecCiphertext, &[u8])],
+    ) -> Vec<bool> {
+        // A 64-message chunk bounds the public coefficient buffers used by the large-list API.
+        contributions.chunks(64).flat_map(|chunk| self.verify_encryption_chunk(chunk)).collect()
+    }
+}
+
+impl ShellVahe {
+    fn verify_encryption_chunk(
+        &self,
+        contributions: &[(
+            &ShellEncryptionProof,
+            &<Self as AheBase>::PartialDecCiphertext,
+            &[u8],
+        )],
+    ) -> Vec<bool> {
+        let mut accepted = vec![false; contributions.len()];
+        let mut indices = Vec::new();
+        let mut groups = Vec::new();
+        for (index, (proof, ciphertext, nonce)) in contributions.iter().enumerate() {
+            if let Ok(equations) = self.prepare_encryption_verification(proof, ciphertext, nonce) {
+                indices.push(index);
+                groups.push(equations);
+            }
+        }
+        for (index, valid) in indices.into_iter().zip(self.rlwe_zk.verify_batch(&groups)) {
+            accepted[index] = valid;
+        }
+        accepted
+    }
+}
+
+impl ShellVahe {
+    fn prepare_encryption_verification(
+        &self,
+        proof: &ShellEncryptionProof,
+        ciphertext_component_a: &<Self as AheBase>::PartialDecCiphertext,
+        nonce: &[u8],
+    ) -> Result<Vec<VerificationEquation>, StatusError> {
         let num_polynomials = ciphertext_component_a.0.len();
-        if proof.0.len() != num_polynomials {
+        if num_polynomials == 0 || proof.0.len() != num_polynomials {
             return Err(status::permission_denied(
                 "Invalid proof. Proof length does not match number of polynomials in ciphertext.",
             ));
@@ -342,6 +392,7 @@ impl EncryptVerify for ShellVahe {
 
         let mut transcript = self.transcript(b"encryption")?;
         transcript.append_message(b"nonce:", nonce);
+        let mut equations = Vec::with_capacity(num_polynomials);
         for i in 0..num_polynomials {
             let statement = RlweRelationProofStatement {
                 n: self.ahe.num_coeffs(),
@@ -353,9 +404,13 @@ impl EncryptVerify for ShellVahe {
                 bound_r: 1,
                 bound_e: 16,
             };
-            self.rlwe_zk.verify(&statement, &proof.0[i], &mut transcript)?;
+            equations.push(self.rlwe_zk.prepare_verification(
+                &statement,
+                &proof.0[i],
+                &mut transcript,
+            )?);
         }
-        Ok(())
+        Ok(equations)
     }
 }
 
@@ -575,6 +630,38 @@ mod test {
         let plaintext = vec![47i64; 256];
         let (ciphertext, proof) = vahe.verifiable_encrypt(&plaintext, &pk, NONCE, &mut prng)?;
         vahe.verify_encrypt(&proof, &ciphertext.component_a, NONCE)?;
+        Ok(())
+    }
+
+    #[gtest]
+    fn test_batch_verification_preserves_multiple_relation_transcripts() -> googletest::Result<()> {
+        let mut config = make_ahe_config();
+        config.log_n = 4;
+        let vahe = ShellVahe::new(config, CONTEXT_STRING)?;
+        let seed = SingleThreadHkdfPrng::generate_seed()?;
+        let mut prng = SingleThreadHkdfPrng::create(&seed)?;
+        let (_, pk_share, _) = vahe.verifiable_key_gen(&mut prng)?;
+        let pk = vahe.aggregate_public_key_shares(&[pk_share])?;
+        let (ciphertext, proof) =
+            vahe.verifiable_encrypt(&vec![47i64; 17], &pk, NONCE, &mut prng)?;
+        assert!(proof.0.len() > 1);
+        let mut malformed = proof.clone();
+        malformed.0[0].z_r.clear();
+        let inputs = [
+            (&proof, &ciphertext.component_a, NONCE),
+            (&proof, &ciphertext.component_a, b"wrong nonce".as_slice()),
+            (&malformed, &ciphertext.component_a, NONCE),
+            (&proof, &ciphertext.component_a, NONCE),
+        ];
+        let expected: Vec<_> = inputs
+            .iter()
+            .map(|(proof, ciphertext, nonce)| vahe.verify_encrypt(proof, ciphertext, nonce).is_ok())
+            .collect();
+        assert_eq!(expected, vec![true, false, false, true]);
+        assert_eq!(vahe.verify_encrypt_batch(&inputs), expected);
+        let mut empty = ciphertext.component_a.clone();
+        empty.0.clear();
+        assert!(vahe.verify_encrypt(&ShellEncryptionProof(Vec::new()), &empty, NONCE).is_err());
         Ok(())
     }
 

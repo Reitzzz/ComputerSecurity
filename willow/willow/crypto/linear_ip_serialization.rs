@@ -16,18 +16,25 @@ use curve25519_dalek::ristretto::CompressedRistretto;
 use curve25519_dalek::Scalar;
 use proofs_rust_proto::LinearInnerProductProofProto;
 use protobuf::{proto, AsView};
-use zk_linear_innerproduct::LinearInnerProductProof;
+use zk_linear_innerproduct::{
+    CompactInnerProductProof, LegacyLinearInnerProductProof, LinearInnerProductProof,
+};
 
 #[allow(non_snake_case)]
 pub fn linear_inner_product_proof_to_proto(
     proof: &LinearInnerProductProof,
 ) -> LinearInnerProductProofProto {
-    proto!(LinearInnerProductProofProto {
-        a: proof.a_.iter().map(|s| s.as_bytes().to_vec()),
-        delta: proof.delta_.as_bytes().to_vec(),
-        c: proof.c_.as_bytes().to_vec(),
-        r: proof.R.to_bytes().to_vec(),
-    })
+    match proof {
+        LinearInnerProductProof::Linear(proof) => proto!(LinearInnerProductProofProto {
+            a: proof.a_.iter().map(|s| s.as_bytes().to_vec()),
+            delta: proof.delta_.as_bytes().to_vec(),
+            c: proof.c_.as_bytes().to_vec(),
+            r: proof.R.to_bytes().to_vec(),
+        }),
+        LinearInnerProductProof::Compact(proof) => {
+            proto!(LinearInnerProductProofProto { version: 1, compact_proof: proof.to_bytes() })
+        }
+    }
 }
 
 #[allow(non_snake_case)]
@@ -35,6 +42,20 @@ pub fn linear_inner_product_proof_from_proto(
     proto: impl AsView<Proxied = LinearInnerProductProofProto>,
 ) -> Result<LinearInnerProductProof, status::StatusError> {
     let proto = proto.as_view();
+    if proto.version() == 1 {
+        if !proto.a().is_empty()
+            || !proto.delta().is_empty()
+            || !proto.c().is_empty()
+            || !proto.r().is_empty()
+        {
+            return Err(status::invalid_argument("Mixed linear and compact proof fields"));
+        }
+        return CompactInnerProductProof::from_bytes(proto.compact_proof())
+            .map(LinearInnerProductProof::Compact);
+    }
+    if proto.version() != 0 || !proto.compact_proof().is_empty() {
+        return Err(status::invalid_argument("Unsupported inner product proof version"));
+    }
     let a_: Result<Vec<Scalar>, _> = proto
         .a()
         .iter()
@@ -61,7 +82,7 @@ pub fn linear_inner_product_proof_from_proto(
         proto.r().try_into().map_err(|_| status::invalid_argument("R has incorrect length"))?,
     );
 
-    Ok(LinearInnerProductProof { a_: a_?, delta_, c_, R })
+    Ok(LinearInnerProductProof::Linear(LegacyLinearInnerProductProof { a_: a_?, delta_, c_, R }))
 }
 
 #[cfg(test)]
@@ -76,6 +97,29 @@ mod tests {
         LinearInnerProductProofStatement, LinearInnerProductProofWitness, ZeroKnowledgeProver,
         ZeroKnowledgeVerifier,
     };
+
+    #[test]
+    fn rejects_unknown_mixed_and_noncanonical_formats() {
+        assert!(linear_inner_product_proof_from_proto(proto!(LinearInnerProductProofProto {
+            version: 2
+        }))
+        .is_err());
+        assert!(linear_inner_product_proof_from_proto(proto!(LinearInnerProductProofProto {
+            version: 1,
+            compact_proof: vec![0u8; 96],
+            delta: vec![0u8; 32],
+        }))
+        .is_err());
+        assert!(linear_inner_product_proof_from_proto(proto!(LinearInnerProductProofProto {
+            version: 1,
+            compact_proof: vec![255u8; 96],
+        }))
+        .is_err());
+        assert!(linear_inner_product_proof_from_proto(proto!(LinearInnerProductProofProto {
+            compact_proof: vec![0u8; 96],
+        }))
+        .is_err());
+    }
 
     #[gtest]
     #[allow(non_snake_case)]

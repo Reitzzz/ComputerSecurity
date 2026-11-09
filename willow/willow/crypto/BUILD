@@ -146,6 +146,7 @@ rust_library(
         ":shell_ahe",
         ":single_thread_hkdf",
         ":vahe_traits",
+        ":zk_linear_innerproduct",
         ":zk_rlwe_relation",
         ":zk_traits",
         "@protobuf//rust:protobuf",
@@ -322,7 +323,8 @@ rust_library(
 
 rust_library(
     name = "zk_linear_innerproduct",
-    srcs = ["zk_linear_ip.rs"],
+    srcs = ["zk_linear_ip.rs", "compact_ip.rs"],
+    crate_root = "zk_linear_ip.rs",
     deps = [
         ":prng_traits",
         ":zk_traits",
@@ -372,9 +374,18 @@ rust_test(
 )
 
 # RLWE relation zero-knowledge proof.
+config_setting(
+    name = "legacy_linear_proofs",
+    define_values = {"willow_proof": "linear"},
+)
+
 rust_library(
     name = "zk_rlwe_relation",
     srcs = ["zk_rlwe_relation.rs"],
+    crate_features = select({
+        ":legacy_linear_proofs": ["legacy_linear_proofs"],
+        "//conditions:default": [],
+    }),
     visibility = ["//visibility:private"],
     deps = [
         ":zk_linear_innerproduct",

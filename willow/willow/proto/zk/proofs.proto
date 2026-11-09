@@ -24,6 +24,9 @@ message LinearInnerProductProofProto {
   bytes delta = 2;
   bytes c = 3;
   bytes r = 4;
+  // Version 0 contains the original linear proof. Version 1 contains compact_proof only.
+  uint32 version = 5;
+  bytes compact_proof = 6;
 }
 
 message RlweRelationProofProto {

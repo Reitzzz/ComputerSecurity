@@ -175,6 +175,11 @@ TEST_F(ServerAccumulatorTest, ProcessMessageOutOfRangeFails) {
   EXPECT_THAT(accumulator_->ProcessClientMessages(messages),
               StatusIs(absl::StatusCode::kInvalidArgument,
                        HasSubstr("outside of range")));
+  messages.mutable_client_messages(0)->mutable_proof()->mutable_proofs(0)
+      ->mutable_lip_proof()->set_version(2);
+  EXPECT_THAT(accumulator_->ProcessClientMessages(messages),
+              StatusIs(absl::StatusCode::kInvalidArgument,
+                       HasSubstr("outside of range")));
 }
 
 TEST_F(ServerAccumulatorTest, ProcessRangeTwiceFails) {
@@ -255,6 +260,42 @@ TEST_F(ServerAccumulatorTest, ProcessClientMessagesIgnoresInvalidMessage) {
   EXPECT_EQ(state.processed_nonce_ranges_size(), state.verifier_states_size());
   EXPECT_EQ(state.processed_nonce_ranges(0).start(), "nonce1");
   EXPECT_EQ(state.processed_nonce_ranges(0).end(), "nonce3");
+}
+
+TEST_F(ServerAccumulatorTest, MalformedProofDoesNotDiscardValidNeighbors) {
+  willow::EncodedData encoded_data = {
+      {"test_vector", {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}}};
+  SECAGG_ASSERT_OK_AND_ASSIGN(
+      auto valid,
+      GenerateClientContribution(config_, encoded_data, public_key_,
+                                 PrefixedNonce("nonce1")));
+  for (int malformed_kind = 0; malformed_kind < 3; ++malformed_kind) {
+    SECAGG_ASSERT_OK_AND_ASSIGN(auto accumulator,
+                                ServerAccumulator::Create(config_));
+    auto malformed = valid;
+    malformed.set_nonce(PrefixedNonce("nonce2"));
+    auto* proof = malformed.mutable_proof()->mutable_proofs(0)->mutable_lip_proof();
+    if (malformed_kind == 0) {
+      proof->set_version(2);
+    } else if (malformed_kind == 1) {
+      proof->set_compact_proof("short");
+    } else {
+      proof->set_compact_proof(std::string(96, '\xff'));
+    }
+    ClientMessageRange messages;
+    *messages.add_client_messages() = malformed;
+    *messages.add_client_messages() = valid;
+    messages.mutable_nonce_range()->set_start("nonce1");
+    messages.mutable_nonce_range()->set_end("nonce3");
+    ASSERT_TRUE(accumulator->ProcessClientMessages(messages).ok());
+    SECAGG_ASSERT_OK_AND_ASSIGN(auto serialized_state,
+                                accumulator->ToSerializedState());
+    ServerAccumulatorState state;
+    ASSERT_TRUE(state.ParseFromString(serialized_state));
+    ASSERT_EQ(state.verifier_states_size(), 1);
+    EXPECT_EQ(state.verifier_states(0).nonce_lower_bound(), PrefixedNonce("nonce1"));
+    EXPECT_EQ(state.verifier_states(0).nonce_upper_bound(), PrefixedNonce("nonce1"));
+  }
 }
 
 TEST_F(ServerAccumulatorTest, ProcessClientMessagesMergesAdjacentRanges) {

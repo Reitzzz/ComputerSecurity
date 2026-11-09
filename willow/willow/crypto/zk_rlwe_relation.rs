@@ -16,7 +16,9 @@ use curve25519_dalek::ristretto::{CompressedRistretto, RistrettoPoint};
 use curve25519_dalek::scalar::Scalar;
 use rand::Rng;
 use shell_types::{write_rns_polynomial_to_buffer_128, RnsContextRef, RnsPolynomial};
-use zk_linear_innerproduct::{LinearInnerProductProof, LinearInnerProductProverVerifier};
+use zk_linear_innerproduct::{
+    LinearInnerProductProof, LinearInnerProductProverVerifier, VerificationEquation,
+};
 use zk_traits::{
     LinearInnerProductProofStatement, LinearInnerProductProofWitness, RlweRelationProofStatement,
     RlweRelationProofWitness, Transcript, ZeroKnowledgeProver, ZeroKnowledgeVerifier,
@@ -854,7 +856,10 @@ impl<'a> ZeroKnowledgeProver<RlweRelationProofStatement<'a>, RlweRelationProofWi
         };
         let lip_witness =
             LinearInnerProductProofWitness { a: private_vec, delta_a: blinding_factor };
+        #[cfg(not(feature = "legacy_linear_proofs"))]
         let lip_proof = self.lip.prove(&lip_statement, &lip_witness, transcript)?;
+        #[cfg(feature = "legacy_linear_proofs")]
+        let lip_proof = self.lip.prove_linear(&lip_statement, &lip_witness, transcript)?;
 
         // Return the proof
         Ok(RlweRelationProof {
@@ -871,16 +876,14 @@ impl<'a> ZeroKnowledgeProver<RlweRelationProofStatement<'a>, RlweRelationProofWi
     }
 }
 
-impl<'a> ZeroKnowledgeVerifier<RlweRelationProofStatement<'a>, RlweRelationProof>
-    for RlweRelationProverVerifier
-{
+impl RlweRelationProverVerifier {
     #[allow(non_snake_case)]
-    fn verify(
+    pub fn prepare_verification(
         &self,
-        statement: &RlweRelationProofStatement<'a>,
+        statement: &RlweRelationProofStatement<'_>,
         proof: &RlweRelationProof,
         transcript: &mut impl Transcript,
-    ) -> status::Status {
+    ) -> Result<VerificationEquation, status::StatusError> {
         check_statement_can_be_handled(statement, self.n)?;
 
         let n = self.n;
@@ -1003,7 +1006,24 @@ impl<'a> ZeroKnowledgeVerifier<RlweRelationProofStatement<'a>, RlweRelationProof
             c: result,
             comm_a: private_vec_comm.compress(),
         };
-        self.lip.verify(&lip_statement, &proof.lip_proof, transcript)
+        self.lip.prepare_verification(&lip_statement, &proof.lip_proof, transcript)
+    }
+
+    pub fn verify_batch(&self, groups: &[Vec<VerificationEquation>]) -> Vec<bool> {
+        self.lip.verify_batch(groups)
+    }
+}
+
+impl<'a> ZeroKnowledgeVerifier<RlweRelationProofStatement<'a>, RlweRelationProof>
+    for RlweRelationProverVerifier
+{
+    fn verify(
+        &self,
+        statement: &RlweRelationProofStatement<'a>,
+        proof: &RlweRelationProof,
+        transcript: &mut impl Transcript,
+    ) -> status::Status {
+        self.lip.verify_equation(&self.prepare_verification(statement, proof, transcript)?)
     }
 }
 
