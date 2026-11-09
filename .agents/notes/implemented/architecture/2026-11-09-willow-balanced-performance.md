@@ -36,4 +36,6 @@ Status: implemented
 
 ## Related decisions
 
-main 当前没有其他决策记录。备选分支的 `2026-11-09-willow-course-implementation.md` 与本主题部分重叠，保留该分支实现、安全范围和实验记录。主线验收以本篇说明的性能目标为准。
+备选分支的 `2026-11-09-willow-course-implementation.md` 与本主题部分重叠，保留该分支实现、安全范围和实验记录。主线验收以本篇说明的性能目标为准。
+
+2026-11-09，本篇实现的实验保存点为 `44a7b61`。`codex/willow-balanced-baseline` 在该提交上继续采用连续编码，网络格式及新的测量由[连续编码记录](2026-11-09-willow-dense-wire.md)接管。`main` 保存原始基线，`codex/willow-compact-alternative` 保存紧凑证明备选实现。

@@ -22,8 +22,13 @@ use zk_linear_innerproduct::LinearInnerProductProof;
 pub fn linear_inner_product_proof_to_proto(
     proof: &LinearInnerProductProof,
 ) -> LinearInnerProductProofProto {
+    let mut a_packed = Vec::with_capacity(32 * proof.a_.len());
+    for scalar in &proof.a_ {
+        a_packed.extend_from_slice(scalar.as_bytes());
+    }
     proto!(LinearInnerProductProofProto {
-        a: proof.a_.iter().map(|s| s.as_bytes().as_slice()),
+        version: 2,
+        a_packed: a_packed,
         delta: proof.delta_.as_bytes().as_slice(),
         c: proof.c_.as_bytes().as_slice(),
         r: proof.R.as_bytes().as_slice(),
@@ -35,33 +40,50 @@ pub fn linear_inner_product_proof_from_proto(
     proto: impl AsView<Proxied = LinearInnerProductProofProto>,
 ) -> Result<LinearInnerProductProof, status::StatusError> {
     let proto = proto.as_view();
-    let a_: Result<Vec<Scalar>, _> = proto
-        .a()
-        .iter()
-        .map(|bytes| {
-            let array: [u8; 32] = bytes
-                .try_into()
-                .map_err(|_| status::invalid_argument("a_ element has incorrect length"))?;
-            Ok(Scalar::from_bytes_mod_order(array))
-        })
-        .collect();
+    if !proto.compact_proof().is_empty() {
+        return Err(status::invalid_argument("Unsupported compact proof encoding"));
+    }
+    let a_ = match proto.version() {
+        0 if proto.a_packed().is_empty() => proto
+            .a()
+            .iter()
+            .map(|bytes| {
+                let array: [u8; 32] = bytes
+                    .try_into()
+                    .map_err(|_| status::invalid_argument("a_ element has incorrect length"))?;
+                Ok(Scalar::from_bytes_mod_order(array))
+            })
+            .collect::<Result<Vec<_>, status::StatusError>>()?,
+        2 if proto.a().is_empty() && proto.a_packed().len() % 32 == 0 => proto
+            .a_packed()
+            .chunks_exact(32)
+            .map(|bytes| {
+                Option::<Scalar>::from(Scalar::from_canonical_bytes(bytes.try_into().unwrap()))
+                    .ok_or_else(|| status::invalid_argument("a_ contains a noncanonical scalar"))
+            })
+            .collect::<Result<Vec<_>, _>>()?,
+        _ => return Err(status::invalid_argument("Unsupported or mixed linear proof encoding")),
+    };
 
-    let delta_ = Scalar::from_bytes_mod_order(
-        proto
-            .delta()
+    let decode_scalar = |bytes: &[u8]| -> Result<Scalar, status::StatusError> {
+        let array: [u8; 32] = bytes
             .try_into()
-            .map_err(|_| status::invalid_argument("delta_ has incorrect length"))?,
-    );
-
-    let c_ = Scalar::from_bytes_mod_order(
-        proto.c().try_into().map_err(|_| status::invalid_argument("c_ has incorrect length"))?,
-    );
+            .map_err(|_| status::invalid_argument("Linear proof scalar has incorrect length"))?;
+        if proto.version() == 0 {
+            Ok(Scalar::from_bytes_mod_order(array))
+        } else {
+            Option::<Scalar>::from(Scalar::from_canonical_bytes(array))
+                .ok_or_else(|| status::invalid_argument("Noncanonical linear proof scalar"))
+        }
+    };
+    let delta_ = decode_scalar(proto.delta())?;
+    let c_ = decode_scalar(proto.c())?;
 
     let R = CompressedRistretto(
         proto.r().try_into().map_err(|_| status::invalid_argument("R has incorrect length"))?,
     );
 
-    Ok(LinearInnerProductProof { a_: a_?, delta_, c_, R })
+    Ok(LinearInnerProductProof { a_, delta_, c_, R })
 }
 
 #[cfg(test)]
@@ -70,6 +92,7 @@ mod tests {
     use curve25519_dalek::scalar::Scalar;
     use googletest::gtest;
     use merlin::Transcript as MerlinTranscript;
+    use protobuf::{Parse, Serialize};
     use rand;
     use zk_linear_innerproduct::LinearInnerProductProverVerifier;
     use zk_traits::{
@@ -98,12 +121,80 @@ mod tests {
             &mut transcript,
         )?;
 
-        // Test the proto roundtrip
-        let proto = linear_inner_product_proof_to_proto(&proof);
-        let proof_from_proto = linear_inner_product_proof_from_proto(proto)?;
-
-        let mut transcript = MerlinTranscript::new(b"linear_ip_zkp_test");
-        verifier.verify(&statement, &proof_from_proto, &mut transcript)?;
+        let dense = linear_inner_product_proof_to_proto(&proof);
+        assert_eq!(dense.version(), 2);
+        assert!(dense.a().is_empty());
+        assert_eq!(dense.a_packed().len(), 32 * proof.a_.len());
+        let legacy = proto!(LinearInnerProductProofProto {
+            a: proof.a_.iter().map(|s| s.as_bytes().as_slice()),
+            delta: proof.delta_.as_bytes().as_slice(),
+            c: proof.c_.as_bytes().as_slice(),
+            r: proof.R.as_bytes().as_slice(),
+        });
+        for proto in [dense, legacy] {
+            let wire = proto.serialize()?;
+            let parsed = LinearInnerProductProofProto::parse(&wire)?;
+            let decoded = linear_inner_product_proof_from_proto(parsed)?;
+            assert_eq!(decoded.a_, proof.a_);
+            assert_eq!(decoded.delta_, proof.delta_);
+            assert_eq!(decoded.c_, proof.c_);
+            assert_eq!(decoded.R, proof.R);
+            let mut transcript = MerlinTranscript::new(b"linear_ip_zkp_test");
+            verifier.verify(&statement, &decoded, &mut transcript)?;
+        }
         Ok(())
+    }
+
+    #[test]
+    fn rejects_mixed_unknown_truncated_and_noncanonical_vectors() {
+        let scalar = Scalar::ONE.to_bytes();
+        for (version, legacy, packed) in [
+            (0, vec![], scalar.to_vec()),
+            (2, vec![scalar.to_vec()], scalar.to_vec()),
+            (1, vec![], vec![]),
+            (3, vec![], vec![]),
+            (2, vec![], vec![0; 31]),
+            (2, vec![], vec![0xff; 32]),
+            (0, vec![vec![0; 31]], vec![]),
+        ] {
+            let proto = proto!(LinearInnerProductProofProto {
+                version: version,
+                a: legacy.into_iter(),
+                a_packed: packed,
+                delta: scalar.as_slice(),
+                c: scalar.as_slice(),
+                r: scalar.as_slice(),
+            });
+            assert!(linear_inner_product_proof_from_proto(proto).is_err());
+        }
+        let legacy = proto!(LinearInnerProductProofProto {
+            a: [vec![0xff; 32]],
+            delta: scalar.as_slice(),
+            c: scalar.as_slice(),
+            r: scalar.as_slice(),
+        });
+        assert_eq!(
+            linear_inner_product_proof_from_proto(legacy).unwrap().a_,
+            vec![Scalar::from_bytes_mod_order([0xff; 32])]
+        );
+        for version in [0, 2] {
+            for field in ["delta", "c", "compact_proof"] {
+                let mut proto = proto!(LinearInnerProductProofProto {
+                    version: version,
+                    delta: scalar.as_slice(),
+                    c: scalar.as_slice(),
+                    r: scalar.as_slice(),
+                });
+                match field {
+                    "delta" => proto.set_delta(vec![0xff; 32]),
+                    "c" => proto.set_c(vec![0xff; 32]),
+                    _ => proto.set_compact_proof(vec![1]),
+                }
+                assert_eq!(
+                    linear_inner_product_proof_from_proto(proto).is_ok(),
+                    version == 0 && field != "compact_proof"
+                );
+            }
+        }
     }
 }

@@ -14,11 +14,12 @@ def main():
     parser.add_argument('--candidate', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--repetitions', type=int, default=3)
+    parser.add_argument('--comparison', choices=('upstream', 'wire'), default='upstream')
     args = parser.parse_args()
     if args.repetitions < 1:
         parser.error('--repetitions must be positive')
-    binaries = {'upstream': args.baseline.resolve(strict=True),
-                'balanced': args.candidate.resolve(strict=True)}
+    names = ('balanced', 'dense') if args.comparison == 'wire' else ('upstream', 'balanced')
+    binaries = dict(zip(names, (args.baseline.resolve(strict=True), args.candidate.resolve(strict=True))))
     hashes = {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in binaries.items()}
     scenarios = [(2, 1000, 0), (16, 1000, 0), (16, 1000, 1), (16, 1000, 4),
                  (16, 1000, 15), (64, 1000, 0), (64, 1000, 1),
@@ -27,7 +28,8 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open('x', encoding='utf-8') as output:
         for clients, length, invalid in scenarios:
-            variants = [('upstream', 1), ('balanced', 1), ('balanced', clients)]
+            variants = ([('balanced', clients), ('dense', clients)] if args.comparison == 'wire'
+                        else [('upstream', 1), ('balanced', 1), ('balanced', clients)])
             for repetition in range(args.repetitions):
                 # Rotate order so each variant appears in each position once.
                 order = repetition % len(variants)
@@ -45,7 +47,9 @@ def main():
                     output.flush()
                     result.check_returncode()
                     metrics = json.loads(result.stdout.splitlines()[0])
-                    assert metrics['proof_format'] == 'linear', metrics
+                    assert metrics['proof_format'] in ('linear', 'linear_dense'), metrics
+                    if args.comparison == 'wire':
+                        assert metrics['proof_format'] == ('linear_dense' if variant == 'dense' else 'linear'), metrics
                     assert metrics['accepted'] == clients - invalid, metrics
                     print(json.dumps({'variant': variant, 'repetition': repetition, **metrics}), flush=True)
 

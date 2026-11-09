@@ -269,7 +269,7 @@ TEST_F(ServerAccumulatorTest, MalformedProofDoesNotDiscardValidNeighbors) {
       auto valid,
       GenerateClientContribution(config_, encoded_data, public_key_,
                                  PrefixedNonce("nonce1")));
-  for (int malformed_kind = 0; malformed_kind < 3; ++malformed_kind) {
+  for (int malformed_kind = 0; malformed_kind < 6; ++malformed_kind) {
     SECAGG_ASSERT_OK_AND_ASSIGN(auto accumulator,
                                 ServerAccumulator::Create(config_));
     auto malformed = valid;
@@ -278,9 +278,15 @@ TEST_F(ServerAccumulatorTest, MalformedProofDoesNotDiscardValidNeighbors) {
     if (malformed_kind == 0) {
       proof->set_delta("short");
     } else if (malformed_kind == 1) {
-      proof->set_a(0, "short");
-    } else {
+      proof->set_a_packed("short");
+    } else if (malformed_kind == 2) {
       proof->set_r(std::string(32, '\xff'));
+    } else if (malformed_kind == 3) {
+      malformed.mutable_proof()->mutable_proofs(0)->set_z_r_packed("short");
+    } else if (malformed_kind == 4) {
+      proof->set_version(99);
+    } else {
+      proof->add_a(std::string(32, '\0'));
     }
     ClientMessageRange messages;
     *messages.add_client_messages() = malformed;

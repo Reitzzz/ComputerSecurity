@@ -153,7 +153,10 @@ fn run_experiment(args: &Args) -> Duration {
         .collect();
     let client_bytes: usize = encoded.iter().map(Vec::len).sum();
     let proof_bytes = messages[0].proof.to_proto(()).unwrap().serialize().unwrap().len();
-    let proof_format = if messages[0]
+    #[cfg(feature = "upstream_baseline")]
+    let proof_format = "linear";
+    #[cfg(not(feature = "upstream_baseline"))]
+    let proof_format = match messages[0]
         .proof
         .to_proto(())
         .unwrap()
@@ -161,12 +164,11 @@ fn run_experiment(args: &Args) -> Duration {
         .get(0)
         .unwrap()
         .lip_proof()
-        .a()
-        .is_empty()
+        .version()
     {
-        "compact"
-    } else {
-        "linear"
+        0 => "linear",
+        2 => "linear_dense",
+        _ => panic!("Unsupported proof encoding in benchmark"),
     };
     drop(messages);
     let mut ciphertexts = Vec::new();

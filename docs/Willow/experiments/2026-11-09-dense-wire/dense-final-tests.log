@@ -1,0 +1,125 @@
+["/mnt/willow-build/bin/bazel", "--output_user_root=/mnt/willow-build/bazel", "--host_jvm_args=-Xmx1024m", "test", "-c", "opt", "--jobs=2", "--local_resources=memory=2048", "--repository_cache=/mnt/willow-build/repository-cache", "--distdir=/mnt/willow-build/downloads", "--test_output=errors", "--nocache_test_results", "//willow/api:server_accumulator_test", "//willow/crypto:zk_linear_innerproduct_test", "//willow/crypto:linear_ip_serialization_test", "//willow/crypto:zk_rlwe_relation_test", "//willow/crypto:rlwe_relation_serialization_test", "//willow/crypto:shell_parameters_generation_test", "//willow/crypto:shell_vahe_test", "//willow/protocol:default_verifier_test", "//willow/tests:e2e_shell", "//willow/benches:run_shell_benchmark"]
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 10 targets (0 packages loaded, 0 targets configured)
+Analyzing: 10 targets (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed 10 targets (0 packages loaded, 0 targets configured).
+[589 / 731] Compiling willow/proto/zk/proofs.pb.cc; 1s processwrapper-sandbox ... (2 actions running)
+[604 / 741] Compiling willow/proto/willow/messages.pb.cc; 2s processwrapper-sandbox ... (2 actions running)
+[605 / 741] Compiling willow/proto/willow/messages.pb.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[607 / 743] Compiling willow/proto/willow/messages.pb.cc; 3s processwrapper-sandbox ... (2 actions running)
+[644 / 764] Compiling willow/proto/willow/messages.pb.thunks.cc; 2s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: From Compiling willow/proto/willow/messages.pb.thunks.cc:
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:310:15: warning: 'has_partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  310 |   return msg->has_partial_decryption_sum();
+      |               ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2504:19: note: 'has_partial_decryption_sum' has been explicitly marked deprecated here
+ 2504 |   [[nodiscard]] [[deprecated]]  bool has_partial_decryption_sum()
+      |                   ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:312:146: warning: 'clear_partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  312 | void proto2_rust_thunk_secure_aggregation_willow_ServerState_partial_decryption_sum_clear(::secure_aggregation::willow::ServerState* msg) { msg->clear_partial_decryption_sum(); }
+      |                                                                                                                                                  ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2506:5: note: 'clear_partial_decryption_sum' has been explicitly marked deprecated here
+ 2506 |   [[deprecated]]  void clear_partial_decryption_sum() ;
+      |     ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:314:41: warning: 'partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  314 |   return static_cast<const void*>(&msg->partial_decryption_sum());
+      |                                         ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2507:5: note: 'partial_decryption_sum' has been explicitly marked deprecated here
+ 2507 |   [[deprecated]] const ::secure_aggregation::willow::ShellAhePartialDecryption& partial_decryption_sum() const;
+      |     ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:317:34: warning: 'mutable_partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  317 |   return static_cast<void*>(msg->mutable_partial_decryption_sum());
+      |                                  ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2509:5: note: 'mutable_partial_decryption_sum' has been explicitly marked deprecated here
+ 2509 |   [[deprecated]] ::secure_aggregation::willow::ShellAhePartialDecryption* PROTOBUF_NONNULL mutable_partial_decryption_sum();
+      |     ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:320:8: warning: 'set_allocated_partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  320 |   msg->set_allocated_partial_decryption_sum(sub_msg);
+      |        ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2510:5: note: 'set_allocated_partial_decryption_sum' has been explicitly marked deprecated here
+ 2510 |   [[deprecated]] void set_allocated_partial_decryption_sum(::secure_aggregation::willow::ShellAhePartialDecryption* PROTOBUF_NULLABLE value);
+      |     ^
+5 warnings generated.
+[645 / 764] Compiling willow/proto/zk/proofs.pb.thunks.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[653 / 779] Compiling willow/proto/zk/proofs.pb.thunks.cc; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[703 / 823] Compiling willow/proto/zk/proofs.pb.thunks.cc; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[726 / 833] Compiling Rust rlib shell_vahe (1 file); 0s processwrapper-sandbox ... (2 actions running)
+[728 / 833] Compiling willow/proto/willow/messages.pb.thunks.cc; 1s processwrapper-sandbox ... (2 actions running)
+[732 / 838] Compiling willow/proto/willow/messages.pb.thunks.cc; 5s processwrapper-sandbox ... (2 actions, 1 running)
+[734 / 840] Compiling willow/proto/willow/messages.pb.thunks.cc; 7s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling willow/proto/willow/messages.pb.thunks.cc:
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:310:15: warning: 'has_partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  310 |   return msg->has_partial_decryption_sum();
+      |               ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2504:19: note: 'has_partial_decryption_sum' has been explicitly marked deprecated here
+ 2504 |   [[nodiscard]] [[deprecated]]  bool has_partial_decryption_sum()
+      |                   ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:312:146: warning: 'clear_partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  312 | void proto2_rust_thunk_secure_aggregation_willow_ServerState_partial_decryption_sum_clear(::secure_aggregation::willow::ServerState* msg) { msg->clear_partial_decryption_sum(); }
+      |                                                                                                                                                  ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2506:5: note: 'clear_partial_decryption_sum' has been explicitly marked deprecated here
+ 2506 |   [[deprecated]]  void clear_partial_decryption_sum() ;
+      |     ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:314:41: warning: 'partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  314 |   return static_cast<const void*>(&msg->partial_decryption_sum());
+      |                                         ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2507:5: note: 'partial_decryption_sum' has been explicitly marked deprecated here
+ 2507 |   [[deprecated]] const ::secure_aggregation::willow::ShellAhePartialDecryption& partial_decryption_sum() const;
+      |     ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:317:34: warning: 'mutable_partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  317 |   return static_cast<void*>(msg->mutable_partial_decryption_sum());
+      |                                  ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2509:5: note: 'mutable_partial_decryption_sum' has been explicitly marked deprecated here
+ 2509 |   [[deprecated]] ::secure_aggregation::willow::ShellAhePartialDecryption* PROTOBUF_NONNULL mutable_partial_decryption_sum();
+      |     ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.thunks.cc:320:8: warning: 'set_allocated_partial_decryption_sum' is deprecated [-Wdeprecated-declarations]
+  320 |   msg->set_allocated_partial_decryption_sum(sub_msg);
+      |        ^
+bazel-out/k8-opt/bin/willow/proto/willow/messages.pb.h:2510:5: note: 'set_allocated_partial_decryption_sum' has been explicitly marked deprecated here
+ 2510 |   [[deprecated]] void set_allocated_partial_decryption_sum(::secure_aggregation::willow::ShellAhePartialDecryption* PROTOBUF_NULLABLE value);
+      |     ^
+5 warnings generated.
+[746 / 842] Compiling willow/api/client.cc; 2s processwrapper-sandbox
+[815 / 883] Compiling willow/api/client.cc; 3s processwrapper-sandbox ... (2 actions running)
+[817 / 884] Compiling willow/api/client.cc; 5s processwrapper-sandbox ... (2 actions, 1 running)
+[822 / 885] Compiling Rust bin rlwe_relation_serialization_test (1 file); 1s processwrapper-sandbox ... (2 actions, 1 running)
+[826 / 887] Compiling willow/api/server_accumulator.cc; 1s processwrapper-sandbox ... (2 actions running)
+[872 / 896] Compiling willow/api/server_accumulator.cc; 2s processwrapper-sandbox ... (2 actions running)
+[873 / 896] Compiling willow/api/server_accumulator.cc; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[879 / 902] Compiling willow/testing_utils/shell_testing_decryptor.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[883 / 903] Compiling willow/testing_utils/shell_testing_decryptor.cc; 2s processwrapper-sandbox ... (2 actions running)
+[887 / 905] Compiling willow/testing_utils/shell_testing_decryptor.cc; 3s processwrapper-sandbox ... (2 actions running)
+[890 / 907] Compiling willow/proto/willow/server_accumulator.pb.thunks.cc; 1s processwrapper-sandbox ... (2 actions running)
+[900 / 908] Compiling willow/api/server_accumulator_test.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[900 / 908] Compiling willow/api/server_accumulator_test.cc; 2s processwrapper-sandbox ... (2 actions running)
+[902 / 911] Compiling willow/api/server_accumulator_test.cc; 3s processwrapper-sandbox ... (2 actions running)
+[904 / 915] Compiling willow/api/server_accumulator_test.cc; 4s processwrapper-sandbox ... (2 actions, 1 running)
+[905 / 915] Compiling willow/api/server_accumulator_test.cc; 6s processwrapper-sandbox ... (2 actions running)
+[907 / 917] Compiling willow/api/server_accumulator_test.cc; 7s processwrapper-sandbox ... (2 actions, 1 running)
+[908 / 917] 1 / 9 tests; Compiling willow/api/server_accumulator_test.cc; 8s processwrapper-sandbox ... (2 actions running)
+[913 / 917] 6 / 9 tests; Compiling willow/api/server_accumulator_test.cc; 10s processwrapper-sandbox ... (2 actions running)
+[915 / 918] 6 / 9 tests; Testing //willow/crypto:shell_vahe_test; 1s processwrapper-sandbox ... (2 actions running)
+[915 / 918] 6 / 9 tests; Testing //willow/crypto:shell_vahe_test; 5s processwrapper-sandbox ... (2 actions running)
+[916 / 918] 7 / 9 tests; Testing //willow/tests:e2e_shell; 5s processwrapper-sandbox ... (2 actions running)
+[916 / 918] 7 / 9 tests; Testing //willow/tests:e2e_shell; 9s processwrapper-sandbox ... (2 actions running)
+[917 / 918] 8 / 9 tests; Testing //willow/api:server_accumulator_test; 7s processwrapper-sandbox
+[917 / 918] 9 / 9 tests; Testing //willow/api:server_accumulator_test; 14s processwrapper-sandbox
+INFO: Found 1 target and 9 test targets...
+INFO: Elapsed time: 62.096s, Critical Path: 25.89s
+INFO: 81 processes: 315 action cache hit, 14 internal, 67 processwrapper-sandbox.
+INFO: Build completed successfully, 81 total actions
+//willow/api:server_accumulator_test                                     PASSED in 14.7s
+//willow/crypto:linear_ip_serialization_test                             PASSED in 0.0s
+//willow/crypto:rlwe_relation_serialization_test                         PASSED in 0.1s
+//willow/crypto:shell_parameters_generation_test                         PASSED in 0.0s
+//willow/crypto:shell_vahe_test                                          PASSED in 5.1s
+//willow/crypto:zk_linear_innerproduct_test                              PASSED in 0.0s
+//willow/crypto:zk_rlwe_relation_test                                    PASSED in 0.2s
+//willow/protocol:default_verifier_test                                  PASSED in 1.4s
+//willow/tests:e2e_shell                                                 PASSED in 9.6s
+
+Executed 9 out of 9 tests: 9 tests pass.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.

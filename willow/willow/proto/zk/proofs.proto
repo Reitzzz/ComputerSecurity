@@ -24,6 +24,11 @@ message LinearInnerProductProofProto {
   bytes delta = 2;
   bytes c = 3;
   bytes r = 4;
+  // Version 0 uses a. Version 2 uses a_packed, with 32 bytes per scalar.
+  uint32 version = 5;
+  // Recognized only to reject mixing with the unsupported folding alternative.
+  bytes compact_proof = 6;
+  bytes a_packed = 7;
 }
 
 message RlweRelationProofProto {
@@ -36,6 +41,13 @@ message RlweRelationProofProto {
   repeated bytes z_e = 7;
   repeated bytes z_vw = 8;
   LinearInnerProductProofProto lip_proof = 9;
+  // Version 0 uses z_r/z_e/z_vw. Version 2 uses the packed fields.
+  uint32 version = 10;
+  // Each packed vector starts with a width byte (1..32), followed by fixed-width
+  // little-endian centered magnitudes with the sign in the top bit.
+  bytes z_r_packed = 11;
+  bytes z_e_packed = 12;
+  bytes z_vw_packed = 13;
 }
 
 message RlweRelationProofListProto {

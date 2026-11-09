@@ -1,0 +1,13 @@
+{
+  "old_source_sha256": "3723e5db56bb025f4a3e7fa5a007261eddd094534a34cc96f04ffd12ecbef03a",
+  "new_source_sha256": "ebcb71e694fbb8a64aa70efbf41e4fc40bbee0e86abf361dab96a1c431a2a633",
+  "production_source_sha256": "bffed7d619de4e5a922359dfa5aad7254b39bf5f15371cbd0f973686501c6edf",
+  "production_source_unchanged": true,
+  "measured_binary_sha256": "f70c67e09a44ff7563c870178d964f8db96d426f1abb4127ced834683cbb7230",
+  "rebuilt_binary_sha256": "f70c67e09a44ff7563c870178d964f8db96d426f1abb4127ced834683cbb7230",
+  "mutation": {
+    "original": "if proto.version() != proto.lip_proof().version() {",
+    "replacement": "if false {",
+    "exit_code": 3
+  }
+}
