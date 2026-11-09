@@ -341,6 +341,28 @@ FfiStatus PackMessagesRaw(rust::Slice<const uint64_t> messages,
   return MakeFfiStatus();
 }
 
+FfiStatus ApplyPackedMask(BigIntVectorWrapper& packed_values,
+                         const KahePublicParametersWrapper& params,
+                         rust::Slice<const uint8_t> mask_bytes, bool subtract) {
+  if (packed_values.ptr == nullptr || params.ptr == nullptr ||
+      mask_bytes.size() % 32 != 0 ||
+      mask_bytes.size() / 32 > packed_values.ptr->size()) {
+    return MakeFfiStatus(absl::InvalidArgumentError("Invalid packed mask length"));
+  }
+  const auto modulus = params.ptr->plaintext_modulus;
+  const auto bit_mask = modulus - 1;
+  for (size_t i = 0; i < mask_bytes.size() / 32; ++i) {
+    BigInteger mask = 0;
+    for (size_t j = 0; j < 32; ++j) {
+      mask |= static_cast<BigInteger>(mask_bytes[32 * i + j]) << (8 * j);
+    }
+    mask &= bit_mask;
+    auto& value = (*packed_values.ptr)[i];
+    value = (subtract ? value + modulus - mask : value + mask) & bit_mask;
+  }
+  return MakeFfiStatus();
+}
+
 FfiStatus UnpackMessagesRaw(uint64_t packing_base, uint64_t packing_dimension,
                             uint64_t num_packed_values,
                             uint64_t num_unpacked_values,

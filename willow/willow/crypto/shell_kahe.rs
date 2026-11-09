@@ -57,9 +57,9 @@ pub struct ShellKahe {
 impl ShellKahe {
     /// Validates KAHE parameters in ShellKaheConfig.
     fn validate_kahe_config(config: &ShellKaheConfig) -> Result<(), status::StatusError> {
-        if config.log_t > BIG_INT_BITS {
+        if config.log_t >= BIG_INT_BITS {
             return Err(status::invalid_argument(&format!(
-                "log_t must be <= {} for plaintexts to fit in the C++ big integer type, got {}",
+                "log_t must be < {} for the plaintext modulus to fit in the C++ big integer type, got {}",
                 BIG_INT_BITS, config.log_t
             )));
         }
@@ -269,6 +269,19 @@ impl KaheEncrypt for ShellKahe {
         sk: &Self::SecretKey,
         r: &mut Self::Rng,
     ) -> Result<Self::Ciphertext, status::StatusError> {
+        self.encrypt_masked(pt, sk, r, None, b"")
+    }
+}
+
+impl ShellKahe {
+    pub fn encrypt_masked(
+        &self,
+        pt: &HashMap<&str, &[u64]>,
+        sk: &SecretKey,
+        r: &mut SingleThreadHkdfPrng,
+        mask_seed: Option<&[u8; 32]>,
+        context: &[u8],
+    ) -> Result<Ciphertext, status::StatusError> {
         // Check that inputs are valid to avoid packing and plaintext overflow errors.
         for (id, values) in pt.iter() {
             if let Some(packed_vector_config) = self.config.packed_vector_configs.get(*id) {
@@ -297,14 +310,33 @@ impl KaheEncrypt for ShellKahe {
             }
         }
 
-        let ct = kahe::encrypt(
+        let ct = kahe::encrypt_masked(
             &pt,
             &self.config.packed_vector_configs,
             &sk.0,
             &self.public_kahe_parameters,
             &mut r.0,
+            mask_seed,
+            context,
         )?;
         Ok(Ciphertext(ct))
+    }
+
+    pub fn decrypt_masked(
+        &self,
+        ciphertext: &Ciphertext,
+        secret_key: &SecretKey,
+        mask_seeds: &[[u8; 32]],
+        context: &[u8],
+    ) -> Result<HashMap<String, Vec<u64>>, status::StatusError> {
+        kahe::decrypt_masked(
+            &ciphertext.0,
+            &secret_key.0,
+            &self.public_kahe_parameters,
+            &self.config.packed_vector_configs,
+            mask_seeds,
+            context,
+        )
     }
 }
 
@@ -396,6 +428,72 @@ mod test {
     const DEFAULT_ID: &str = "default";
 
     const CONTEXT_BYTES: &[u8] = b"test_context_bytes";
+
+    #[gtest]
+    fn test_masked_aggregation_across_packing_widths() -> googletest::Result<()> {
+        for (length, plaintext_bits) in [(17, 56), (50_000, 168)] {
+            let config = aggregation_config::AggregationConfig {
+                vector_lengths_and_bounds: HashMap::from([
+                    ("alpha".to_string(), (length as isize, 1i64 << 32)),
+                    ("zeta".to_string(), (5, 1i64 << 32)),
+                ]),
+                max_number_of_decryptors: 1,
+                max_decryptor_dropouts: 0,
+                max_number_of_clients: 2,
+                key_id: CONTEXT_BYTES.to_vec(),
+            };
+            let kahe_config = shell_parameters::create_shell_kahe_config(&config)?;
+            assert_eq!(kahe_config.log_t, plaintext_bits);
+            if plaintext_bits == 168 {
+                assert!(kahe_config.num_public_polynomials > 1);
+            }
+            let kahe = ShellKahe::new(kahe_config, CONTEXT_BYTES)?;
+            let seed = SingleThreadHkdfPrng::generate_seed()?;
+            let mut prng = SingleThreadHkdfPrng::create(&seed)?;
+            let mut sum_key = kahe.key_gen(&mut prng)?;
+            let other_key = kahe.key_gen(&mut prng)?;
+            let first = HashMap::from([
+                ("alpha".to_string(), vec![7; length - 1]),
+                ("zeta".to_string(), vec![3; 5]),
+            ]);
+            let second = HashMap::from([
+                ("alpha".to_string(), vec![9; length - 1]),
+                ("zeta".to_string(), vec![4; 5]),
+            ]);
+            let first_ct = kahe.encrypt_masked(
+                &ShellKahe::plaintext_as_slice(&first),
+                &sum_key,
+                &mut prng,
+                Some(&[7; 32]),
+                CONTEXT_BYTES,
+            )?;
+            let mut sum_ct = Ciphertext::from_proto(first_ct.to_proto(&kahe)?, &kahe)?;
+            let other_ct = kahe.encrypt_masked(
+                &ShellKahe::plaintext_as_slice(&second),
+                &other_key,
+                &mut prng,
+                Some(&[9; 32]),
+                CONTEXT_BYTES,
+            )?;
+            kahe.add_ciphertexts_in_place(&other_ct, &mut sum_ct)?;
+            kahe.add_keys_in_place(&other_key, &mut sum_key)?;
+            let result =
+                kahe.decrypt_masked(&sum_ct, &sum_key, &[[7; 32], [9; 32]], CONTEXT_BYTES)?;
+            let mut alpha = vec![16; length - 1];
+            alpha.push(0);
+            assert_eq!(
+                result,
+                HashMap::from([("alpha".to_string(), alpha), ("zeta".to_string(), vec![7; 5])])
+            );
+            assert_ne!(kahe.decrypt(&sum_ct, &sum_key)?, result);
+            assert_ne!(kahe.decrypt_masked(&sum_ct, &sum_key, &[[7; 32]], CONTEXT_BYTES)?, result);
+            assert_ne!(
+                kahe.decrypt_masked(&sum_ct, &sum_key, &[[7; 32], [9; 32]], b"wrong context")?,
+                result
+            );
+        }
+        Ok(())
+    }
 
     #[gtest]
     fn test_encrypt_decrypt_short() -> googletest::Result<()> {

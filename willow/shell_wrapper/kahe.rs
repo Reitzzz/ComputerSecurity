@@ -15,6 +15,10 @@
 //! Rust wrapper around the simplified C++ API for Key Additive Homomorphic
 //! Encryption.
 
+use sha3::{
+    digest::{ExtendableOutput, Update, XofReader},
+    Shake256,
+};
 use shell_types::{Moduli, RnsContextRef, RnsPolynomial, RnsPolynomialVec};
 use single_thread_hkdf::{SeedWrapper, SingleThreadHkdfWrapper};
 use status::rust_status_from_cpp;
@@ -102,6 +106,13 @@ mod ffi {
             num_unpacked_values: u64,
             packed_values: &mut BigIntVectorWrapper,
             out: &mut Vec<u64>,
+        ) -> FfiStatus;
+
+        pub fn ApplyPackedMask(
+            packed_values: &mut BigIntVectorWrapper,
+            params: &KahePublicParametersWrapper,
+            mask_bytes: &[u8],
+            subtract: bool,
         ) -> FfiStatus;
 
         pub unsafe fn Encrypt(
@@ -197,6 +208,18 @@ pub fn encrypt(
     params: &KahePublicParametersWrapper,
     prng: &mut SingleThreadHkdfWrapper,
 ) -> Result<RnsPolynomialVec, status::StatusError> {
+    encrypt_masked(input_vectors, packed_vector_configs, secret_key, params, prng, None, b"")
+}
+
+pub fn encrypt_masked(
+    input_vectors: &HashMap<&str, &[u64]>,
+    packed_vector_configs: &BTreeMap<String, PackedVectorConfig>,
+    secret_key: &RnsPolynomial,
+    params: &KahePublicParametersWrapper,
+    prng: &mut SingleThreadHkdfWrapper,
+    mask_seed: Option<&[u8; 32]>,
+    context: &[u8],
+) -> Result<RnsPolynomialVec, status::StatusError> {
     // SAFETY: this initializes `packed_values` with packed_values.ptr == nullptr. The following
     // loop ensures that we either return an error (and drop `packed_values`, including potential
     // partial allocations), or make packed_values.ptr point to a valid C++ vector.
@@ -225,6 +248,16 @@ pub fn encrypt(
         })?;
     }
 
+    if let Some(seed) = mask_seed {
+        let coefficients =
+            packed_vector_configs.values().map(|config| config.num_packed_coeffs as usize).sum();
+        rust_status_from_cpp(ffi::ApplyPackedMask(
+            &mut packed_values,
+            params,
+            &expand_mask(seed, context, coefficients),
+            false,
+        ))?;
+    }
     let mut out = MaybeUninit::<RnsPolynomialVec>::zeroed();
     // SAFETY: No lifetime constraints (`Encrypt` creates a new vector of polynomials wrapped by
     // `out` which does not keep any reference to the inputs). `Encrypt` reads the C++ vector
@@ -246,6 +279,17 @@ pub fn decrypt(
     params: &KahePublicParametersWrapper,
     packed_vector_configs: &BTreeMap<String, PackedVectorConfig>,
 ) -> Result<HashMap<String, Vec<u64>>, status::StatusError> {
+    decrypt_masked(ciphertext, secret_key, params, packed_vector_configs, &[], b"")
+}
+
+pub fn decrypt_masked(
+    ciphertext: &RnsPolynomialVec,
+    secret_key: &RnsPolynomial,
+    params: &KahePublicParametersWrapper,
+    packed_vector_configs: &BTreeMap<String, PackedVectorConfig>,
+    mask_seeds: &[[u8; 32]],
+    context: &[u8],
+) -> Result<HashMap<String, Vec<u64>>, status::StatusError> {
     let mut packed_values = MaybeUninit::<BigIntVectorWrapper>::zeroed();
     // SAFETY: No lifetime constraints (`packed_values` does not keep any reference to the inputs).
     // `Decrypt` creates a new C++ vector wrapped by `output_values` and only modifies this buffer.
@@ -255,6 +299,17 @@ pub fn decrypt(
 
     // SAFETY: `packed_values` is safely initialized if we get to this point.
     let mut packed_values = unsafe { packed_values.assume_init() };
+
+    let coefficients =
+        packed_vector_configs.values().map(|config| config.num_packed_coeffs as usize).sum();
+    for seed in mask_seeds {
+        rust_status_from_cpp(ffi::ApplyPackedMask(
+            &mut packed_values,
+            params,
+            &expand_mask(seed, context, coefficients),
+            true,
+        ))?;
+    }
 
     let mut output_vectors = HashMap::<String, Vec<u64>>::new();
     // Assume the packed values are stored in the same order as the configs.
@@ -279,4 +334,16 @@ pub fn decrypt(
     }
 
     Ok(output_vectors)
+}
+
+fn expand_mask(seed: &[u8; 32], context: &[u8], coefficients: usize) -> Vec<u8> {
+    let mut xof = Shake256::default();
+    xof.update(b"WillowPackedMask-v1");
+    xof.update(&(context.len() as u64).to_le_bytes());
+    xof.update(context);
+    xof.update(&(coefficients as u64).to_le_bytes());
+    xof.update(seed);
+    let mut mask = vec![0; coefficients * 32];
+    xof.finalize_xof().read(&mut mask);
+    mask
 }

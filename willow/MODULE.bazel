@@ -132,6 +132,11 @@ crate.spec(
     package = "rangemap",
     version = "1.7.1",
 )
+crate.spec(
+    package = "ed25519-dalek",
+    version = "2.2.0",
+    features = ["rand_core"],
+)
 crate.from_specs()
 use_repo(crate, crate_index = "crates")
 

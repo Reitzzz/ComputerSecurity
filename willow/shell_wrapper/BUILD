@@ -249,6 +249,7 @@ rust_library(
     deps = [
         ":shell_types",
         ":single_thread_hkdf",
+        "@crate_index//:sha3",
         "@cxx.rs//:cxx",
         "//ffi_utils:status",
     ],

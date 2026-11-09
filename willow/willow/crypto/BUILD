@@ -92,9 +92,11 @@ rust_test(
     crate = ":shell_kahe",
     deps = [
         ":shell_kahe",
+        ":shell_parameters",
         "@crate_index//:googletest",
         "//ffi_utils:status",
         "//shell_wrapper:kahe",
+        "//willow/api:aggregation_config",
         "//willow/testing_utils",
         "//willow/testing_utils:shell_testing_parameters",
     ],

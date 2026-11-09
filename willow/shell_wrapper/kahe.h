@@ -152,6 +152,11 @@ FfiStatus PackMessagesRaw(rust::Slice<const uint64_t> messages,
                           uint64_t num_packed_values,
                           BigIntVectorWrapper* packed_values);
 
+// Adds or subtracts one 256-bit PRG word per packed coefficient modulo the plaintext modulus.
+FfiStatus ApplyPackedMask(BigIntVectorWrapper& packed_values,
+                         const KahePublicParametersWrapper& params,
+                         rust::Slice<const uint8_t> mask_bytes, bool subtract);
+
 // Unpacks messages stored at `packed_values[0..num_packed_values]`, removes
 // these packed values from `packed_values` and appends the first
 // `num_unpacked_values` messages to `out`.

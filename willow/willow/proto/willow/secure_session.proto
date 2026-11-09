@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package secure_aggregation.willow;
+
+import "willow/proto/willow/aggregation_config.proto";
+import "willow/proto/willow/messages.proto";
+import "willow/proto/shell/ciphertexts.proto";
+
+message SecureSignedEnvelope {
+  bytes payload = 1;
+  bytes signature = 2;
+}
+
+message SecureSetup {
+  AggregationConfigProto config = 1;
+  uint64 minimum_clients = 2;
+  bytes verifier_key = 3;
+  repeated bytes client_keys = 4;
+  ShellAhePublicKey public_key = 5;
+  ShellAhePublicKey mask_public_key = 6;
+}
+
+message SecureClientPayload {
+  bytes setup_digest = 1;
+  uint32 client_id = 2;
+  ClientMessage message = 3;
+  ShellAheCiphertext mask_ciphertext = 4;
+}
+
+message SecureAuthorization {
+  bytes setup_digest = 1;
+  repeated uint32 client_ids = 2;
+  ShellAhePartialDecCiphertext ciphertext = 3;
+  repeated bytes contribution_digests = 4;
+}
+
+message SecureDecryptionResponse {
+  bytes authorization_digest = 1;
+  ShellAhePartialDecryption partial_decryption = 2;
+  ShellAheSecretKeyShare mask_secret_key = 3;
+}

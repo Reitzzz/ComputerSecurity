@@ -24,6 +24,40 @@ package(
 )
 
 rust_library(
+    name = "secure_session",
+    srcs = ["secure_session.rs"],
+    deps = [
+        ":aggregation_config",
+        ":proto_serialization_traits",
+        "@protobuf//rust:protobuf",
+        "@crate_index//:ed25519-dalek",
+        "@crate_index//:rand",
+        "@crate_index//:sha3",
+        "//ffi_utils:status",
+        "//willow/crypto:ahe_traits",
+        "//willow/crypto:kahe_traits",
+        "//willow/crypto:prng_traits",
+        "//willow/crypto:shell_ahe",
+        "//willow/crypto:shell_kahe",
+        "//willow/crypto:shell_parameters",
+        "//willow/crypto:shell_vahe",
+        "//willow/crypto:single_thread_hkdf",
+        "//willow/crypto:vahe_traits",
+        "//willow/proto/willow:secure_session_rust_proto",
+        "//willow/protocol:decryptor",
+        "//willow/protocol:default_verifier",
+        "//willow/protocol:messages",
+        "//willow/protocol:single_decryptor",
+        "//willow/protocol:verifier_traits",
+    ],
+)
+
+rust_test(
+    name = "secure_session_test",
+    crate = ":secure_session",
+)
+
+rust_library(
     name = "proto_serialization_traits",
     srcs = [
         "proto_serialization.rs",

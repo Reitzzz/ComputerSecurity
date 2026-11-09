@@ -23,6 +23,17 @@ package(
 )
 
 proto_library(
+    name = "secure_session_proto",
+    srcs = ["secure_session.proto"],
+    deps = [":aggregation_config_proto", ":messages_proto", "//willow/proto/shell:shell_ciphertexts_proto"],
+)
+
+rust_proto_library(
+    name = "secure_session_rust_proto",
+    deps = [":secure_session_proto"],
+)
+
+proto_library(
     name = "committee_selector_proto",
     srcs = ["committee_selector.proto"],
     deps = [
