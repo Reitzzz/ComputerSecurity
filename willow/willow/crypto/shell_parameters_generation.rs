@@ -63,8 +63,13 @@ pub fn generate_packing_config(
         }
         // The input values are in [0, bound], so we set the packing base to
         // 2^ceil(log2(bound * max_number_of_clients + 1)).
-        let agg_bound: i64 = agg_config.max_number_of_clients * bound;
-        let base_bits: usize = (agg_bound as f64 + 1.0).log2().ceil() as usize;
+        let agg_bound = agg_config.max_number_of_clients.checked_mul(*bound).ok_or_else(|| {
+            status::invalid_argument(&format!(
+                "For id = {}, input bound * max_number_of_clients is too large.",
+                id,
+            ))
+        })?;
+        let base_bits = (i64::BITS - agg_bound.leading_zeros()) as usize;
         if base_bits > MAX_PACKING_BASE_BITS {
             return Err(status::invalid_argument(&format!(
                 "For id = {}, input bound * max_number_of_clients is too large.",
@@ -221,6 +226,22 @@ mod test {
                 length: 65536
             }
         );
+        Ok(())
+    }
+
+    #[gtest]
+    fn test_packing_base_exceeds_large_aggregate_bound() -> googletest::Result<()> {
+        let mut config = AggregationConfig {
+            vector_lengths_and_bounds: HashMap::from([("default".to_string(), (2, 1i64 << 32))]),
+            max_number_of_decryptors: 1,
+            max_decryptor_dropouts: 0,
+            max_number_of_clients: 1i64 << 22,
+            key_id: b"packing-boundary".to_vec(),
+        };
+        let packing = generate_packing_config(168, &config)?;
+        expect_eq!(packing["default"].base, 1u64 << 55);
+        config.max_number_of_clients = i64::MAX;
+        expect_true!(generate_packing_config(168, &config).is_err());
         Ok(())
     }
 }
