@@ -21,12 +21,24 @@ load(
 package(default_applicable_licenses = [
 ])
 
+config_setting(
+    name = "upstream_baseline",
+    define_values = {"willow_baseline": "upstream"},
+)
+
 rust_library(
     name = "shell_benchmarks",
     testonly = 1,
     srcs = ["shell_benchmarks.rs"],
+    crate_features = select({
+        ":upstream_baseline": ["upstream_baseline"],
+        "//conditions:default": [],
+    }),
     deps = [
         "@crate_index//:clap",
+        "@protobuf//rust:protobuf",
+        "//willow/api:proto_serialization_traits",
+        "//willow/proto/willow:messages_rust_proto",
         "//willow/api:aggregation_config",
         "//willow/crypto:ahe_traits",
         "//willow/crypto:kahe_traits",

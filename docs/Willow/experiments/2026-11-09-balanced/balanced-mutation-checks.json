@@ -1,0 +1,17 @@
+{
+  "checks": [
+    {
+      "mutation": "batch-condition",
+      "original": "if valid {",
+      "replacement": "if !valid {",
+      "exit_code": 3
+    },
+    {
+      "mutation": "batch-weight",
+      "original": "Scalar::from(rng.gen::<u128>()) + Scalar::ONE",
+      "replacement": "Scalar::ONE",
+      "exit_code": 3
+    }
+  ],
+  "restored_sha256": "4b0e17b4f16d2a599c16c3464879996f0f1de835fc57cd356108d227bbd9805b"
+}

@@ -1,0 +1,32 @@
+{
+  "upstream-experiment": {
+    "path": "/mnt/willow-build/bin/upstream-experiment",
+    "bytes": 4931736,
+    "sha256": "249846695ecbf82f86e273d84de04c66a6efe67929e114db9b45df413ddb21dc"
+  },
+  "flatten-experiment": {
+    "path": "/mnt/willow-build/bin/flatten-experiment",
+    "bytes": 4931736,
+    "sha256": "8326c7d6df4af37f4d240f14360ba7cd83e2edecc32db7ae6124bbc8dbda25e7"
+  },
+  "matrix-experiment": {
+    "path": "/mnt/willow-build/bin/matrix-experiment",
+    "bytes": 4931736,
+    "sha256": "54ee75b832304606baea7808a879756ba6f096583934f042f6d2be974690d5b3"
+  },
+  "balanced-experiment": {
+    "path": "/mnt/willow-build/bin/balanced-experiment",
+    "bytes": 4976848,
+    "sha256": "b8f74c17d16302d9a63fe67b857e7aff161007a62a3f2c67804f9482d2311549"
+  },
+  "balanced-single-fallback-experiment": {
+    "path": "/mnt/willow-build/bin/balanced-single-fallback-experiment",
+    "bytes": 4972904,
+    "sha256": "d251b08bd098760067e4eef742ba2bfa0fa3b21b34cc1e4f7e93c839096ed97e"
+  },
+  "balanced-final-experiment": {
+    "path": "/mnt/willow-build/bin/balanced-final-experiment",
+    "bytes": 4972904,
+    "sha256": "bcb19d7b5211e67d1f1147662daab74aa3a714d83e6f810de317132253cffc76"
+  }
+}
