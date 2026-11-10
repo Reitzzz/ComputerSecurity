@@ -54,14 +54,18 @@ pub fn linear_inner_product_proof_from_proto(
                 Ok(Scalar::from_bytes_mod_order(array))
             })
             .collect::<Result<Vec<_>, status::StatusError>>()?,
-        2 if proto.a().is_empty() && proto.a_packed().len() % 32 == 0 => proto
-            .a_packed()
-            .chunks_exact(32)
-            .map(|bytes| {
-                Option::<Scalar>::from(Scalar::from_canonical_bytes(bytes.try_into().unwrap()))
-                    .ok_or_else(|| status::invalid_argument("a_ contains a noncanonical scalar"))
-            })
-            .collect::<Result<Vec<_>, _>>()?,
+        2 if proto.a().is_empty() && proto.a_packed().len() % 32 == 0 => {
+            let mut responses = Vec::with_capacity(proto.a_packed().len() / 32);
+            for bytes in proto.a_packed().chunks_exact(32) {
+                responses.push(
+                    Option::<Scalar>::from(Scalar::from_canonical_bytes(bytes.try_into().unwrap()))
+                        .ok_or_else(|| {
+                            status::invalid_argument("a_ contains a noncanonical scalar")
+                        })?,
+                );
+            }
+            responses
+        }
         _ => return Err(status::invalid_argument("Unsupported or mixed linear proof encoding")),
     };
 
