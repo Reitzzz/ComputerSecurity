@@ -321,35 +321,94 @@ impl LinearInnerProductProverVerifier {
                 .map(|group| group.iter().all(|eq| self.verify_equation(eq).is_ok()))
                 .collect();
         }
-        let valid = {
-            let mut responses = vec![Scalar::ZERO; self.params.n];
-            let mut value = Scalar::ZERO;
-            let mut blinding = Scalar::ZERO;
-            let mut scalars = Vec::new();
-            let mut points = Vec::new();
-            let mut rng = rand::thread_rng();
-            for equation in groups.iter().flatten() {
-                // Independent weights prevent invalid relations in one contribution cancelling.
-                let weight = Scalar::from(rng.gen::<u128>()) + Scalar::ONE;
-                for (sum, response) in responses.iter_mut().zip(equation.responses) {
-                    *sum += weight * response;
-                }
-                value += weight * equation.value_response;
-                blinding += weight * equation.blinding_response;
-                scalars.extend([-weight * equation.challenge, -weight]);
-                points.extend([equation.mask_commitment, equation.witness_commitment]);
-            }
-            RistrettoPoint::vartime_multiscalar_mul(
-                responses.iter().chain([&value, &blinding]).chain(&scalars),
-                self.params.G.iter().chain([&self.params.F, &self.params.F_]).chain(&points),
-            )
-            .is_identity()
-        };
-        if valid {
+        if self.verify_combined(groups) {
             return vec![true; groups.len()];
         }
-        // Bound invalid-input overhead to one failed batch before individual checks.
-        groups.iter().map(|group| group.iter().all(|eq| self.verify_equation(eq).is_ok())).collect()
+        if groups.len() > 16 {
+            let mut rng = rand::thread_rng();
+            let first = rng.gen_range(0..groups.len());
+            let second = (first + rng.gen_range(1..groups.len())) % groups.len();
+            let mut checked = Vec::with_capacity(2);
+            for index in [first, second] {
+                let valid = groups[index].iter().all(|eq| self.verify_equation(eq).is_ok());
+                checked.push((index, valid));
+                if !valid {
+                    // Sampling only chooses the fallback strategy. Every accepted
+                    // contribution still passes an individual or combined check.
+                    return groups
+                        .iter()
+                        .enumerate()
+                        .map(|(index, group)| {
+                            checked.iter().find(|(i, _)| *i == index).map_or_else(
+                                || group.iter().all(|eq| self.verify_equation(eq).is_ok()),
+                                |(_, valid)| *valid,
+                            )
+                        })
+                        .collect();
+                }
+            }
+        }
+        self.isolate_failed_batch(groups)
+    }
+
+    fn verify_combined(&self, groups: &[Vec<VerificationEquation<'_>>]) -> bool {
+        let mut responses = vec![Scalar::ZERO; self.params.n];
+        let mut value = Scalar::ZERO;
+        let mut blinding = Scalar::ZERO;
+        let equations = groups.iter().map(Vec::len).sum::<usize>();
+        let mut scalars = Vec::with_capacity(2 * equations);
+        let mut points = Vec::with_capacity(2 * equations);
+        let mut rng = rand::thread_rng();
+        for equation in groups.iter().flatten() {
+            // Fresh full-field weights also cover the additional isolation checks.
+            let mut weight = Scalar::random(&mut rng);
+            while weight == Scalar::ZERO {
+                weight = Scalar::random(&mut rng);
+            }
+            for (sum, response) in responses.iter_mut().zip(equation.responses) {
+                *sum += weight * response;
+            }
+            value += weight * equation.value_response;
+            blinding += weight * equation.blinding_response;
+            scalars.extend([-weight * equation.challenge, -weight]);
+            points.extend([equation.mask_commitment, equation.witness_commitment]);
+        }
+        RistrettoPoint::vartime_multiscalar_mul(
+            responses.iter().chain([&value, &blinding]).chain(&scalars),
+            self.params.G.iter().chain([&self.params.F, &self.params.F_]).chain(&points),
+        )
+        .is_identity()
+    }
+
+    fn isolate_failed_batch(&self, groups: &[Vec<VerificationEquation<'_>>]) -> Vec<bool> {
+        if groups.len() <= 16 {
+            return groups
+                .iter()
+                .map(|group| group.iter().all(|eq| self.verify_equation(eq).is_ok()))
+                .collect();
+        }
+        let (left, right) = groups.split_at(groups.len() / 2);
+        let left_valid = self.verify_combined(left);
+        let right_valid = self.verify_combined(right);
+        // Recurse only when one half is already valid. Dense invalid inputs stop
+        // after two failed child checks instead of expanding a verification tree.
+        match (left_valid, right_valid) {
+            (true, true) => vec![true; groups.len()],
+            (false, false) => groups
+                .iter()
+                .map(|group| group.iter().all(|eq| self.verify_equation(eq).is_ok()))
+                .collect(),
+            (true, false) => {
+                let mut accepted = vec![true; left.len()];
+                accepted.extend(self.isolate_failed_batch(right));
+                accepted
+            }
+            (false, true) => {
+                let mut accepted = self.isolate_failed_batch(left);
+                accepted.resize(groups.len(), true);
+                accepted
+            }
+        }
     }
 }
 
@@ -451,6 +510,54 @@ mod tests {
         assert!(prover.verify_batch(&[]).is_empty());
     }
 
+    #[test]
+    fn batch_isolation_handles_sparse_dense_and_distributed_failures() {
+        let prover = LinearInnerProductProverVerifier::new(b"isolation-test", 17);
+        let witness = LinearInnerProductProofWitness {
+            a: vec![Scalar::from(3u64); 17],
+            delta_a: Scalar::from(9u64),
+        };
+        let statement = LinearInnerProductProofStatement {
+            n: 17,
+            b: vec![Scalar::ONE; 17],
+            c: Scalar::from(51u64),
+            comm_a: prover.commit(&witness.a, witness.delta_a).unwrap(),
+        };
+        let proof =
+            prover.prove(&statement, &witness, &mut MerlinTranscript::new(b"isolation")).unwrap();
+        for count in [16, 17, 32, 64] {
+            let failures = [
+                vec![],
+                vec![0],
+                vec![count - 1],
+                (0..count / 2).collect(),
+                (0..count).step_by(2).collect(),
+                (0..count).collect(),
+            ];
+            for invalid in failures {
+                let groups: Vec<_> = (0..count)
+                    .map(|index| {
+                        let mut equation = prover
+                            .prepare_verification(
+                                &statement,
+                                &proof,
+                                &mut MerlinTranscript::new(b"isolation"),
+                            )
+                            .unwrap();
+                        if invalid.contains(&index) {
+                            equation.blinding_response += Scalar::ONE;
+                        }
+                        vec![equation]
+                    })
+                    .collect();
+                let expected: Vec<_> = (0..count).map(|i| !invalid.contains(&i)).collect();
+                assert_eq!(prover.verify_batch(&groups), expected);
+                if !invalid.is_empty() {
+                    assert_eq!(prover.isolate_failed_batch(&groups), expected);
+                }
+            }
+        }
+    }
     use status_matchers_rs::status_is;
 
     #[gtest]
