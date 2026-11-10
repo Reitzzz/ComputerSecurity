@@ -1,0 +1,13 @@
+{
+  "binary": "/mnt/willow-build/bin/balance2-matrix-experiment",
+  "sha256": "2e4920e39eb2d2934f32ed1807fb95688d18f58ec549d91fe7afc323ed6f9e00",
+  "source_sha256": {
+    "shell_wrapper/BUILD": "80f987d1f8bd6cc7687778dcffe9df376b68ebfec4795e6c5ae3fe3a7d783723",
+    "shell_wrapper/shell_types.cc": "daa4a93f4c0be460b00a023090a17343192d6c96b4390bd090982d04286af9f8",
+    "shell_wrapper/shell_types_test.cc": "456a74e3674b0f4a402fe33b3214d9752764c62e0d5bd507a974c5334dfd230c",
+    "willow/benches/run_course_experiments.py": "0dae4b13827af9ef8b06905860d001b38ee7e91a56451fa9d43ad8cc395e367f",
+    "willow/benches/shell_benchmarks.rs": "86ea0d92ad2d6f317b73291041884e2ebb76d95019a1a14d5c8915ba343c3265",
+    "willow/crypto/zk_linear_ip.rs": "b215b8edbe6d19a66c5975b4ee8b822e8fcc4a6ee5b34837bdba7bfbe91f47e6",
+    "willow/crypto/zk_rlwe_relation.rs": "0bd769e5751042c5698ee7da7ff98e8712ff9494f3a507b9a0bc40512249531c"
+  }
+}

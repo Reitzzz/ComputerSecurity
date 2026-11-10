@@ -1,0 +1,4 @@
+{"proof_format":"linear_dense","actual_clients":64,"max_clients":1000,"length":1000,"batch_size":64,"invalid_clients":1,"accepted":63,"setup_ms":169.78207600000002,"generation_ms":6353.029335,"encoding_ms":356.554449,"verification_ms":3399.282464,"queue_p95_ms":3399.281612,"total_ms":10332.03677,"setup_bytes":49168,"client_bytes":35004032,"proof_bytes":409644,"verifier_bytes":29365120,"request_bytes":49172,"response_bytes":49172}
+10.33203677s
+[ perf record: Woken up 1 times to write data ]
+[ perf record: Captured and wrote 0.073 MB /mnt/willow-build/logs/balance2-root-perf.data (1826 samples) ]

@@ -1,0 +1,21 @@
+{
+  "active_task_workloads": [],
+  "binaries": {
+    "balance2-dense-harness2-experiment": {
+      "bytes": 5010096,
+      "sha256": "0521f1c9894d447f192ee3c58d45084fe7fbde0fe163c8374e9afed2ef995f4e"
+    },
+    "balance2-final-experiment": {
+      "bytes": 5046864,
+      "sha256": "01be1fccadbcf515f17c5c26ed6941ce94dd9de14fc89c82ed4f8fafb6fad5cd"
+    },
+    "balance2-verified-experiment": {
+      "bytes": 5046864,
+      "sha256": "01be1fccadbcf515f17c5c26ed6941ce94dd9de14fc89c82ed4f8fafb6fad5cd"
+    },
+    "balance2-postfmt-experiment": {
+      "bytes": 5046864,
+      "sha256": "0cf0b31d87faa3ba697354bb5117b458aec0ae884b60deac935c313119d4feaa"
+    }
+  }
+}

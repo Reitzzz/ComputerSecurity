@@ -1,0 +1,39 @@
+["/mnt/willow-build/bin/bazel", "--output_user_root=/mnt/willow-build/bazel", "--host_jvm_args=-Xmx1024m", "test", "-c", "opt", "--jobs=2", "--local_resources=memory=2048", "--repository_cache=/mnt/willow-build/repository-cache", "--distdir=/mnt/willow-build/downloads", "--test_output=errors", "--nocache_test_results", "//willow/crypto:zk_linear_innerproduct_test", "//willow/crypto:zk_rlwe_relation_test", "//willow/crypto:linear_ip_serialization_test", "//willow/crypto:rlwe_relation_serialization_test", "//willow/crypto:shell_parameters_generation_test", "//willow/crypto:shell_vahe_test", "//willow/protocol:default_verifier_test", "//willow/api:server_accumulator_test", "//willow/tests:e2e_shell", "//willow/benches:run_shell_benchmark"]
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 10 targets (1 packages loaded, 0 targets configured)
+Analyzing: 10 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 10 targets (14 packages loaded, 725 targets configured).
+[991 / 1,042] Compiling Rust bin zk_rlwe_relation_test (1 file); 0s processwrapper-sandbox ... (2 actions running)
+[993 / 1,043] Compiling Rust bin zk_rlwe_relation_test (1 file); 2s processwrapper-sandbox ... (2 actions, 1 running)
+[1,004 / 1,045] Compiling Rust rlib server_accumulator_rust (1 file); 1s processwrapper-sandbox ... (2 actions running)
+[1,005 / 1,045] Compiling Rust rlib server_accumulator_rust (1 file); 2s processwrapper-sandbox ... (2 actions, 1 running)
+[1,035 / 1,046] Compiling Rust bin shell_vahe_test (1 file); 1s processwrapper-sandbox ... (2 actions, 1 running)
+[1,037 / 1,048] Compiling Rust bin e2e_shell (1 file); 0s processwrapper-sandbox ... (2 actions, 1 running)
+[1,040 / 1,048] 3 / 9 tests; Compiling Rust bin e2e_shell (1 file); 1s processwrapper-sandbox ... (2 actions running)
+[1,041 / 1,049] 3 / 9 tests; Testing //willow/api:server_accumulator_test; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[1,045 / 1,051] 3 / 9 tests; Testing //willow/api:server_accumulator_test; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[1,045 / 1,051] 3 / 9 tests; Testing //willow/api:server_accumulator_test; 4s processwrapper-sandbox ... (2 actions running)
+[1,045 / 1,051] 3 / 9 tests; Testing //willow/api:server_accumulator_test; 6s processwrapper-sandbox ... (2 actions running)
+[1,047 / 1,051] 5 / 9 tests; Testing //willow/api:server_accumulator_test; 7s processwrapper-sandbox ... (2 actions running)
+[1,047 / 1,051] 5 / 9 tests; Testing //willow/api:server_accumulator_test; 13s processwrapper-sandbox ... (2 actions running)
+[1,048 / 1,051] 6 / 9 tests; Testing //willow/api:server_accumulator_test; 15s processwrapper-sandbox ... (2 actions running)
+[1,050 / 1,051] 9 / 9 tests; Testing //willow/api:server_accumulator_test; 16s processwrapper-sandbox
+INFO: Found 1 target and 9 test targets...
+INFO: Elapsed time: 26.270s, Critical Path: 19.92s
+INFO: 28 processes: 485 action cache hit, 1 internal, 27 processwrapper-sandbox.
+INFO: Build completed successfully, 28 total actions
+//willow/api:server_accumulator_test                                     PASSED in 16.3s
+//willow/crypto:linear_ip_serialization_test                             PASSED in 0.0s
+//willow/crypto:rlwe_relation_serialization_test                         PASSED in 0.0s
+//willow/crypto:shell_parameters_generation_test                         PASSED in 0.0s
+//willow/crypto:shell_vahe_test                                          PASSED in 3.7s
+//willow/crypto:zk_linear_innerproduct_test                              PASSED in 0.5s
+//willow/crypto:zk_rlwe_relation_test                                    PASSED in 0.3s
+//willow/protocol:default_verifier_test                                  PASSED in 1.3s
+//willow/tests:e2e_shell                                                 PASSED in 7.3s
+
+Executed 9 out of 9 tests: 9 tests pass.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.

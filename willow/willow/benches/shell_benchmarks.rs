@@ -77,6 +77,10 @@ pub struct Args {
     /// Contributions carrying another client's proof in the experiment.
     #[arg(long, default_value_t = 0)]
     pub invalid_clients: usize,
+
+    /// Positions of invalid contributions in the complete-path experiment.
+    #[arg(long, default_value = "prefix", value_parser = ["prefix", "suffix", "spread"])]
+    pub invalid_pattern: String,
 }
 
 fn bench<Inputs>(args: &Args, setup: fn(&Args) -> Inputs, run: fn(&mut Inputs) -> ()) -> Duration {
@@ -142,9 +146,23 @@ fn run_experiment(args: &Args) -> Duration {
         );
     }
     let generation_time = generation_start.elapsed();
-    let other_proof = messages.last().unwrap().proof.clone();
-    for message in &mut messages[..args.invalid_clients] {
-        message.proof = other_proof.clone();
+    let invalid: Vec<_> = (0..args.actual_clients)
+        .map(|id| match args.invalid_pattern.as_str() {
+            "prefix" => id < args.invalid_clients,
+            "suffix" => id >= args.actual_clients - args.invalid_clients,
+            "spread" => {
+                id * args.invalid_clients / args.actual_clients
+                    != (id + 1) * args.invalid_clients / args.actual_clients
+            }
+            _ => unreachable!(),
+        })
+        .collect();
+    let donor = invalid.iter().rposition(|bad| !bad).unwrap();
+    let other_proof = messages[donor].proof.clone();
+    for (message, bad) in messages.iter_mut().zip(&invalid) {
+        if *bad {
+            message.proof = other_proof.clone();
+        }
     }
     let encoding_start = Instant::now();
     let encoded: Vec<_> = messages
@@ -222,7 +240,7 @@ fn run_experiment(args: &Args) -> Duration {
             .extend(std::iter::repeat(verify_start.elapsed().as_secs_f64() * 1000.0).take(count));
     }
     let verify_time = verify_start.elapsed();
-    let expected: Vec<_> = (0..args.actual_clients).map(|id| id >= args.invalid_clients).collect();
+    let expected: Vec<_> = invalid.iter().map(|bad| !bad).collect();
     assert_eq!(decisions, expected);
     let mut expected_sum = 0;
     for (id, (ciphertext, valid)) in ciphertexts.into_iter().zip(&decisions).enumerate() {

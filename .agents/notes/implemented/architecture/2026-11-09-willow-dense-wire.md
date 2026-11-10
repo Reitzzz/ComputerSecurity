@@ -16,6 +16,8 @@ Status: implemented
 
 ## Related decisions
 
+2026-11-09，`6370203` 之后的 CRT、承诺和失败批次优化由[进一步均衡优化记录](2026-11-09-willow-crt-and-batch-isolation.md)接管，其中连续响应的预分配解码与本篇部分重叠。
+
 [均衡性能记录](../../implemented/architecture/2026-11-09-willow-balanced-performance.md) 与本篇部分重叠，保留数学和批验证优化，本篇接管均衡优化分支的 wire 格式。当前笔记树中没有其他相关记录。自 2026-11-09 起按用户要求保留三个分支，`main` 保存原始基线，`codex/willow-balanced-baseline` 包含均衡优化和连续编码，`codex/willow-compact-alternative` 保存紧凑证明备选实现与实测。
 
 ## Alternatives considered

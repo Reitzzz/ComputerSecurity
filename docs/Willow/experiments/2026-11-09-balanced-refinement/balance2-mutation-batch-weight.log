@@ -1,0 +1,68 @@
+["/mnt/willow-build/bin/bazel", "--output_user_root=/mnt/willow-build/bazel", "--host_jvm_args=-Xmx1024m", "test", "-c", "opt", "--jobs=2", "--local_resources=memory=2048", "--repository_cache=/mnt/willow-build/repository-cache", "--distdir=/mnt/willow-build/downloads", "--test_output=errors", "--nocache_test_results", "//willow/crypto:zk_linear_innerproduct_test"]
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //willow/crypto:zk_linear_innerproduct_test (0 packages loaded, 0 targets configured)
+Analyzing: target //willow/crypto:zk_linear_innerproduct_test (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //willow/crypto:zk_linear_innerproduct_test (0 packages loaded, 0 targets configured).
+[554 / 556] Compiling Rust bin zk_linear_innerproduct_test (1 file); 1s processwrapper-sandbox
+INFO: From Compiling Rust bin zk_linear_innerproduct_test (1 file):
+warning: unused variable: `rng`
+   --> willow/crypto/zk_linear_ip.rs:365:17
+    |
+365 |         let mut rng = rand::thread_rng();
+    |                 ^^^ help: if this is intentional, prefix it with an underscore: `_rng`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: variable does not need to be mutable
+   --> willow/crypto/zk_linear_ip.rs:365:13
+    |
+365 |         let mut rng = rand::thread_rng();
+    |             ----^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` on by default
+
+warning: 2 warnings emitted
+
+FAIL: //willow/crypto:zk_linear_innerproduct_test (Exit 101) (see /mnt/willow-build/bazel/a7c60d5f95a1d690c3db523dd1ed0e13/execroot/_main/bazel-out/k8-opt/testlogs/willow/crypto/zk_linear_innerproduct_test/test.log)
+INFO: From Testing //willow/crypto:zk_linear_innerproduct_test:
+==================== Test output for //willow/crypto:zk_linear_innerproduct_test:
+
+running 5 tests
+test tests::batch_borrows_responses_and_isolates_invalid_relations ... FAILED
+test tests::partial_commitment_matches_msm_for_short_and_full_width_scalars ... ok
+test tests::test_invalid_linear_zk_inner_product_proof ... ok
+test tests::test_valid_linear_zk_inner_product_proof ... ok
+test tests::batch_isolation_handles_sparse_dense_and_distributed_failures ... ok
+
+failures:
+
+---- tests::batch_borrows_responses_and_isolates_invalid_relations stdout ----
+
+thread 'tests::batch_borrows_responses_and_isolates_invalid_relations' panicked at willow/crypto/zk_linear_ip.rs:510:9:
+assertion `left == right` failed
+  left: [true, true, true, true, true, true, true, true, true]
+ right: [false, true, true, true, true, true, true, true, true]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::batch_borrows_responses_and_isolates_invalid_relations
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+================================================================================
+INFO: Found 1 test target...
+Target //willow/crypto:zk_linear_innerproduct_test up-to-date:
+  bazel-bin/willow/crypto/test-3228089276/zk_linear_innerproduct_test
+INFO: Elapsed time: 2.516s, Critical Path: 2.16s
+INFO: 3 processes: 41 action cache hit, 3 processwrapper-sandbox.
+INFO: Build completed, 1 test FAILED, 3 total actions
+//willow/crypto:zk_linear_innerproduct_test                              FAILED in 0.2s
+  /mnt/willow-build/bazel/a7c60d5f95a1d690c3db523dd1ed0e13/execroot/_main/bazel-out/k8-opt/testlogs/willow/crypto/zk_linear_innerproduct_test/test.log
+
+Executed 1 out of 1 test: 1 fails locally.

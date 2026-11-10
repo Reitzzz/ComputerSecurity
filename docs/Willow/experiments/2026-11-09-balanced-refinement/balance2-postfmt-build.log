@@ -1,0 +1,43 @@
+["/mnt/willow-build/bin/bazel", "--output_user_root=/mnt/willow-build/bazel", "--host_jvm_args=-Xmx1024m", "test", "-c", "opt", "--jobs=2", "--local_resources=memory=2048", "--repository_cache=/mnt/willow-build/repository-cache", "--distdir=/mnt/willow-build/downloads", "--test_output=errors", "--nocache_test_results", "//shell_wrapper:shell_types_test", "//willow/crypto:zk_linear_innerproduct_test", "//willow/crypto:zk_rlwe_relation_test", "//willow/crypto:linear_ip_serialization_test", "//willow/crypto:rlwe_relation_serialization_test", "//willow/crypto:shell_parameters_generation_test", "//willow/crypto:shell_vahe_test", "//willow/protocol:default_verifier_test", "//willow/api:server_accumulator_test", "//willow/tests:e2e_shell", "//willow/benches:run_shell_benchmark"]
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 11 targets (1 packages loaded, 0 targets configured)
+Analyzing: 11 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 11 targets (1 packages loaded, 283 targets configured).
+[4,349 / 4,376] 2 / 10 tests; Compiling Rust rlib zk_linear_innerproduct (1 file); 1s processwrapper-sandbox ... (2 actions running)
+[4,351 / 4,376] 2 / 10 tests; Compiling Rust bin zk_linear_innerproduct_test (1 file); 2s processwrapper-sandbox ... (2 actions running)
+[4,352 / 4,377] 2 / 10 tests; Compiling Rust bin zk_rlwe_relation_test (1 file); 2s processwrapper-sandbox ... (2 actions, 1 running)
+[4,359 / 4,378] 2 / 10 tests; Compiling Rust bin linear_ip_serialization_test (1 file); 1s processwrapper-sandbox ... (2 actions running)
+[4,361 / 4,379] 2 / 10 tests; Compiling Rust bin rlwe_relation_serialization_test (1 file); 0s processwrapper-sandbox ... (2 actions running)
+[4,364 / 4,380] 2 / 10 tests; Compiling Rust rlib server_accumulator_rust (1 file); 0s processwrapper-sandbox ... (2 actions running)
+[4,367 / 4,380] 5 / 10 tests; Compiling Rust rlib server_accumulator_rust (1 file); 1s processwrapper-sandbox ... (2 actions running)
+[4,372 / 4,380] 6 / 10 tests; Compiling Rust bin default_verifier_test (1 file); 1s processwrapper-sandbox ... (2 actions, 1 running)
+[4,376 / 4,382] 6 / 10 tests; Compiling Rust rlib shell_benchmarks (1 file); 1s processwrapper-sandbox ... (2 actions running)
+[4,377 / 4,382] 6 / 10 tests; Compiling Rust bin e2e_shell (1 file); 3s processwrapper-sandbox ... (2 actions, 1 running)
+[4,379 / 4,383] 6 / 10 tests; Compiling Rust bin shell_vahe_test (1 file); 1s processwrapper-sandbox ... (2 actions running)
+[4,380 / 4,384] 6 / 10 tests; Testing //willow/api:server_accumulator_test; 2s processwrapper-sandbox ... (2 actions running)
+[4,381 / 4,384] 7 / 10 tests; Testing //willow/api:server_accumulator_test; 4s processwrapper-sandbox ... (2 actions running)
+[4,381 / 4,384] 7 / 10 tests; Testing //willow/api:server_accumulator_test; 9s processwrapper-sandbox ... (2 actions running)
+[4,382 / 4,384] 8 / 10 tests; Testing //willow/api:server_accumulator_test; 11s processwrapper-sandbox ... (2 actions running)
+[4,382 / 4,384] 8 / 10 tests; Testing //willow/api:server_accumulator_test; 13s processwrapper-sandbox ... (2 actions running)
+[4,383 / 4,384] 9 / 10 tests; Testing //willow/api:server_accumulator_test; 15s processwrapper-sandbox
+[4,383 / 4,384] 10 / 10 tests; Testing //willow/api:server_accumulator_test; 16s processwrapper-sandbox
+INFO: Found 1 target and 10 test targets...
+INFO: Elapsed time: 31.638s, Critical Path: 22.01s
+INFO: 38 processes: 1603 action cache hit, 1 internal, 37 processwrapper-sandbox.
+INFO: Build completed successfully, 38 total actions
+//shell_wrapper:shell_types_test                                         PASSED in 0.1s
+//willow/api:server_accumulator_test                                     PASSED in 16.5s
+//willow/crypto:linear_ip_serialization_test                             PASSED in 0.1s
+//willow/crypto:rlwe_relation_serialization_test                         PASSED in 0.1s
+//willow/crypto:shell_parameters_generation_test                         PASSED in 0.0s
+//willow/crypto:shell_vahe_test                                          PASSED in 3.9s
+//willow/crypto:zk_linear_innerproduct_test                              PASSED in 0.6s
+//willow/crypto:zk_rlwe_relation_test                                    PASSED in 0.8s
+//willow/protocol:default_verifier_test                                  PASSED in 1.3s
+//willow/tests:e2e_shell                                                 PASSED in 7.1s
+
+Executed 10 out of 10 tests: 10 tests pass.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.

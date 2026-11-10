@@ -1,0 +1,31 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 442  of event 'cycles:P'
+# Event count (approx.): 12490038953
+#
+# Overhead  Command          Shared Object          Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+# ........  ...............  .....................  ..............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    37.65%  dense-wire-expe  dense-wire-experiment  [.] <&curve25519_dalek::backend::vector::avx2::field::FieldElement2625x4 as <&curve25519_dalek::backend::vector::avx2::field::FieldElement2625x4 as core::ops::arith::Mul>::mul::__Impl_mul__>::_impl_mul
+     8.80%  dense-wire-expe  dense-wire-experiment  [.] rlwe::uint256::DivModImpl(rlwe::uint256, rlwe::uint256, rlwe::uint256*, rlwe::uint256*)
+     4.13%  dense-wire-expe  dense-wire-experiment  [.] zk_rlwe_relation::try_matrices_and_compute_z
+     3.72%  dense-wire-expe  dense-wire-experiment  [.] <&curve25519_dalek::backend::vector::avx2::edwards::ExtendedPoint as <&curve25519_dalek::backend::vector::avx2::edwards::ExtendedPoint as core::ops::arith::Add<&curve25519_dalek::backend::vector::avx2::edwards::CachedPoint>>::add::__Impl_add__>::_impl_add
+     3.23%  dense-wire-expe  dense-wire-experiment  [.] _ZN305_$LT$curve25519_dalek..backend..vector..scalar_mul..pippenger..spec_avx2..Pippenger$u20$as$u20$$LT$curve25519_dalek..backend..vector..scalar_mul..pippenger..spec_avx2..Pippenger$u20$as$u20$curve25519_dalek..traits..VartimeMultiscalarMul$GT$..optional_multiscalar_mul..__Impl_optional_multiscalar_mul__$GT$30_impl_optional_multiscalar_mul28_$u7b$$u7b$closure$u7d$$u7d$17h1adde7c44caff187E.llvm.10216596977169709980
+     3.12%  dense-wire-expe  dense-wire-experiment  [.] rlwe::MontgomeryInt<unsigned long>::ModExp(unsigned long, rlwe::MontgomeryIntParams<unsigned long> const*) const
+     3.09%  dense-wire-expe  dense-wire-experiment  [.] curve25519_dalek::backend::serial::u64::scalar::Scalar52::mul
+     2.88%  dense-wire-expe  dense-wire-experiment  [.] <&curve25519_dalek::backend::vector::avx2::edwards::ExtendedPoint as <&curve25519_dalek::backend::vector::avx2::edwards::ExtendedPoint as core::ops::arith::Sub<&curve25519_dalek::backend::vector::avx2::edwards::CachedPoint>>::sub::__Impl_sub__>::_impl_sub
+     2.41%  dense-wire-expe  dense-wire-experiment  [.] keccak::keccak_p
+     2.37%  dense-wire-expe  dense-wire-experiment  [.] curve25519_dalek::backend::serial::u64::field::FieldElement51::pow2k
+     1.37%  dense-wire-expe  dense-wire-experiment  [.] rlwe::uint256::operator%=(rlwe::uint256 const&)
+     1.31%  dense-wire-expe  dense-wire-experiment  [.] merlin::transcript::Transcript::challenge_bytes
+     1.28%  dense-wire-expe  dense-wire-experiment  [.] curve25519_dalek::backend::serial::u64::scalar::Scalar52::from_bytes
+     1.14%  dense-wire-expe  dense-wire-experiment  [.] compiler_builtins::int::specialized_div_rem::u128_div_rem
+     1.13%  dense-wire-expe  [kernel.kallsyms]      [k] clear_page_erms
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

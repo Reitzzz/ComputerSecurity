@@ -1,0 +1,214 @@
+{
+  "balance2-baseline-profile.log": {
+    "bytes": 602,
+    "sha256": "28fa4ceebc84b412963e558503284b4d5ab15b6f58b6efcbc513d9a92b7dd5e8"
+  },
+  "balance2-baseline-profile.txt": {
+    "bytes": 4762,
+    "sha256": "8591f4a87ed327a019d4ffc0055190bce0bbd21dcbc60a8f1f88723197241c72"
+  },
+  "balance2-capacity-current.log": {
+    "bytes": 1434,
+    "sha256": "fd2bb705090148e48695930f9ae220bff3a53fd4af909de4d70c6b60e2917820"
+  },
+  "balance2-capacity-previous.log": {
+    "bytes": 1512,
+    "sha256": "be273470daf90e8955e32000d05579abb41e295a97772fcee4c715d67ee18018"
+  },
+  "balance2-client-profile.log": {
+    "bytes": 170,
+    "sha256": "79b744a0fab0ec05dbcaa61eb47f4ced8f3f5a2656f276e31635adfd398da433"
+  },
+  "balance2-client-profile.txt": {
+    "bytes": 4201,
+    "sha256": "51dcee07d4c5fb9c0a6624b718b1f5e941d6a15f47b4abcf144b0b4f33bf879e"
+  },
+  "balance2-codec-build.log": {
+    "bytes": 1545,
+    "sha256": "3d73bf02bb36179c4a05af51b290a51f5e37db90d13f6966e2fc9c2f8740b58a"
+  },
+  "balance2-codec-identity.json": {
+    "bytes": 1035,
+    "sha256": "bc1565d344e3451cded5ed4b49210b8bb4ec93b53dc2877d9532bec3c5bc62e6"
+  },
+  "balance2-codec-paired.jsonl": {
+    "bytes": 15779,
+    "sha256": "baba7d3c94291f9a79e45841e5efe21cf2292cb584d0ca8279d7f63d338b447b"
+  },
+  "balance2-codec-suffix-paired.jsonl": {
+    "bytes": 8159,
+    "sha256": "53796e45cd5fb740d9ad6fc45171b50e460d25c80b4501fdabcabdc61d67dcd9"
+  },
+  "balance2-crt-build.log": {
+    "bytes": 1212,
+    "sha256": "c0ef4ad1d8d377919c4fac414e1a57d7e4e64fe25053db6ef8f69ccb3bc938c3"
+  },
+  "balance2-crt-identity.json": {
+    "bytes": 477,
+    "sha256": "edf9bbadfb5787988d9de92f3e8f27f6bed09e48746e03533dc0d7cba639ad61"
+  },
+  "balance2-crt-paired.jsonl": {
+    "bytes": 35233,
+    "sha256": "a4e97378e618b23971de7ac98a624d827c6be8f8893869ac93c8638930eb8d2d"
+  },
+  "balance2-dense-harness2-build.log": {
+    "bytes": 8320,
+    "sha256": "8e76e34cd847b8e0bc8217be398fef70a9ad02aec01f52c1c1e70fd5d102a630"
+  },
+  "balance2-dense-harness2-identity.json": {
+    "bytes": 1044,
+    "sha256": "89eacae323694ecaa5eacad24c8c12d5eb9379726bba2b195d8964d053eeb8c2"
+  },
+  "balance2-encoding-repeat-paired.jsonl": {
+    "bytes": 12234,
+    "sha256": "d02108cc7f6f43f1050e952d3bf0db700828dcabe92b17416e7972f3d8c34947"
+  },
+  "balance2-final-build.log": {
+    "bytes": 4018,
+    "sha256": "74cefe22caefbb5629be0108265c9e1eed6487223c3f0d2d1ddfd7d60cb41e4a"
+  },
+  "balance2-final-identity.json": {
+    "bytes": 1035,
+    "sha256": "e076eaa7922244625611ad2db55ac67079b987509553142fef0c4da0a604c22f"
+  },
+  "balance2-final-paired.jsonl": {
+    "bytes": 214595,
+    "sha256": "2f0e53f17e53b239b7254682162aec2ca9b6a1f99bf11a5b3a26451f8fc7a03a"
+  },
+  "balance2-isolation-build.log": {
+    "bytes": 1908,
+    "sha256": "b4dadebce749d279970e3f5fe3cedd2e6759c06e3feadf5a98988bbd69fcbc43"
+  },
+  "balance2-isolation-identity.json": {
+    "bytes": 697,
+    "sha256": "121a1177b1e35fff1198b4402c9a45e50391a231366168fe630a9b5eb44be8e3"
+  },
+  "balance2-isolation-paired.jsonl": {
+    "bytes": 35373,
+    "sha256": "c2144a78931b1e3ef84f1d254f879bc44cfd691bf9e5dcc1146342f1fd63001c"
+  },
+  "balance2-matrix-build.log": {
+    "bytes": 1545,
+    "sha256": "dd7794899670d15ec9da39eb505535b532c4c1c4d35abd5c9326f357996d9d64"
+  },
+  "balance2-matrix-identity.json": {
+    "bytes": 920,
+    "sha256": "30cfd5d4ee4ad1a8488d02077a4a5107069699eba29e231dab60dd53f996f9ac"
+  },
+  "balance2-matrix-paired.jsonl": {
+    "bytes": 15704,
+    "sha256": "bb6c6c3b7a708a49a058b36b70ff2098635754f6f6db57ff4eae1a7c10d6cb02"
+  },
+  "balance2-matrix-profile.log": {
+    "bytes": 593,
+    "sha256": "7d07c12371540c292b93726ec8c1a2ec419c3a9f0420b07f8178765c8d303310"
+  },
+  "balance2-matrix-profile.txt": {
+    "bytes": 4870,
+    "sha256": "d01472f2f6d2ab205ebf50e6d51e12027192dae50e54b7f456d06bb4080f13c7"
+  },
+  "balance2-msm-build.log": {
+    "bytes": 1934,
+    "sha256": "5ea0b4609e4f3c33f3c5a5f98ae3da4969fc2667e0e3ddcc061c1e8b3eea5ca9"
+  },
+  "balance2-msm-identity.json": {
+    "bytes": 691,
+    "sha256": "81adae424621208c5b203b8c8c5521116d3c8f0f610e49e811e0291dc789715f"
+  },
+  "balance2-msm-paired.jsonl": {
+    "bytes": 15674,
+    "sha256": "00ac0537bbd6a8ff91d92f2a2d9b2413cd14fc973bcccdedd3192e27c6003e01"
+  },
+  "balance2-mutation-batch-weight-test.log.gz": {
+    "bytes": 554,
+    "sha256": "4aa64d93949d2145807012b3f7a5ddaad434f2118aa231c05dc9f59dfa450ca4"
+  },
+  "balance2-mutation-batch-weight.log": {
+    "bytes": 3582,
+    "sha256": "76bcf131e89ac6fb2a1ea9181caf2a0ac0a677a9e8e3dc3ca51fd0e7e55248a9"
+  },
+  "balance2-mutation-checks.json": {
+    "bytes": 2137,
+    "sha256": "4a83c3dfbc73b29710a2618b2f1041bd3aabad75d99becec7c065fe1a1902599"
+  },
+  "balance2-mutation-commitment-sign-test.log.gz": {
+    "bytes": 1978,
+    "sha256": "7a88b3419f01d48ea5ecaf16a03ce647a5e724c3556cbef6ed1aed3cd0e770bb"
+  },
+  "balance2-mutation-commitment-sign.log": {
+    "bytes": 6910,
+    "sha256": "1c84859ad757adaf479b9bc98a5a280c959765aeb1110b5eb91f51679311b70e"
+  },
+  "balance2-mutation-crt-reduction-test.log.gz": {
+    "bytes": 469302,
+    "sha256": "0262295258e5a4c2bea77981a1c9d16e08697dc0cfb2be5f154c2ec2419d13b2"
+  },
+  "balance2-mutation-crt-reduction.log": {
+    "bytes": 1738,
+    "sha256": "320958062675c8003bf133bc25292c69db6158ebc2cff46f891b8824a3911fc6"
+  },
+  "balance2-mutation-failed-half-test.log.gz": {
+    "bytes": 556,
+    "sha256": "0feca2f9db7885b8ecaabd59678e5919605d19b07f213b669da0c7e28755ea97"
+  },
+  "balance2-mutation-failed-half.log": {
+    "bytes": 3032,
+    "sha256": "ad40e167e51ece301138dfe4217875423476d6251158b44bf11d41c78110d12f"
+  },
+  "balance2-perf.log": {
+    "bytes": 861,
+    "sha256": "3e16d8f851a488f8fd897a68f4b3bdf14c890916b53a59cf3456a56555dcb6bc"
+  },
+  "balance2-postfmt-build.log": {
+    "bytes": 4644,
+    "sha256": "7582f6147c80315db9572138b256d4852b345e303080e8815e3c6653e5c6a464"
+  },
+  "balance2-postfmt-identity.json": {
+    "bytes": 1037,
+    "sha256": "215e6c68f2b8ab8887ce89c0cce917da495b185ef491afa4143296b66594b80d"
+  },
+  "balance2-probe_results.py": {
+    "bytes": 2847,
+    "sha256": "bd3fe628e1d13529aead75afea276c5c9a179a33212929a1ea7805ef9ef55651"
+  },
+  "balance2-refined-build.log": {
+    "bytes": 8951,
+    "sha256": "f7a7db520c82e4df45508391b302a1ea284af78f3902c01e1faab954c7259ab7"
+  },
+  "balance2-refined-identity.json": {
+    "bytes": 1037,
+    "sha256": "0ed35b4ebc9eed8f50efb1ab99b74bfebd729cd0cfe14caae78a23041a466bbb"
+  },
+  "balance2-resource-inventory.json": {
+    "bytes": 4197,
+    "sha256": "e76ef3478a6f7aa7b4ec29205cd9046c9a0e1ac5284265867f92d28935c7e5c7"
+  },
+  "balance2-signed-sampling-build.log": {
+    "bytes": 2027,
+    "sha256": "c9e418eb32512ca6f7f8b3391f1145e162355cfc522a8f333fd6b3b32f1e60bf"
+  },
+  "balance2-signed-sampling-identity.json": {
+    "bytes": 929,
+    "sha256": "3a07e49d4acb5a814f6d195367b7019645f6d766743276f7782f9a11e2cee2c8"
+  },
+  "balance2-signed-sampling-paired.jsonl": {
+    "bytes": 35450,
+    "sha256": "06d4c6cac1d2f825e09e1709d275f0341acb35f36103435dd6346267906df13e"
+  },
+  "balance2-verified-binary.json": {
+    "bytes": 248,
+    "sha256": "fc3820aa72099c3471ed517a21e26ecad46447a0bf12c4d5dab9e7bd4e3aa3c1"
+  },
+  "balance2-verified-source-sha256.json": {
+    "bytes": 14321,
+    "sha256": "674a09a88878736c5fb8d0a731cdd32a7e6a7da4b6cd95785d174ca9471a0b7a"
+  },
+  "balance2-verified-tests.log": {
+    "bytes": 11394,
+    "sha256": "59347bc05d4d84838ef036e1ca2c60054bf9517124cd71eb7f4cc7a9aa35ce6f"
+  },
+  "balance2-verify_mutations.py": {
+    "bytes": 4410,
+    "sha256": "e383115510a025ddb49a8009beac4f73cdb85372856f68457f6285bd7ac69010"
+  }
+}

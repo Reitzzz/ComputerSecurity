@@ -1,0 +1,14 @@
+{
+  "binary": "/mnt/willow-build/bin/balance2-refined-experiment",
+  "sha256": "01be1fccadbcf515f17c5c26ed6941ce94dd9de14fc89c82ed4f8fafb6fad5cd",
+  "source_sha256": {
+    "shell_wrapper/BUILD": "80f987d1f8bd6cc7687778dcffe9df376b68ebfec4795e6c5ae3fe3a7d783723",
+    "shell_wrapper/shell_types.cc": "daa4a93f4c0be460b00a023090a17343192d6c96b4390bd090982d04286af9f8",
+    "shell_wrapper/shell_types_test.cc": "5820b14444f203e1ff829d6a123f2f4081281b713f126c2504e48d8590e2fadb",
+    "willow/benches/run_course_experiments.py": "0dae4b13827af9ef8b06905860d001b38ee7e91a56451fa9d43ad8cc395e367f",
+    "willow/benches/shell_benchmarks.rs": "86ea0d92ad2d6f317b73291041884e2ebb76d95019a1a14d5c8915ba343c3265",
+    "willow/crypto/linear_ip_serialization.rs": "b161f128a72e3fc0ce6cf59a8caef89ff91ac40a65c3b0c4e37985501f72fe14",
+    "willow/crypto/zk_linear_ip.rs": "b7a820fd633260288eacaff6b65145fd77323f9e48cb6c2706750b134faf4c43",
+    "willow/crypto/zk_rlwe_relation.rs": "654be9a6d6ff726f5fe77b42c4d278b1663869a188a89c136263c3b1be961ae1"
+  }
+}

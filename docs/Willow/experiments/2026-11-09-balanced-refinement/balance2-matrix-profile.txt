@@ -1,0 +1,34 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 1K of event 'cpu-clock:u'
+# Event count (approx.): 6386933875
+#
+# Overhead  Command          Shared Object               Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                             
+# ........  ...............  ..........................  ...................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    37.37%  balance2-matrix  balance2-matrix-experiment  [.] <&curve25519_dalek::backend::vector::avx2::field::FieldElement2625x4 as <&curve25519_dalek::backend::vector::avx2::field::FieldElement2625x4 as core::ops::arith::Mul>::mul::__Impl_mul__>::_impl_mul
+     8.34%  balance2-matrix  balance2-matrix-experiment  [.] zk_rlwe_relation::try_matrices_and_compute_z
+     8.26%  balance2-matrix  balance2-matrix-experiment  [.] curve25519_dalek::backend::serial::u64::scalar::Scalar52::mul
+     4.48%  balance2-matrix  balance2-matrix-experiment  [.] keccak::keccak_p
+     3.62%  balance2-matrix  balance2-matrix-experiment  [.] <&curve25519_dalek::backend::vector::avx2::edwards::ExtendedPoint as <&curve25519_dalek::backend::vector::avx2::edwards::ExtendedPoint as core::ops::arith::Sub<&curve25519_dalek::backend::vector::avx2::edwards::CachedPoint>>::sub::__Impl_sub__>::_impl_sub
+     2.83%  balance2-matrix  balance2-matrix-experiment  [.] merlin::transcript::Transcript::challenge_bytes
+     2.68%  balance2-matrix  balance2-matrix-experiment  [.] <&curve25519_dalek::backend::vector::avx2::edwards::ExtendedPoint as <&curve25519_dalek::backend::vector::avx2::edwards::ExtendedPoint as core::ops::arith::Add<&curve25519_dalek::backend::vector::avx2::edwards::CachedPoint>>::add::__Impl_add__>::_impl_add
+     1.89%  balance2-matrix  balance2-matrix-experiment  [.] absl::lts_20260107::Status rlwe::IterativeGentlemanSande<rlwe::MontgomeryInt<unsigned long> >(std::vector<rlwe::MontgomeryInt<unsigned long>, std::allocator<rlwe::MontgomeryInt<unsigned long> > >&, int, rlwe::NttParameters<rlwe::MontgomeryInt<unsigned long> > const&, rlwe::MontgomeryInt<unsigned long>::Params const&)
+     1.73%  balance2-matrix  balance2-matrix-experiment  [.] _ZN305_$LT$curve25519_dalek..backend..vector..scalar_mul..pippenger..spec_avx2..Pippenger$u20$as$u20$$LT$curve25519_dalek..backend..vector..scalar_mul..pippenger..spec_avx2..Pippenger$u20$as$u20$curve25519_dalek..traits..VartimeMultiscalarMul$GT$..optional_multiscalar_mul..__Impl_optional_multiscalar_mul__$GT$30_impl_optional_multiscalar_mul28_$u7b$$u7b$closure$u7d$$u7d$17h0607e7641f719fc6E.llvm.2244799853663406808
+     1.73%  balance2-matrix  balance2-matrix-experiment  [.] curve25519_dalek::scalar::<impl curve25519_dalek::backend::serial::u64::scalar::Scalar52>::pack
+     1.73%  balance2-matrix  balance2-matrix-experiment  [.] merlin::transcript::Transcript::append_message
+     1.65%  balance2-matrix  balance2-matrix-experiment  [.] void rlwe::IterativeCooleyTukey<rlwe::MontgomeryInt<unsigned long> >(std::vector<rlwe::MontgomeryInt<unsigned long>, std::allocator<rlwe::MontgomeryInt<unsigned long> > >&, int, rlwe::NttParameters<rlwe::MontgomeryInt<unsigned long> > const&, rlwe::MontgomeryInt<unsigned long>::Params const&)
+     1.57%  balance2-matrix  balance2-matrix-experiment  [.] curve25519_dalek::backend::serial::u64::scalar::Scalar52::from_bytes
+     1.49%  balance2-matrix  balance2-matrix-experiment  [.] compiler_builtins::int::specialized_div_rem::u128_div_rem
+     1.49%  balance2-matrix  balance2-matrix-experiment  [.] rlwe::MontgomeryInt<unsigned long>::ModExp(unsigned long, rlwe::MontgomeryIntParams<unsigned long> const*) const
+     1.34%  balance2-matrix  balance2-matrix-experiment  [.] curve25519_dalek::backend::serial::u64::field::FieldElement51::pow2k
+     1.10%  balance2-matrix  balance2-matrix-experiment  [.] curve25519_dalek::backend::serial::u64::scalar::Scalar52::add
+     1.02%  balance2-matrix  balance2-matrix-experiment  [.] curve25519_dalek::scalar::Scalar::as_radix_2w
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

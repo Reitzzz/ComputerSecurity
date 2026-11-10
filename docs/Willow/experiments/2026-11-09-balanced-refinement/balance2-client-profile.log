@@ -1,0 +1,3 @@
+102.865718ms
+[ perf record: Woken up 15 times to write data ]
+[ perf record: Captured and wrote 3.602 MB /mnt/willow-build/logs/balance2-client-perf.data (442 samples) ]

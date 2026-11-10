@@ -1,0 +1,42 @@
+{
+  "balance2-encoding-repeat-paired.jsonl": {
+    "repetitions": {
+      "baseline": 6,
+      "candidate": 6
+    },
+    "medians": {
+      "baseline": {
+        "generation_ms": 5900.3485155,
+        "encoding_ms": 134.9777965,
+        "verification_ms": 3406.363442,
+        "total_ms": 9579.905085999999
+      },
+      "candidate": {
+        "generation_ms": 4731.823018,
+        "encoding_ms": 141.3666435,
+        "verification_ms": 1734.924055,
+        "total_ms": 6752.8747665
+      }
+    }
+  },
+  "balance2-codec-suffix-paired.jsonl": {
+    "repetitions": {
+      "baseline": 4,
+      "candidate": 4
+    },
+    "medians": {
+      "baseline": {
+        "generation_ms": 4761.8666045,
+        "encoding_ms": 136.87546550000002,
+        "verification_ms": 1692.3065455,
+        "total_ms": 6739.514938
+      },
+      "candidate": {
+        "generation_ms": 4926.470886,
+        "encoding_ms": 141.7229745,
+        "verification_ms": 1734.7647075,
+        "total_ms": 6962.8752415
+      }
+    }
+  }
+}

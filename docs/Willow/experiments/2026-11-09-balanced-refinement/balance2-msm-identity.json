@@ -1,0 +1,11 @@
+{
+  "binary": "/mnt/willow-build/bin/balance2-msm-experiment",
+  "sha256": "22c03cf8572c8bbeb261d8cf0a61135600b9635861025447253858bc781daa52",
+  "source_sha256": {
+    "shell_wrapper/BUILD": "80f987d1f8bd6cc7687778dcffe9df376b68ebfec4795e6c5ae3fe3a7d783723",
+    "shell_wrapper/shell_types.cc": "daa4a93f4c0be460b00a023090a17343192d6c96b4390bd090982d04286af9f8",
+    "shell_wrapper/shell_types_test.cc": "456a74e3674b0f4a402fe33b3214d9752764c62e0d5bd507a974c5334dfd230c",
+    "willow/crypto/zk_linear_ip.rs": "c4b6f23c6c5a7127b0b979a659c110a682784c197a0da5e6167a7164619a8d77",
+    "willow/crypto/zk_rlwe_relation.rs": "654be9a6d6ff726f5fe77b42c4d278b1663869a188a89c136263c3b1be961ae1"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "binary": "/mnt/willow-build/bin/balance2-crt-experiment",
+  "sha256": "91983d04c2639c89d4f071845c0f93c05f7af6adc3cf950ad84d8f2b17f7c3f7",
+  "source_sha256": {
+    "shell_wrapper/BUILD": "80f987d1f8bd6cc7687778dcffe9df376b68ebfec4795e6c5ae3fe3a7d783723",
+    "shell_wrapper/shell_types.cc": "daa4a93f4c0be460b00a023090a17343192d6c96b4390bd090982d04286af9f8",
+    "shell_wrapper/shell_types_test.cc": "456a74e3674b0f4a402fe33b3214d9752764c62e0d5bd507a974c5334dfd230c"
+  }
+}

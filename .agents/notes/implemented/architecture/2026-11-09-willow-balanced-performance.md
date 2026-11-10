@@ -36,6 +36,8 @@ Status: implemented
 
 ## Related decisions
 
+2026-11-09，失败批次的逐份回退和 128 bit 权重决定由[CRT 与失败批次定位记录](2026-11-09-willow-crt-and-batch-isolation.md)部分取代。新决定使用随机抽查与有界二分处理稀疏坏贡献，并以全域随机权重支持多次检查。本篇保留原策略的测量依据，其余约束继续适用。
+
 备选分支的 `2026-11-09-willow-course-implementation.md` 与本主题部分重叠，保留该分支实现、安全范围和实验记录。主线验收以本篇说明的性能目标为准。
 
 2026-11-09，本篇实现的实验保存点为 `44a7b61`。`codex/willow-balanced-baseline` 在该提交上继续采用连续编码，网络格式及新的测量由[连续编码记录](2026-11-09-willow-dense-wire.md)接管。`main` 保存原始基线，`codex/willow-compact-alternative` 保存紧凑证明备选实现。
