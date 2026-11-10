@@ -136,9 +136,18 @@ impl LinearInnerProductProverVerifier {
                 "Length of a doesnt match the length of the specified range of generators.",
             ));
         }
+        // Canonical scalars with bit 252 set are close to the scalar modulus.
+        // Moving their sign to the point gives small negative witnesses short
+        // scalars, so the existing variable-time MSM skips their leading zeros.
         let C = RistrettoPoint::vartime_multiscalar_mul(
-            a.iter().chain(iter::once(&randomness)),
-            self.params.G[start..end].iter().chain(iter::once(&self.params.F_)),
+            a.iter()
+                .map(|scalar| if scalar.as_bytes()[31] == 0x10 { -scalar } else { *scalar })
+                .chain(iter::once(randomness)),
+            self.params.G[start..end]
+                .iter()
+                .zip(a)
+                .map(|(point, scalar)| if scalar.as_bytes()[31] == 0x10 { -point } else { *point })
+                .chain(iter::once(self.params.F_)),
         );
         Ok(C)
     }
@@ -197,15 +206,14 @@ impl
         let mut rng = rand::thread_rng();
         let r: Vec<_> = (0..witness.a.len()).map(|_| Scalar::random(&mut rng)).collect();
         let delta_r = Scalar::random(&mut rng);
-        let comm_r = self.commit(&r, delta_r)?;
-
         let c_ = inner_product(&r, &statement.b);
-        let R = self.params.F * c_
-            + comm_r
-                .decompress()
-                .ok_or(status::permission_denied("Failed to decompress comm_r"))?;
+        let R = RistrettoPoint::vartime_multiscalar_mul(
+            r.iter().chain([&delta_r, &c_]),
+            self.params.G.iter().chain([&self.params.F_, &self.params.F]),
+        )
+        .compress();
 
-        transcript.append_message(b"R", R.compress().as_bytes());
+        transcript.append_message(b"R", R.as_bytes());
 
         let mut buf = [0u8; 64];
         transcript.challenge_bytes(b"x", &mut buf);
@@ -213,7 +221,7 @@ impl
         let a_ =
             witness.a.iter().zip(r.iter().map(|ri| ri * x)).map(|(ai, rix)| ai + rix).collect();
         let delta_ = witness.delta_a + delta_r * x;
-        Ok(LinearInnerProductProof { a_: a_, delta_: delta_, c_: c_, R: R.compress() })
+        Ok(LinearInnerProductProof { a_: a_, delta_: delta_, c_: c_, R })
     }
 }
 
@@ -365,6 +373,34 @@ mod tests {
     use merlin::Transcript as MerlinTranscript;
 
     #[test]
+    fn partial_commitment_matches_msm_for_short_and_full_width_scalars() {
+        let prover = LinearInnerProductProverVerifier::new(b"signed-commitment", 1027);
+        let mut rng = rand::thread_rng();
+        let values = [
+            Scalar::ZERO,
+            Scalar::ONE,
+            -Scalar::ONE,
+            Scalar::from(1u128 << 120),
+            -Scalar::from(1u128 << 120),
+            Scalar::from(u128::MAX),
+            -Scalar::from(u128::MAX),
+            Scalar::random(&mut rng),
+        ];
+        let scalars: Vec<_> = values.into_iter().cycle().take(1024).collect();
+        let randomness = Scalar::random(&mut rng);
+        for len in [0, 127, 128, 499, 500, 799, 800, 1024] {
+            let expected = RistrettoPoint::vartime_multiscalar_mul(
+                scalars[..len].iter().chain(iter::once(&randomness)),
+                prover.params.G[3..3 + len].iter().chain(iter::once(&prover.params.F_)),
+            );
+            assert_eq!(
+                prover.commit_partial(&scalars[..len], randomness, 3, 3 + len).unwrap(),
+                expected,
+            );
+        }
+    }
+
+    #[test]
     fn batch_borrows_responses_and_isolates_invalid_relations() {
         let prover = LinearInnerProductProverVerifier::new(b"batch-test", 17);
         let witness = LinearInnerProductProofWitness {
@@ -414,6 +450,7 @@ mod tests {
         assert_eq!(prover.verify_batch(&cancelling), expected);
         assert!(prover.verify_batch(&[]).is_empty());
     }
+
     use status_matchers_rs::status_is;
 
     #[gtest]

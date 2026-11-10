@@ -648,18 +648,16 @@ impl<'a> ZeroKnowledgeProver<RlweRelationProofStatement<'a>, RlweRelationProofWi
         // Add commit messages for r, e, and v to transcript
         let comm_rev: RistrettoPoint;
         let delta_rev: Scalar;
-        let scalar_r = scalar_vec_from_u128_vec(&r, q);
-        let scalar_e = scalar_vec_from_u128_vec(&e, q);
-        let scalar_v = scalar_vec_from_u128_vec(&v, q);
+        let mut private_vec = Vec::with_capacity(range_comm_offset + 384);
+        private_vec.extend(scalar_vec_from_u128_vec(&r, q));
+        private_vec.extend(scalar_vec_from_u128_vec(&e, q));
+        private_vec.extend(scalar_vec_from_u128_vec(&v, q));
         {
             let delta_r = Scalar::random(&mut rng);
             let delta_e = Scalar::random(&mut rng);
             let delta_v = Scalar::random(&mut rng);
-            let comm_r = self.lip.commit_partial(&scalar_r, delta_r, 0, n)?;
-            let comm_e = self.lip.commit_partial(&scalar_e, delta_e, n, 2 * n)?;
-            let comm_v = self.lip.commit_partial(&scalar_v, delta_v, 2 * n, 3 * n)?;
-            comm_rev = comm_r + comm_e + comm_v;
             delta_rev = delta_r + delta_e + delta_v;
+            comm_rev = self.lip.commit_partial(&private_vec, delta_rev, 0, 3 * n)?;
             transcript.append_message(b"witness commitment", &comm_rev.compress().to_bytes());
         }
 
@@ -825,12 +823,7 @@ impl<'a> ZeroKnowledgeProver<RlweRelationProofStatement<'a>, RlweRelationProofWi
         );
 
         // Combine Private vector parts together
-        let mut private_vec = vec![Scalar::from(0 as u64); range_comm_offset + 384];
-        for i in 0..n {
-            private_vec[i] = scalar_r[i];
-            private_vec[i + n] = scalar_e[i];
-            private_vec[i + n + n] = scalar_v[i];
-        }
+        private_vec.resize(range_comm_offset + 384, Scalar::ZERO);
         for i in 0..MAX_RHOS {
             private_vec[i + n + n + n] = scalar_wrho_vec[i];
         }
