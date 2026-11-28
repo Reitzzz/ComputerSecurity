@@ -18,7 +18,7 @@ Status: implemented
 
 2026-11-09，`6370203` 之后的 CRT、承诺和失败批次优化由[进一步均衡优化记录](2026-11-09-willow-crt-and-batch-isolation.md)接管，其中连续响应的预分配解码与本篇部分重叠。
 
-[均衡性能记录](../../implemented/architecture/2026-11-09-willow-balanced-performance.md) 与本篇部分重叠，保留数学和批验证优化，本篇接管均衡优化分支的 wire 格式。当前笔记树中没有其他相关记录。自 2026-11-09 起按用户要求保留三个分支，`main` 保存原始基线，`codex/willow-balanced-baseline` 包含均衡优化和连续编码，`codex/willow-compact-alternative` 保存紧凑证明备选实现与实测。
+[均衡性能记录](2026-11-09-willow-balanced-performance.md) 与本篇部分重叠，保留数学和批验证优化，本篇接管均衡优化分支的 wire 格式。当前笔记树中没有其他相关记录。自 2026-11-09 起按用户要求保留三个分支，`main` 保存原始基线，`codex/willow-balanced-baseline` 包含均衡优化和连续编码，`codex/willow-compact-alternative` 保存紧凑证明备选实现与实测。
 
 ## Alternatives considered
 
@@ -32,7 +32,7 @@ folding 大幅减少通信，但已有生成耗时结果不满足性能目标。
 
 - 9 个关联测试目标通过。新旧编码都从实际序列化入口恢复同一证明并通过验证，覆盖符号、字节宽度边界、全标量域、畸形输入隔离和实际端到端求和。
 - 符号恢复、固定响应数量和内外版本匹配三项 mutation 均被捕获，恢复源码后相关测试通过。补强测试后的重建二进制与实测二进制 SHA-256 相同。
-- 13 个场景、两个版本各重复 6 次，共 156 次交错测量，每次断言接纳集合和聚合结果。范围、数据和复现命令见报告。[实测报告](../../../../docs/Willow/WILLOW_DENSE_WIRE_RESULTS_2026-11-09.md)
+- 13 个场景、两个版本各重复 6 次，共 156 次交错测量，每次断言接纳集合和聚合结果。范围、数据和复现命令见报告。[实测报告](../../../Willow/WILLOW_DENSE_WIRE_RESULTS_2026-11-09.md)
 
 ## Consequences
 

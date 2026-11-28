@@ -12,7 +12,7 @@ CRT 导出先用既有 Montgomery 算法计算 `a_i * (Q/q_i)^(-1) mod q_i`，�
 
 批量验证先进行一次合并检查。失败且贡献数超过 16 时，随机抽查最多两个不同贡献，遇到无效贡献便逐份验证，并复用抽查结果。抽查通过时检查两个半批，一边有效就继续定位另一边，两边失败就逐份回退，16 份及以下直接逐份核验。全有效路径保持一次批验。每次合并检查独立生成非零全域标量权重，每条关系分别加权。64 份分块内最多五次合并检查，联合错误概率仍远小于 2^-128。
 
-连续证明解码根据载荷长度一次预分配响应向量，减少增长分配。version=0 和 version=2 的读取规则、规范性检查由原有测试覆盖。C++ CRT 测试通过一个 testonly Rust 静态库补齐 CXX 运行时链接符号。[解码实现](../../willow/willow/crypto/linear_ip_serialization.rs) · [测试构建入口](../../willow/shell_wrapper/BUILD) · [设计记录](../../.agents/notes/implemented/architecture/2026-11-09-willow-crt-and-batch-isolation.md)
+连续证明解码根据载荷长度一次预分配响应向量，减少增长分配。version=0 和 version=2 的读取规则、规范性检查由原有测试覆盖。C++ CRT 测试通过一个 testonly Rust 静态库补齐 CXX 运行时链接符号。[解码实现](../../willow/willow/crypto/linear_ip_serialization.rs) · [测试构建入口](../../willow/shell_wrapper/BUILD) · [设计记录](../decisions/implemented/architecture/2026-11-09-willow-crt-and-batch-isolation.md)
 
 ## 环境与比较范围
 
