@@ -1,0 +1,34 @@
+{
+  "probe_full_codec.py": {
+    "bytes": 3446,
+    "sha256": "077e0d1f85bdf5e4833bf124da89cddcd0953d822a180e29629ff787df2f8fbb"
+  },
+  "full-codec-growth-build.log": {
+    "bytes": 1434,
+    "sha256": "7cc2242dc27ef31c1b7b96acca389ba63176eb7e8f86b9a551c66106d7ea9a2f"
+  },
+  "full-codec-growth-identity.json": {
+    "bytes": 343,
+    "sha256": "7686e3d75c09aeeb6aeb1942f5f7bc886ea96f68284b3fee2c85a72f6e3fe3a9"
+  },
+  "full-codec-config.json": {
+    "bytes": 598,
+    "sha256": "1eab4079e70e9b772dbf5aeffe542526215d9f4a753ee4c0b3cb0099ec82f9b1"
+  },
+  "full-codec-paired.jsonl": {
+    "bytes": 37332,
+    "sha256": "85c2183de375ebf64c05c14028b33d1edc0eed06eeae3b055f8ec840549f438a"
+  },
+  "post-ablation-build.log": {
+    "bytes": 1158,
+    "sha256": "6473dccf533121b242b5d5f5feec3520263b1d7520cc0f4e1ab904eeb40315af"
+  },
+  "post-ablation-check.json": {
+    "bytes": 14301,
+    "sha256": "382c451588418fe633c285c2f6fe5ef0ff3a0fef11d92ec23e47b388334c945f"
+  },
+  "resources-final.json": {
+    "bytes": 502,
+    "sha256": "9419dc39c53c1c55ea198642fab2e6147d2dcbf290977bc9b2efcfa7de8a3edb"
+  }
+}

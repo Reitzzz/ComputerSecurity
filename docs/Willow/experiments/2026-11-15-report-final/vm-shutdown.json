@@ -1,0 +1,9 @@
+{
+  "vmx": "D:\\DevTools\\UbuntuServer1\\UbuntuServer1.vmx",
+  "shutdown_command": "sudo -n systemctl poweroff",
+  "running": false,
+  "checked_at_utc": "2026-11-15T10:07:43.8077409Z",
+  "vmrun_list": [
+    "Total running VMs: 0"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "binary": "/mnt/willow-build/bin/report-codec-growth-experiment",
+  "binary_sha256": "21052796b8c46f4dceaa6176aa6b3ca54476cdfc3601e3f9cbdc9772c98fde2d",
+  "decoder_sha256": "b1771eeec548dc8856507318b2595f26071ee12a196d503eacbc80699398cf09",
+  "original_decoder_sha256": "e1e40e622303b392a78d20eb07dd1f81c3fa3d32ed238d2424764885a566435f"
+}

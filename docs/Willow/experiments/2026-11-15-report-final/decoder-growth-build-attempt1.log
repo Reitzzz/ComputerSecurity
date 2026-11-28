@@ -1,0 +1,13 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //willow/crypto:linear_ip_serialization_test (0 packages loaded, 0 targets configured)
+Analyzing: target //willow/crypto:linear_ip_serialization_test (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //willow/crypto:linear_ip_serialization_test (0 packages loaded, 10 targets configured).
+INFO: Found 1 target...
+Target //willow/crypto:linear_ip_serialization_test up-to-date:
+  bazel-bin/willow/crypto/test-266086162/linear_ip_serialization_test
+INFO: Elapsed time: 2.070s, Critical Path: 0.98s
+INFO: 2 processes: 45 action cache hit, 1 internal, 1 processwrapper-sandbox.
+INFO: Build completed successfully, 2 total actions

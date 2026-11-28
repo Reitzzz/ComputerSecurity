@@ -1,0 +1,10 @@
+{
+  "source": "/mnt/willow-build/report-final-20261115-evidence.tar.gz",
+  "archive": "C:\\Users\\16088\\AppData\\Local\\Temp\\willow-report-final-20261115-evidence.tar.gz",
+  "archive_bytes": 150655,
+  "archive_sha256": "389a2840a5341433da58ae8a65c2750ee7ebe2ee5ed63946b1fd6b9525a91279",
+  "expanded_files": 36,
+  "expanded_bytes": 773074,
+  "destination": "C:\\Users\\16088\\Desktop\\Code\\ComputerSecurity\\docs\\Willow\\experiments\\2026-11-15-report-final",
+  "new_external_dependency_bytes": 0
+}

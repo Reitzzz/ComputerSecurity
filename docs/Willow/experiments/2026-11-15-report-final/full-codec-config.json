@@ -1,0 +1,37 @@
+{
+  "repetitions": 6,
+  "variants": [
+    {
+      "name": "growth",
+      "binary": "/mnt/willow-build/bin/report-codec-growth-experiment",
+      "batch_size": "clients",
+      "proof_format": "linear_dense"
+    },
+    {
+      "name": "preallocated",
+      "binary": "/mnt/willow-build/bin/report-current-experiment",
+      "batch_size": "clients",
+      "proof_format": "linear_dense"
+    }
+  ],
+  "scenarios": [
+    [
+      16,
+      1000,
+      15,
+      "prefix"
+    ],
+    [
+      64,
+      1000,
+      32,
+      "prefix"
+    ],
+    [
+      64,
+      1000,
+      1,
+      "suffix"
+    ]
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "shell_wrapper/BUILD": {
+    "git_source": "287e21e:willow/shell_wrapper/BUILD",
+    "sha256": "8fae609525040979183e7b5f2f6c1e662e0cbe6189484ea16246151f042abbc5"
+  },
+  "shell_wrapper/shell_types.cc": {
+    "git_source": "main:willow/shell_wrapper/shell_types.cc",
+    "sha256": "0da2e7c18f651e645ab5d5b4a5e605385d51a779d6fb7673132146a6ed52c1c7"
+  },
+  "shell_wrapper/shell_types_test.cc": {
+    "git_source": "main:willow/shell_wrapper/shell_types_test.cc",
+    "sha256": "ec62bdc61eaee72e05ce0cc71dfe62bf4c5a023c7840848c6757466a7fa90483"
+  },
+  "willow/api/server_accumulator.rs": {
+    "git_source": "main:willow/willow/api/server_accumulator.rs",
+    "sha256": "973d9177f1c71ef4e91090829022ca02e9b9be286eec8abcb463e7090bec3d1d"
+  },
+  "willow/api/server_accumulator_test.cc": {
+    "git_source": "main:willow/willow/api/server_accumulator_test.cc",
+    "sha256": "d7824807248578a68a4178222743a37a32597eb89ba97de6a0a0f0330d15154e"
+  },
+  "willow/crypto/BUILD": {
+    "git_source": "main:willow/willow/crypto/BUILD",
+    "sha256": "3bafc5abfc3daf00d76fb826ef4c3e948ad897067637c39d3feef56106331f2b"
+  },
+  "willow/crypto/linear_ip_serialization.rs": {
+    "git_source": "main:willow/willow/crypto/linear_ip_serialization.rs",
+    "sha256": "1dc6690b979b2ee32aab40b342c2a3136b8eb2c2af32886b74b09c59a172e5c1"
+  },
+  "willow/crypto/rlwe_relation_serialization.rs": {
+    "git_source": "main:willow/willow/crypto/rlwe_relation_serialization.rs",
+    "sha256": "50ddd416e8e496821f25f680e833c900314ef863aa8647c66bebd0d28c41b199"
+  },
+  "willow/crypto/shell_parameters_generation.rs": {
+    "git_source": "main:willow/willow/crypto/shell_parameters_generation.rs",
+    "sha256": "fe40db1300bc290226fcda69cb59d481a61a18290245921060101c5905049a03"
+  },
+  "willow/crypto/shell_vahe.rs": {
+    "git_source": "main:willow/willow/crypto/shell_vahe.rs",
+    "sha256": "33ccbe45debae89423c5a8b831c474d08840cc1f6a5a7c7dd7c2aa19962b64a5"
+  },
+  "willow/crypto/vahe_traits.rs": {
+    "git_source": "main:willow/willow/crypto/vahe_traits.rs",
+    "sha256": "df0a58feb16a04157ec47de7e09470d218264a85ab198f6d3539f76ae0b6d4df"
+  },
+  "willow/crypto/zk_linear_ip.rs": {
+    "git_source": "main:willow/willow/crypto/zk_linear_ip.rs",
+    "sha256": "148e73b2e3238563cd563d101888a85af7cb9a71b22f9c7189f1083bbfa8cd57"
+  },
+  "willow/crypto/zk_rlwe_relation.rs": {
+    "git_source": "main:willow/willow/crypto/zk_rlwe_relation.rs",
+    "sha256": "a3f124cbc589f179148b2b5101b3f64484a471451341451c6fa4ae5cbb30c76e"
+  },
+  "willow/proto/zk/proofs.proto": {
+    "git_source": "main:willow/willow/proto/zk/proofs.proto",
+    "sha256": "6c3460c2af29d9426440346dee426219243e6d620fb224dfbbd87500bf804bd0"
+  },
+  "willow/protocol/default_verifier.rs": {
+    "git_source": "main:willow/willow/protocol/default_verifier.rs",
+    "sha256": "3a6b524925cec0e44f08c76430eadb12a629377ef97c31803139bb069e573e96"
+  }
+}

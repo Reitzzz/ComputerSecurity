@@ -1,5 +1,7 @@
 # Willow 均衡分支的 CRT 与验证优化
 
+2026-11-15 已完成当前格式化构建的性能补测、同轮原版对照及参数范围验证。当前汇报使用最终构建报告，下文保留 2026-11-09 的实测版本和分项实验。[最终构建报告](WILLOW_FINAL_RESULTS_2026-11-15.md)
+
 本轮从 `codex/willow-balanced-baseline@6370203` 继续开发。在 UbuntuServer1 上，18 个场景、两版本各 6 次的交错实验全部完成。相对上一版 dense-wire，生成中位耗时下降 6.12%～25.75%，验证下降 3.01%～50.39%，完整聚合下降 4.93%～29.03%。每次执行精确接纳集合和逐系数明文和断言。通信字节数逐项持平。
 
 峰值 RSS 中位数在 16 个场景下降，两个长输入场景分别增加 44 KiB 和 276 KiB。setup 和编解码存在局部上升，具体数值及补测在下文记录。
@@ -87,7 +89,7 @@ CRT 测试对照原库插值结果，覆盖单模数、双模数、模数顺序�
 
 四项 mutation 分别移除 CRT 归约、点符号翻转、随机权重和坏半批验证，均被对应测试捕获。恢复源码后重跑上述全部目标，二进制哈希与测量版本相同。四份实际测试日志以 gzip 保存，解压后的 SHA-256 与 Mutation 索引逐项匹配。[恢复后测试](experiments/2026-11-09-balanced-refinement/balance2-verified-tests.log) · [Mutation 索引](experiments/2026-11-09-balanced-refinement/balance2-mutation-checks.json)
 
-性能测量结束后，关联测试得到补充，并对四个 Rust 文件执行既有 rustfmt，实际格式差异位于 `zk_linear_ip.rs` 和 `linear_ip_serialization.rs`。格式化后重建，并再次通过上述列表中除 `shell_ahe_test` 外的 10 个测试目标。当前构建的哈希发生变化，上述性能数据对应 `balance2-final-experiment`。当前 `balance2-postfmt-experiment` 尚未补跑性能实验。[格式化后构建及测试](experiments/2026-11-09-balanced-refinement/balance2-postfmt-build.log) · [当前源码与二进制身份](experiments/2026-11-09-balanced-refinement/balance2-postfmt-identity.json) · [格式化过程](experiments/2026-11-09-balanced-refinement/balance2-format-procedure.py)
+性能测量结束后，关联测试得到补充，并对四个 Rust 文件执行既有 rustfmt，实际格式差异位于 `zk_linear_ip.rs` 和 `linear_ip_serialization.rs`。格式化后重建，并再次通过上述列表中除 `shell_ahe_test` 外的 10 个测试目标。构建的哈希发生变化，上述性能数据对应 `balance2-final-experiment`。`balance2-postfmt-experiment` 的性能补测于 2026-11-15 完成，重建后的 SHA-256 与该保存点一致。[格式化后构建及测试](experiments/2026-11-09-balanced-refinement/balance2-postfmt-build.log) · [源码与二进制身份](experiments/2026-11-09-balanced-refinement/balance2-postfmt-identity.json) · [最终构建补测](WILLOW_FINAL_RESULTS_2026-11-15.md)
 
 | 二进制 | SHA-256 |
 | --- | --- |
@@ -134,4 +136,6 @@ VM 回传的证据归档为 515438 B，展开后 54 个文件共 987008 B，覆�
 
 用户要求当天收尾，代码以未提交改动保存在 `codex/willow-balanced-baseline`，HEAD 为 `6370203`。Windows 工作区为 `C:\Users\16088\Desktop\Code\ComputerSecurity`，VM 源码为 `/mnt/willow-build/baseline`。收尾时已确认实验、构建与 mutation 任务全部结束，四个对照及候选二进制可用且哈希与上表一致。[停止状态](experiments/2026-11-09-balanced-refinement/balance2-stop-check.json)
 
-2026-11-10 继续时，先对当前格式化后的构建补测性能，再定位 N=64 后缀无效贡献的编解码上升，以及两个长输入场景的 RSS 上升。所有性能结论沿用本报告的场景、二进制和原始记录边界。VM 连接使用既有 Git SSH 和 `C:\Users\16088\.ssh\zcode_vm`，来宾为 `reitzzz@192.168.58.11`。本机 TEMP 与 VM `/mnt/willow-build/` 中保留 `willow-balance2-*.py` 操作脚本，实验入口与汇总脚本已保存在仓库中。
+该保存点记录的后续事项已于 2026-11-15 执行，包括格式化构建补测、N=64 后缀无效贡献的编解码复查，以及两个长输入场景的 RSS 复查。新报告包含局部上升、固定输入解码对照和实际参数范围。[补测与回归核查](WILLOW_FINAL_RESULTS_2026-11-15.md)
+
+本报告的性能结论沿用上述场景、二进制和原始记录。VM 连接使用既有 Git SSH 和 `C:\Users\16088\.ssh\zcode_vm`，来宾为 `reitzzz@192.168.58.11`。VM `/mnt/willow-build/` 中保留操作脚本，实验入口与汇总脚本已保存在仓库中。

@@ -1,0 +1,71 @@
+[
+  {
+    "scenario": [
+      64,
+      1000,
+      1,
+      "suffix"
+    ],
+    "encoding_ms": {
+      "dense": 141.23902850000002,
+      "current": 142.1936965,
+      "change_pct": 0.6759236523635304
+    },
+    "total_ms": {
+      "dense": 9440.998889499999,
+      "current": 6704.4809705,
+      "change_pct": -28.985470192602968
+    },
+    "peak_rss_kib": {
+      "dense": 85758.0,
+      "current": 85490.0,
+      "change_pct": -0.31250728794981475
+    }
+  },
+  {
+    "scenario": [
+      8,
+      100000,
+      0,
+      "prefix"
+    ],
+    "encoding_ms": {
+      "dense": 46.989318,
+      "current": 46.2647895,
+      "change_pct": -1.541900437882493
+    },
+    "total_ms": {
+      "dense": 2796.1241115000003,
+      "current": 2453.4259075,
+      "change_pct": -12.256187148150499
+    },
+    "peak_rss_kib": {
+      "dense": 40958.0,
+      "current": 40464.0,
+      "change_pct": -1.2061135797646338
+    }
+  },
+  {
+    "scenario": [
+      16,
+      100000,
+      1,
+      "spread"
+    ],
+    "encoding_ms": {
+      "dense": 98.58765349999999,
+      "current": 96.1721805,
+      "change_pct": -2.4500765706935046
+    },
+    "total_ms": {
+      "dense": 5323.001945,
+      "current": 4530.427566,
+      "change_pct": -14.889612800996254
+    },
+    "peak_rss_kib": {
+      "dense": 64682.0,
+      "current": 64384.0,
+      "change_pct": -0.46071550044834986
+    }
+  }
+]

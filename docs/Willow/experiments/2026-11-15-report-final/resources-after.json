@@ -1,0 +1,10 @@
+{
+  "repository_cache_unchanged": true,
+  "repository_cache_payload_bytes": 287279162,
+  "apt_history_unchanged": true,
+  "apt_history_sha256": "9947601c326f968994790839579625b22f5b6d4e45bab5004baec678fb3d7f79",
+  "changed_cache_files": [],
+  "disk": "Filesystem       1B-blocks       Used   Available Use% Mounted on\n/dev/sdb       33501757440 3462455296 28304539648  11% /mnt/willow-build\n",
+  "memory": "               total        used        free      shared  buff/cache   available\nMem:      4055916544  1246220288   390242304     1527808  2691887104  2809696256\nSwap:     4055887872           0  4055887872\n",
+  "uname": "Linux reitzzz1 6.8.0-147-generic #147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux\n"
+}

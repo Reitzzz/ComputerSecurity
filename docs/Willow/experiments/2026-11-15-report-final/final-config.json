@@ -1,0 +1,133 @@
+{
+  "repetitions": 6,
+  "variants": [
+    {
+      "name": "upstream",
+      "binary": "/mnt/willow-build/bin/report-upstream-experiment",
+      "batch_size": 1,
+      "proof_format": "linear"
+    },
+    {
+      "name": "dense",
+      "binary": "/mnt/willow-build/bin/balance2-dense-harness2-experiment",
+      "batch_size": "clients",
+      "proof_format": "linear_dense"
+    },
+    {
+      "name": "current",
+      "binary": "/mnt/willow-build/bin/report-current-experiment",
+      "batch_size": "clients",
+      "proof_format": "linear_dense"
+    }
+  ],
+  "scenarios": [
+    [
+      2,
+      1000,
+      0,
+      "prefix"
+    ],
+    [
+      16,
+      1000,
+      0,
+      "prefix"
+    ],
+    [
+      16,
+      1000,
+      1,
+      "prefix"
+    ],
+    [
+      16,
+      1000,
+      4,
+      "prefix"
+    ],
+    [
+      16,
+      1000,
+      15,
+      "prefix"
+    ],
+    [
+      64,
+      1000,
+      0,
+      "prefix"
+    ],
+    [
+      64,
+      1000,
+      1,
+      "prefix"
+    ],
+    [
+      64,
+      1000,
+      32,
+      "prefix"
+    ],
+    [
+      64,
+      1000,
+      63,
+      "prefix"
+    ],
+    [
+      8,
+      100000,
+      0,
+      "prefix"
+    ],
+    [
+      2,
+      1000,
+      1,
+      "prefix"
+    ],
+    [
+      4,
+      1000,
+      3,
+      "prefix"
+    ],
+    [
+      8,
+      1000,
+      7,
+      "prefix"
+    ],
+    [
+      64,
+      1000,
+      1,
+      "suffix"
+    ],
+    [
+      64,
+      1000,
+      32,
+      "spread"
+    ],
+    [
+      64,
+      1000,
+      63,
+      "suffix"
+    ],
+    [
+      16,
+      100000,
+      1,
+      "spread"
+    ],
+    [
+      65,
+      1000,
+      1,
+      "suffix"
+    ]
+  ]
+}
