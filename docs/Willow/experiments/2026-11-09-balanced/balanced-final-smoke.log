@@ -1,0 +1,3 @@
+["/mnt/willow-build/bin/balanced-final-experiment", "--handler", "experiment", "--actual-clients", "2", "--input-length", "1000", "--batch-size", "2", "--max-num-clients", "1000"]
+{"proof_format":"linear","actual_clients":2,"max_clients":1000,"length":1000,"batch_size":2,"invalid_clients":0,"accepted":2,"setup_ms":95.467342,"generation_ms":186.40155,"encoding_ms":13.084731,"verification_ms":131.438755,"queue_p95_ms":131.438274,"total_ms":482.404562,"setup_bytes":49168,"client_bytes":1165132,"proof_bytes":445272,"verifier_bytes":988916,"request_bytes":49172,"response_bytes":49172}
+482.404562ms

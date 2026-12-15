@@ -1,0 +1,54 @@
+{
+  "dense-paired.jsonl": {
+    "sha256": "81d1b0ede3c5bd5e681cd53e11c12a400debe147d8eb4ec654713699c7c241ba",
+    "bytes": 151783
+  },
+  "dense-final-tests.log": {
+    "sha256": "7ead66df084d71da8b23bd31cf5ce8ee28c52a1bc48061ec4f1f14d5a68e32fc",
+    "bytes": 12192
+  },
+  "dense-final-smoke.log": {
+    "sha256": "d0ee1f6c265e96da0a1a1c83b33a8792ec78ea5a343810ac898cc8b883e92e6b",
+    "bytes": 601
+  },
+  "dense-final-source-sha256.json": {
+    "sha256": "a3e3638420c34b7b4a2602569a80c5703bb0cc78de35d7e1de0afc0e740470e9",
+    "bytes": 14320
+  },
+  "dense-current-source-sha256.json": {
+    "sha256": "86da56e8e51de20adcdf6b1b76c091a6cafd92efb6a971b21f5837a63f0f97b5",
+    "bytes": 14320
+  },
+  "dense-final-binary-sha256.json": {
+    "sha256": "c28252356ccd961d6b2879ec778225ea236592abf767be07e323b731c8deae42",
+    "bytes": 119
+  },
+  "dense-mutation-response-sign.log": {
+    "sha256": "348cdb7d02edfe4e97b5419f7912f5ee1c2d97d4b10c151ec2c21db7f0fb223d",
+    "bytes": 36973
+  },
+  "dense-mutation-response-count.log": {
+    "sha256": "2b04f26644d3f461d1e6fac50d7b0431f92693afdbb5ab6634bed11fd76dfd1f",
+    "bytes": 3551
+  },
+  "dense-mutation-version-match.log": {
+    "sha256": "124d9e32c0ec1fea75ce7488be58cb20cd1759ab1f2a914089287a92f7a86800",
+    "bytes": 2668
+  },
+  "dense-mutation-checks.json": {
+    "sha256": "40ffa33d898089f522ce027708042e4a70927f704e021377e2d46d6b3d53847a",
+    "bytes": 534
+  },
+  "dense-test-refinement.json": {
+    "sha256": "c28942dad8eae195ea894a652abd99f96ec9d60ce14f727e7c49bb0e30f4be31",
+    "bytes": 656
+  },
+  "dense-refined-tests.log": {
+    "sha256": "b0f7e7f66a7351b74028df2119d2a254531bdb1616c6581654e356aab7313436",
+    "bytes": 1611
+  },
+  "dense-resource-inventory.json": {
+    "sha256": "f2e2424684db875b8644b0bda2d4885e3179a217f114d6aca04a367c9ec20668",
+    "bytes": 684
+  }
+}

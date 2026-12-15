@@ -1,0 +1,12 @@
+{"variant": "growth", "repetition": 0, "binary_sha256": "584269e5e0ea3885f6e7c5db717dad58f63cf709b18100b654b90643cafe5fd0", "decode_500_ms": 464.416101, "capacity": 16384, "length": 12704, "exit_code": 0}
+{"variant": "preallocated", "repetition": 0, "binary_sha256": "9913b086ea58bfee36c11ef736bf65bf4a4956cc02af6e9d5c300ff66a1e9018", "decode_500_ms": 428.210555, "capacity": 12704, "length": 12704, "exit_code": 0}
+{"variant": "preallocated", "repetition": 1, "binary_sha256": "9913b086ea58bfee36c11ef736bf65bf4a4956cc02af6e9d5c300ff66a1e9018", "decode_500_ms": 414.625896, "capacity": 12704, "length": 12704, "exit_code": 0}
+{"variant": "growth", "repetition": 1, "binary_sha256": "584269e5e0ea3885f6e7c5db717dad58f63cf709b18100b654b90643cafe5fd0", "decode_500_ms": 432.451996, "capacity": 16384, "length": 12704, "exit_code": 0}
+{"variant": "growth", "repetition": 2, "binary_sha256": "584269e5e0ea3885f6e7c5db717dad58f63cf709b18100b654b90643cafe5fd0", "decode_500_ms": 441.407017, "capacity": 16384, "length": 12704, "exit_code": 0}
+{"variant": "preallocated", "repetition": 2, "binary_sha256": "9913b086ea58bfee36c11ef736bf65bf4a4956cc02af6e9d5c300ff66a1e9018", "decode_500_ms": 422.500226, "capacity": 12704, "length": 12704, "exit_code": 0}
+{"variant": "preallocated", "repetition": 3, "binary_sha256": "9913b086ea58bfee36c11ef736bf65bf4a4956cc02af6e9d5c300ff66a1e9018", "decode_500_ms": 441.29895400000004, "capacity": 12704, "length": 12704, "exit_code": 0}
+{"variant": "growth", "repetition": 3, "binary_sha256": "584269e5e0ea3885f6e7c5db717dad58f63cf709b18100b654b90643cafe5fd0", "decode_500_ms": 452.870607, "capacity": 16384, "length": 12704, "exit_code": 0}
+{"variant": "growth", "repetition": 4, "binary_sha256": "584269e5e0ea3885f6e7c5db717dad58f63cf709b18100b654b90643cafe5fd0", "decode_500_ms": 449.63863799999996, "capacity": 16384, "length": 12704, "exit_code": 0}
+{"variant": "preallocated", "repetition": 4, "binary_sha256": "9913b086ea58bfee36c11ef736bf65bf4a4956cc02af6e9d5c300ff66a1e9018", "decode_500_ms": 419.283069, "capacity": 12704, "length": 12704, "exit_code": 0}
+{"variant": "preallocated", "repetition": 5, "binary_sha256": "9913b086ea58bfee36c11ef736bf65bf4a4956cc02af6e9d5c300ff66a1e9018", "decode_500_ms": 414.798447, "capacity": 12704, "length": 12704, "exit_code": 0}
+{"variant": "growth", "repetition": 5, "binary_sha256": "584269e5e0ea3885f6e7c5db717dad58f63cf709b18100b654b90643cafe5fd0", "decode_500_ms": 433.042521, "capacity": 16384, "length": 12704, "exit_code": 0}

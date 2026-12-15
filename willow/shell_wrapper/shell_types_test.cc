@@ -14,6 +14,7 @@
 
 #include "shell_wrapper/shell_types.h"
 
+#include <algorithm>
 #include <cstdint>
 #include <memory>
 #include <string>
@@ -31,6 +32,8 @@
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
 #include "include/cxx.h"
+#include "shell_encryption/int256.h"
+#include "shell_encryption/rns/crt_interpolation.h"
 #include "shell_encryption/rns/error_distribution.h"
 #include "shell_encryption/rns/rns_modulus.h"
 #include "shell_encryption/sampler/discrete_gaussian.h"
@@ -397,6 +400,81 @@ TEST(AheTest, WriteRnsPolynomialToBuffer128FailsWhenBufferLenIsWrong) {
       UnwrapFfiStatus(WriteRnsPolynomialToBuffer128(
           rns_context, &poly, buffer.size() - 1, buffer.data())),
       StatusIs(absl::StatusCode::kInvalidArgument, HasSubstr("buffer_len")));
+}
+
+TEST(ShellTypesTest, ExportMatchesReferenceCrtAndPreservesCoefficientForm) {
+  const std::vector<std::vector<uint64_t>> configurations = {
+      {kQs[0]}, kQs, {kQs[1], kQs[0]}, {40961, 65537, 114689},
+      {kQs[0], kQs[1], 34359410689ULL}};
+  for (const auto& primes : configurations) {
+    SECAGG_ASSERT_OK_AND_ASSIGN(
+        auto context, RnsContext::Create(kLogN, primes, /*ps=*/{}, /*t=*/2));
+    const auto moduli = context.MainPrimeModuli();
+    rlwe::testing::TestingPrng prng(42);
+    SECAGG_ASSERT_OK_AND_ASSIGN(
+        auto polynomial, RnsPolynomial::SampleUniform(kLogN, &prng, moduli));
+    SECAGG_ASSERT_OK(polynomial.ConvertToCoeffForm(moduli));
+    const auto hats = rlwe::RnsModulusComplements<ModularInt, rlwe::uint256>(moduli);
+    SECAGG_ASSERT_OK_AND_ASSIGN(
+        auto inverses, context.MainPrimeModulusCrtFactors(moduli.size() - 1));
+    SECAGG_ASSERT_OK_AND_ASSIGN(
+        auto expected, (rlwe::CrtInterpolation<ModularInt, rlwe::uint256>(
+                          polynomial.Coeffs(), moduli, hats, inverses)));
+    for (bool ntt : {false, true}) {
+      auto input = polynomial.Clone();
+      if (ntt) {
+        SECAGG_ASSERT_OK(input.ConvertToNttForm(moduli));
+      }
+      RnsPolynomialWrapper wrapper{
+          .ptr = std::make_unique<RnsPolynomial>(std::move(input))};
+      const auto original = wrapper.ptr->Clone();
+      std::vector<uint64_t> buffer(2 * kNumCoeffs);
+      auto status = UnwrapFfiStatus(WriteRnsPolynomialToBuffer128(
+          &context, &wrapper, buffer.size(), buffer.data()));
+      if (primes == configurations.back()) {
+        EXPECT_THAT(status, StatusIs(absl::StatusCode::kInvalidArgument,
+                                    HasSubstr("larger than 128 bits")));
+      } else {
+        SECAGG_ASSERT_OK(status);
+        for (int i = 0; i < kNumCoeffs; ++i) {
+          EXPECT_EQ(absl::MakeUint128(buffer[2 * i + 1], buffer[2 * i]),
+                    rlwe::Uint256Low128(expected[i]));
+        }
+      }
+      EXPECT_EQ(*wrapper.ptr, original);
+    }
+    // A composite modulus above 128 bits must still export small coefficients.
+    std::vector<int64_t> small(kNumCoeffs);
+    for (int i = 0; i < kNumCoeffs; ++i) {
+      small[i] = i % 101;
+    }
+    RnsPolynomialWrapper small_poly = CreateEmptyRnsPolynomialWrapper();
+    SECAGG_ASSERT_OK(UnwrapFfiStatus(ReadSmallRnsPolynomialFromBuffer(
+        small.data(), small.size(), kNumCoeffs,
+        ModuliWrapper{.moduli = moduli.data(), .len = moduli.size()}, &small_poly)));
+    std::vector<uint64_t> buffer(2 * kNumCoeffs);
+    SECAGG_ASSERT_OK(UnwrapFfiStatus(WriteRnsPolynomialToBuffer128(
+        &context, &small_poly, buffer.size(), buffer.data())));
+    for (int i = 0; i < kNumCoeffs; ++i) {
+      EXPECT_EQ(buffer[2 * i], small[i]);
+      EXPECT_EQ(buffer[2 * i + 1], 0);
+    }
+    if (primes != configurations.back()) {
+      std::fill(small.begin(), small.end(), -1);
+      SECAGG_ASSERT_OK(UnwrapFfiStatus(ReadSmallRnsPolynomialFromBuffer(
+          small.data(), small.size(), kNumCoeffs,
+          ModuliWrapper{.moduli = moduli.data(), .len = moduli.size()}, &small_poly)));
+      SECAGG_ASSERT_OK(UnwrapFfiStatus(WriteRnsPolynomialToBuffer128(
+          &context, &small_poly, buffer.size(), buffer.data())));
+      absl::uint128 modulus = 1;
+      for (uint64_t prime : primes) {
+        modulus *= prime;
+      }
+      for (int i = 0; i < kNumCoeffs; ++i) {
+        EXPECT_EQ(absl::MakeUint128(buffer[2 * i + 1], buffer[2 * i]), modulus - 1);
+      }
+    }
+  }
 }
 
 }  // namespace

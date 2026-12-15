@@ -1,0 +1,20 @@
+["/mnt/willow-build/bin/bazel", "--output_user_root=/mnt/willow-build/bazel", "--host_jvm_args=-Xmx1024m", "test", "-c", "opt", "--jobs=2", "--local_resources=memory=2048", "--repository_cache=/mnt/willow-build/repository-cache", "--distdir=/mnt/willow-build/downloads", "--test_output=errors", "--nocache_test_results", "//willow/crypto:zk_rlwe_relation_test", "//willow/benches:run_shell_benchmark"]
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 2 targets (0 packages loaded, 0 targets configured)
+Analyzing: 2 targets (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 70 targets configured).
+[645 / 661] Compiling Rust bin zk_rlwe_relation_test (1 file); 1s processwrapper-sandbox ... (2 actions, 1 running)
+[661 / 665] Compiling Rust rlib testing_utils (1 file); 0s processwrapper-sandbox ... (2 actions running)
+[663 / 665] 1 / 1 tests; Compiling Rust rlib shell_benchmarks (1 file); 0s processwrapper-sandbox
+[664 / 665] 1 / 1 tests; [Prepa] Compiling Rust bin run_shell_benchmark (1 file)
+INFO: Found 1 target and 1 test target...
+INFO: Elapsed time: 5.934s, Critical Path: 5.32s
+INFO: 9 processes: 112 action cache hit, 9 processwrapper-sandbox.
+INFO: Build completed successfully, 9 total actions
+//willow/crypto:zk_rlwe_relation_test                                    PASSED in 0.3s
+
+Executed 1 out of 1 test: 1 test passes.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.

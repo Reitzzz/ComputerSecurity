@@ -1,0 +1,1089 @@
+{
+  "binary_sha256": {
+    "dense": "0521f1c9894d447f192ee3c58d45084fe7fbde0fe163c8374e9afed2ef995f4e",
+    "optimized": "01be1fccadbcf515f17c5c26ed6941ce94dd9de14fc89c82ed4f8fafb6fad5cd"
+  },
+  "records": 216,
+  "scenarios": [
+    {
+      "clients": 2,
+      "length": 1000,
+      "invalid": 0,
+      "pattern": "prefix",
+      "setup_ms_change_pct": -3.826895040205136,
+      "generation_ms_change_pct": -25.74747496105515,
+      "encoding_ms_change_pct": 1.020955988804162,
+      "verification_ms_change_pct": -16.765979627058126,
+      "queue_p95_ms_change_pct": -16.76634268400924,
+      "total_ms_change_pct": -16.341560338187435,
+      "peak_rss_kib_change_pct": -1.545893719806768,
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0,
+      "paired_generation_ms_change_pct": [
+        -27.39957044759933,
+        -9.640175885819946,
+        -18.23219314948329,
+        -24.277815438448226,
+        -29.91857349162833,
+        -21.572718941532177
+      ],
+      "paired_verification_ms_change_pct": [
+        -11.619568907506373,
+        -18.9387371551774,
+        -5.6594208295731585,
+        -9.12742978455563,
+        -20.02345301150713,
+        2.468345107624881
+      ],
+      "paired_encoding_ms_change_pct": [
+        1.3872991285222902,
+        21.792861386837338,
+        1.3825746488575152,
+        -3.3383555003911214,
+        -8.173973207261497,
+        -2.919871898834925
+      ],
+      "paired_total_ms_change_pct": [
+        -18.355676194777605,
+        -10.046074594891262,
+        -8.216540874112132,
+        -13.773300099902963,
+        -20.622777402914227,
+        -9.828992998644658
+      ],
+      "paired_peak_rss_kib_change_pct": [
+        -0.6382978723404209,
+        -1.9765879869506842,
+        -0.6756756756756799,
+        -0.9609727397528967,
+        -2.4755325273460027,
+        -1.5688553166763541
+      ],
+      "rss_change_kib": -320.0
+    },
+    {
+      "clients": 16,
+      "length": 1000,
+      "invalid": 0,
+      "pattern": "prefix",
+      "setup_ms_change_pct": -0.4625615022997964,
+      "generation_ms_change_pct": -19.95203087596139,
+      "encoding_ms_change_pct": -5.394809046310945,
+      "verification_ms_change_pct": -28.950404697766196,
+      "queue_p95_ms_change_pct": -28.95045607028185,
+      "total_ms_change_pct": -20.389903724670788,
+      "peak_rss_kib_change_pct": -3.723603648631768,
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0,
+      "paired_generation_ms_change_pct": [
+        1.0895500497276833,
+        -18.13955670580031,
+        -7.6405122384586965,
+        -25.8794659353933,
+        -18.35613917069512,
+        -21.2739765802638
+      ],
+      "paired_verification_ms_change_pct": [
+        -19.269818010619176,
+        -30.562078998523432,
+        -30.323331635638596,
+        -27.568635664352946,
+        -29.11561025943996,
+        -30.332422508630962
+      ],
+      "paired_encoding_ms_change_pct": [
+        23.222589338961885,
+        -5.884734834979055,
+        6.834631224481025,
+        -2.927232834170923,
+        -1.5688811295971217,
+        -10.670960036410438
+      ],
+      "paired_total_ms_change_pct": [
+        -1.7158123145009418,
+        -18.68002120457074,
+        -7.948178718416232,
+        -23.705728120610104,
+        -18.532624551765164,
+        -21.195789538967347
+      ],
+      "paired_peak_rss_kib_change_pct": [
+        -2.4237096571643857,
+        4.152608357124321,
+        -5.338962006456416,
+        -5.772288125229297,
+        -1.1051878819399286,
+        -4.202412035310211
+      ],
+      "rss_change_kib": -1192.0
+    },
+    {
+      "clients": 16,
+      "length": 1000,
+      "invalid": 1,
+      "pattern": "prefix",
+      "setup_ms_change_pct": 1.9356137485615044,
+      "generation_ms_change_pct": -24.196331613733648,
+      "encoding_ms_change_pct": -8.820389821916109,
+      "verification_ms_change_pct": -19.62751950623418,
+      "queue_p95_ms_change_pct": -19.62757313529393,
+      "total_ms_change_pct": -19.713000891206644,
+      "peak_rss_kib_change_pct": -3.583102841337693,
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0,
+      "paired_generation_ms_change_pct": [
+        -18.77373561673349,
+        -23.506294623063418,
+        -21.88867405031819,
+        -28.643993647105027,
+        -28.21692935005079,
+        -21.117434364559205
+      ],
+      "paired_verification_ms_change_pct": [
+        -17.05091377899779,
+        -20.07232583458641,
+        -22.966013988483258,
+        -30.99083057531781,
+        -22.521815976279925,
+        -15.609056728861958
+      ],
+      "paired_encoding_ms_change_pct": [
+        -5.3312554203612255,
+        -6.395466590461951,
+        -6.715564267046559,
+        -27.72677015204539,
+        -9.449240862119302,
+        -6.06176323517259
+      ],
+      "paired_total_ms_change_pct": [
+        -16.89542146428734,
+        -20.89158322725594,
+        -20.964559581277975,
+        -28.288580439925724,
+        -24.92651601179512,
+        -17.58817217101516
+      ],
+      "paired_peak_rss_kib_change_pct": [
+        -5.524929560210712,
+        -2.7883396704689534,
+        -1.5281880056504438,
+        -0.02595043466978586,
+        -4.699738903394257,
+        -5.088550760788224
+      ],
+      "rss_change_kib": -1140.0
+    },
+    {
+      "clients": 16,
+      "length": 1000,
+      "invalid": 4,
+      "pattern": "prefix",
+      "setup_ms_change_pct": -2.6108586778429865,
+      "generation_ms_change_pct": -18.03114993432755,
+      "encoding_ms_change_pct": -6.548561627922044,
+      "verification_ms_change_pct": -12.065900378141581,
+      "queue_p95_ms_change_pct": -12.06591286467451,
+      "total_ms_change_pct": -16.146264211872243,
+      "peak_rss_kib_change_pct": -3.861801339425419,
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0,
+      "paired_generation_ms_change_pct": [
+        -22.09908326408,
+        -15.750278150182739,
+        -12.172061198092376,
+        -16.582663796758656,
+        -19.0920284669471,
+        -16.55246304579794
+      ],
+      "paired_verification_ms_change_pct": [
+        -15.233989383334535,
+        -20.998926418266716,
+        5.7871941314560305,
+        -11.484768227519716,
+        -8.893596980742647,
+        -14.526380375869962
+      ],
+      "paired_encoding_ms_change_pct": [
+        -7.71302889493215,
+        -12.641856529603835,
+        -14.086540021071281,
+        -2.329353634158504,
+        -10.339377040845122,
+        4.521630873793803
+      ],
+      "paired_total_ms_change_pct": [
+        -18.201643628767627,
+        -16.958642841617966,
+        -5.143608096783792,
+        -13.79166102543017,
+        -14.758565967226932,
+        -14.790491096249458
+      ],
+      "paired_peak_rss_kib_change_pct": [
+        -4.297416509136731,
+        -4.128326286993289,
+        -0.8033664881407776,
+        -0.8001969715622281,
+        -5.174981384959043,
+        -0.5330906254063184
+      ],
+      "rss_change_kib": -1234.0
+    },
+    {
+      "clients": 16,
+      "length": 1000,
+      "invalid": 15,
+      "pattern": "prefix",
+      "setup_ms_change_pct": 0.058751459704264875,
+      "generation_ms_change_pct": -21.879682203143346,
+      "encoding_ms_change_pct": -6.493131625399007,
+      "verification_ms_change_pct": -3.9273248247075565,
+      "queue_p95_ms_change_pct": -3.9273322829092794,
+      "total_ms_change_pct": -13.745336497264727,
+      "peak_rss_kib_change_pct": -3.2209644130339554,
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0,
+      "paired_generation_ms_change_pct": [
+        -19.846378106073114,
+        -27.21380562499247,
+        -15.917460183781639,
+        -15.811168110472574,
+        -27.546553741630543,
+        -16.09547306875313
+      ],
+      "paired_verification_ms_change_pct": [
+        -11.869825219746444,
+        -15.370783559521229,
+        11.350187447339666,
+        5.949570990526776,
+        -32.9428761046635,
+        0.16792226120736498
+      ],
+      "paired_encoding_ms_change_pct": [
+        -4.950882624089303,
+        6.001016959239824,
+        -12.30542107904361,
+        -8.229425588336081,
+        -37.84720901081348,
+        -3.6898716136624876
+      ],
+      "paired_total_ms_change_pct": [
+        -16.043623486191017,
+        -20.794186544795924,
+        -6.26557162079282,
+        -7.0916942745919975,
+        -28.499946451361158,
+        -8.799983988292837
+      ],
+      "paired_peak_rss_kib_change_pct": [
+        -1.4932680538555676,
+        -6.754429133858264,
+        -1.1806078874654569,
+        -2.8381263342961205,
+        -4.796910042362324,
+        -1.6524723528664076
+      ],
+      "rss_change_kib": -1030.0
+    },
+    {
+      "clients": 64,
+      "length": 1000,
+      "invalid": 0,
+      "pattern": "prefix",
+      "setup_ms_change_pct": 0.7329934321649745,
+      "generation_ms_change_pct": -22.924804744058402,
+      "encoding_ms_change_pct": -7.161115475056922,
+      "verification_ms_change_pct": -30.03011161790321,
+      "queue_p95_ms_change_pct": -30.030135159461302,
+      "total_ms_change_pct": -24.013126602576897,
+      "peak_rss_kib_change_pct": -0.5664335664335662,
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0,
+      "paired_generation_ms_change_pct": [
+        -25.220461814764505,
+        -18.79927626927297,
+        -22.623147099511353,
+        -26.220111744685383,
+        -22.575514175054558,
+        -18.29507174494639
+      ],
+      "paired_verification_ms_change_pct": [
+        -30.840763524907256,
+        -33.62762394930979,
+        -32.41786677317757,
+        -28.017515060913677,
+        -21.30919039996949,
+        -31.51707462385077
+      ],
+      "paired_encoding_ms_change_pct": [
+        -6.169541216212715,
+        -15.007579050900443,
+        -13.672252382674454,
+        0.9894884427555928,
+        3.6770790666081243,
+        -7.975501921422223
+      ],
+      "paired_total_ms_change_pct": [
+        -25.20641508690955,
+        -20.776429777904603,
+        -23.474942625407593,
+        -25.533076208360818,
+        -21.384268098023718,
+        -19.7883447208943
+      ],
+      "paired_peak_rss_kib_change_pct": [
+        -0.24677562043116108,
+        0.07503634572996187,
+        0.04667880315549766,
+        -1.5871546897413324,
+        -0.257334019557387,
+        -1.2282165368928455
+      ],
+      "rss_change_kib": -486.0
+    },
+    {
+      "clients": 64,
+      "length": 1000,
+      "invalid": 1,
+      "pattern": "prefix",
+      "setup_ms_change_pct": 7.999655136586958,
+      "generation_ms_change_pct": -20.722205022240438,
+      "encoding_ms_change_pct": -6.110376505268533,
+      "verification_ms_change_pct": -49.09740626208694,
+      "queue_p95_ms_change_pct": -49.09740468920174,
+      "total_ms_change_pct": -29.025276544422805,
+      "peak_rss_kib_change_pct": -0.2215123463986779,
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0,
+      "paired_generation_ms_change_pct": [
+        -13.997250530924177,
+        -38.42661310109359,
+        9.403262859091388,
+        -14.67646723081243,
+        -20.75176499742266,
+        -24.935954266214377
+      ],
+      "paired_verification_ms_change_pct": [
+        -45.116829076412465,
+        -53.77460952550869,
+        -57.64336666886821,
+        -44.628384370470364,
+        -49.82282697168608,
+        -49.20943813727195
+      ],
+      "paired_encoding_ms_change_pct": [
+        -2.8636106725355326,
+        -29.750043670498684,
+        -17.550452226576695,
+        95.37365584612122,
+        7.662392699620102,
+        -18.293975087373006
+      ],
+      "paired_total_ms_change_pct": [
+        -24.058010944301056,
+        -42.5373948782872,
+        -18.39449521018256,
+        -23.584972199602095,
+        -30.524517534273198,
+        -32.81746545105872
+      ],
+      "paired_peak_rss_kib_change_pct": [
+        -0.3484644333968334,
+        -1.0268270120258993,
+        0.29439252336449506,
+        -0.4840135896123199,
+        0.15917602996253777,
+        0.028191514354181102
+      ],
+      "rss_change_kib": -190.0
+    },
+    {
+      "clients": 64,
+      "length": 1000,
+      "invalid": 32,
+      "pattern": "prefix",
+      "setup_ms_change_pct": 1.6245171836396066,
+      "generation_ms_change_pct": -18.134415686535334,
+      "encoding_ms_change_pct": -21.83168343173385,
+      "verification_ms_change_pct": -25.261983359030992,
+      "queue_p95_ms_change_pct": -25.26199472595515,
+      "total_ms_change_pct": -17.428310608871822,
+      "peak_rss_kib_change_pct": -0.5221080110947907,
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0,
+      "paired_generation_ms_change_pct": [
+        -23.39706503597484,
+        -8.549518207537943,
+        -15.848950922728122,
+        -27.497030274721546,
+        -23.329898386486512,
+        -10.457447446133806
+      ],
+      "paired_verification_ms_change_pct": [
+        -19.29478378955104,
+        -8.140799471875383,
+        -9.179338036721463,
+        -53.342778458894244,
+        -43.70739761300246,
+        -19.982081537866993
+      ],
+      "paired_encoding_ms_change_pct": [
+        -14.101329473260737,
+        -0.5825189078929371,
+        -1.8629804018706841,
+        -28.897007618256907,
+        -42.23777651678269,
+        -14.57448033652955
+      ],
+      "paired_total_ms_change_pct": [
+        -21.434496694227533,
+        -8.108642044167036,
+        -12.819164088488222,
+        -37.860342954497824,
+        -31.18428841226781,
+        -14.23147074555321
+      ],
+      "paired_peak_rss_kib_change_pct": [
+        0.3571596409605693,
+        -0.3790360318203123,
+        -0.4704676728153556,
+        -0.4608509449771869,
+        -0.7401200949588072,
+        -0.7231163984138145
+      ],
+      "rss_change_kib": -448.0
+    },
+    {
+      "clients": 64,
+      "length": 1000,
+      "invalid": 63,
+      "pattern": "prefix",
+      "setup_ms_change_pct": 5.210090407971157,
+      "generation_ms_change_pct": -8.083225145070095,
+      "encoding_ms_change_pct": -6.603524592635612,
+      "verification_ms_change_pct": -17.58600793332814,
+      "queue_p95_ms_change_pct": -17.58600993552314,
+      "total_ms_change_pct": -8.805928924887796,
+      "peak_rss_kib_change_pct": -0.5903956115475784,
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0,
+      "paired_generation_ms_change_pct": [
+        -21.3487944465901,
+        -13.165226014443498,
+        0.17804694035798985,
+        -23.55966799028375,
+        -16.882125094250277,
+        -2.275359203336924
+      ],
+      "paired_verification_ms_change_pct": [
+        -16.76587283607255,
+        -10.521734968479468,
+        15.80430120435581,
+        -18.45139709971857,
+        -39.97588971734623,
+        -19.386298014290105
+      ],
+      "paired_encoding_ms_change_pct": [
+        -3.803487659698246,
+        8.146639145353273,
+        41.388928758314634,
+        15.990540125870268,
+        -46.02483437599014,
+        -1.8220815320812767
+      ],
+      "paired_total_ms_change_pct": [
+        -19.092079903021098,
+        -11.82290182479896,
+        6.754548906062241,
+        -20.82038992892844,
+        -26.097073212639586,
+        -9.07987178825186
+      ],
+      "paired_peak_rss_kib_change_pct": [
+        -1.7914178586307505,
+        1.3338989441930682,
+        -0.5430242272347563,
+        -0.1728729617343383,
+        -0.34457068355373544,
+        -1.7960736993548942
+      ],
+      "rss_change_kib": -508.0
+    },
+    {
+      "clients": 8,
+      "length": 100000,
+      "invalid": 0,
+      "pattern": "prefix",
+      "setup_ms_change_pct": -0.6798870531429801,
+      "generation_ms_change_pct": -14.958359540143373,
+      "encoding_ms_change_pct": -5.040771764825013,
+      "verification_ms_change_pct": -9.384587467040884,
+      "queue_p95_ms_change_pct": -9.38463302412076,
+      "total_ms_change_pct": -11.193309723318645,
+      "peak_rss_kib_change_pct": 0.1076900484605181,
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0,
+      "paired_generation_ms_change_pct": [
+        -3.6529551461954246,
+        -12.804046890556853,
+        -20.290754293536175,
+        -26.519331701274417,
+        -16.088823901395134,
+        -11.1647296373264
+      ],
+      "paired_verification_ms_change_pct": [
+        -10.82542848920902,
+        -6.544350829627321,
+        0.9855439062161686,
+        -4.862580632619984,
+        -12.463207344890836,
+        -18.94770942038496
+      ],
+      "paired_encoding_ms_change_pct": [
+        -5.341852256480473,
+        -6.737287813485937,
+        -2.253938119032306,
+        -10.027253409208182,
+        -0.9833752599247902,
+        -12.115853011093158
+      ],
+      "paired_total_ms_change_pct": [
+        -5.1125714610231965,
+        -9.75728233790598,
+        -11.849502828806157,
+        -17.666734269870776,
+        -13.629728298708088,
+        -12.534094249057636
+      ],
+      "paired_peak_rss_kib_change_pct": [
+        -1.6196702117279749,
+        -1.1115369873514802,
+        2.416093813182374,
+        3.766951280763431,
+        -1.4951627088830244,
+        1.5986661435857252
+      ],
+      "rss_change_kib": 44.0
+    },
+    {
+      "clients": 2,
+      "length": 1000,
+      "invalid": 1,
+      "pattern": "prefix",
+      "setup_ms_change_pct": 6.680676618896042,
+      "generation_ms_change_pct": -6.116760395345455,
+      "encoding_ms_change_pct": -3.503908605712003,
+      "verification_ms_change_pct": -11.578484745442807,
+      "queue_p95_ms_change_pct": -11.579612905157388,
+      "total_ms_change_pct": -4.9255233373244,
+      "peak_rss_kib_change_pct": -1.549786904300654,
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0,
+      "paired_generation_ms_change_pct": [
+        -25.664554960844622,
+        -16.207503510973844,
+        -1.9120808959848579,
+        -9.636875193758321,
+        -7.4584947112004585,
+        -14.130908107934758
+      ],
+      "paired_verification_ms_change_pct": [
+        -6.376447875276748,
+        -8.68045850183644,
+        -29.475054849131645,
+        -21.806145810430245,
+        13.92035051660201,
+        -32.78235664239286
+      ],
+      "paired_encoding_ms_change_pct": [
+        -23.049097762578295,
+        -32.44554428892455,
+        24.755808629831044,
+        -12.09825118048432,
+        -1.5656919923264567,
+        -32.837533183751276
+      ],
+      "paired_total_ms_change_pct": [
+        -10.401498427384038,
+        -8.059479547102178,
+        -8.34608499830244,
+        -6.961751130411997,
+        2.0790141600410816,
+        -14.375308412279619
+      ],
+      "paired_peak_rss_kib_change_pct": [
+        -1.1149557862360604,
+        -1.569159240604412,
+        -0.796580532348945,
+        -1.549786904300654,
+        -0.9549795361528002,
+        -1.6853932584269704
+      ],
+      "rss_change_kib": -320.0
+    },
+    {
+      "clients": 4,
+      "length": 1000,
+      "invalid": 3,
+      "pattern": "prefix",
+      "setup_ms_change_pct": 4.508432141178731,
+      "generation_ms_change_pct": -17.901993891531564,
+      "encoding_ms_change_pct": -7.877736493356336,
+      "verification_ms_change_pct": -12.22529518664709,
+      "queue_p95_ms_change_pct": -12.225321133129153,
+      "total_ms_change_pct": -13.130170514482165,
+      "peak_rss_kib_change_pct": -1.6609496298970905,
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0,
+      "paired_generation_ms_change_pct": [
+        -42.46541647916163,
+        -22.418395396438473,
+        -27.021850003846893,
+        -16.92708024947862,
+        -8.298788026874437,
+        -17.99164570365538
+      ],
+      "paired_verification_ms_change_pct": [
+        -30.95885220636687,
+        -25.283949825898578,
+        -14.659285821883216,
+        -1.8873009433156507,
+        -0.8901262967322965,
+        -14.253757056096516
+      ],
+      "paired_encoding_ms_change_pct": [
+        -26.201747106983085,
+        -19.4112865121408,
+        -2.2635673232993536,
+        -9.248569552539864,
+        -6.492590598517456,
+        0.3066494355308702
+      ],
+      "paired_total_ms_change_pct": [
+        -34.7266185185868,
+        -18.564855978892414,
+        -18.393891761966753,
+        -9.188418737796411,
+        -5.394038164909798,
+        -10.583428405649286
+      ],
+      "paired_peak_rss_kib_change_pct": [
+        -1.2041696621135856,
+        -2.0311933260790727,
+        -1.1932742722834955,
+        -1.7718314952088199,
+        -2.4698034973859695,
+        -2.097525994980276
+      ],
+      "rss_change_kib": -368.0
+    },
+    {
+      "clients": 8,
+      "length": 1000,
+      "invalid": 7,
+      "pattern": "prefix",
+      "setup_ms_change_pct": -0.1812803725527612,
+      "generation_ms_change_pct": -23.502533484512476,
+      "encoding_ms_change_pct": -8.032684889798213,
+      "verification_ms_change_pct": -18.009921991166046,
+      "queue_p95_ms_change_pct": -18.00989030993917,
+      "total_ms_change_pct": -18.535475552858205,
+      "peak_rss_kib_change_pct": -2.9246794871794823,
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0,
+      "paired_generation_ms_change_pct": [
+        -22.085558200141207,
+        -12.34205371731354,
+        -21.221657021047456,
+        -22.66834758031696,
+        -24.332683417639377,
+        -29.09744452874301
+      ],
+      "paired_verification_ms_change_pct": [
+        -30.64210378464497,
+        1.2127743528281165,
+        -7.9670429913667355,
+        -15.070281592787737,
+        -20.34546256163313,
+        -31.921308436898478
+      ],
+      "paired_encoding_ms_change_pct": [
+        -8.921203613181438,
+        -3.2091337324982594,
+        -2.9910844746529386,
+        -20.92562192904781,
+        -10.46055649679415,
+        -14.665606736581182
+      ],
+      "paired_total_ms_change_pct": [
+        -22.68853976317554,
+        -6.530583120874523,
+        -15.00471487680899,
+        -17.240636719639124,
+        -20.67225351962716,
+        -27.09235808836301
+      ],
+      "paired_peak_rss_kib_change_pct": [
+        0.33594624860022737,
+        -1.7790716480672764,
+        -3.0809145451597186,
+        -1.5377222489187936,
+        -4.238768058421972,
+        -3.126503126503122
+      ],
+      "rss_change_kib": -730.0
+    },
+    {
+      "clients": 64,
+      "length": 1000,
+      "invalid": 1,
+      "pattern": "suffix",
+      "setup_ms_change_pct": -14.634563232592635,
+      "generation_ms_change_pct": -19.045537610891916,
+      "encoding_ms_change_pct": 14.877334170618873,
+      "verification_ms_change_pct": -50.38670912542054,
+      "queue_p95_ms_change_pct": -50.38673550395665,
+      "total_ms_change_pct": -26.878246365013204,
+      "peak_rss_kib_change_pct": -0.40710929139720076,
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0,
+      "paired_generation_ms_change_pct": [
+        4.072071055407922,
+        -25.525910027146136,
+        -29.701251116670747,
+        -14.702821401663845,
+        -25.56292137301147,
+        -20.092670482176555
+      ],
+      "paired_verification_ms_change_pct": [
+        -30.68008432428283,
+        -46.78659430833353,
+        -55.572312802361935,
+        -48.89053162117354,
+        -52.03014286634868,
+        -57.54201088158546
+      ],
+      "paired_encoding_ms_change_pct": [
+        86.61086092883107,
+        -3.2476140598178604,
+        23.754974807475392,
+        -29.280626740054426,
+        -13.566634694235502,
+        -5.153240313765817
+      ],
+      "paired_total_ms_change_pct": [
+        -7.667222429039244,
+        -32.511511912211496,
+        -37.59053579550486,
+        -26.043919450668174,
+        -34.246114713537835,
+        -34.60091376118286
+      ],
+      "paired_peak_rss_kib_change_pct": [
+        -0.4919478349654227,
+        0.028079371022093902,
+        -0.40007443245254626,
+        -2.2338967565098233,
+        -0.711959050721267,
+        0.03723874691616835
+      ],
+      "rss_change_kib": -350.0
+    },
+    {
+      "clients": 64,
+      "length": 1000,
+      "invalid": 32,
+      "pattern": "spread",
+      "setup_ms_change_pct": -0.3633262053305386,
+      "generation_ms_change_pct": -20.065703369897882,
+      "encoding_ms_change_pct": -0.5979570024725711,
+      "verification_ms_change_pct": -3.6788875162354406,
+      "queue_p95_ms_change_pct": -3.6788861055063293,
+      "total_ms_change_pct": -16.217936776736863,
+      "peak_rss_kib_change_pct": -0.16109074778791754,
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0,
+      "paired_generation_ms_change_pct": [
+        -13.741854269591746,
+        -16.76553876497473,
+        -20.50679530614984,
+        -18.462468900590324,
+        -28.175489741425874,
+        -25.884923893651756
+      ],
+      "paired_verification_ms_change_pct": [
+        -0.5011102979677551,
+        -6.827178394437783,
+        -16.68940583140547,
+        -11.115704723671149,
+        -10.150974370692689,
+        -3.136392822570211
+      ],
+      "paired_encoding_ms_change_pct": [
+        -7.018397755039574,
+        10.168668911377532,
+        9.438722711525148,
+        -3.449301076891942,
+        -7.264995188008561,
+        0.5011924835399917
+      ],
+      "paired_total_ms_change_pct": [
+        -8.60310551114204,
+        -12.69533198649465,
+        -18.43933169974774,
+        -15.344751472036855,
+        -21.4993345245589,
+        -17.500682423237723
+      ],
+      "paired_peak_rss_kib_change_pct": [
+        -0.44984464128368096,
+        -0.1261564339781307,
+        -0.4528900924456014,
+        -0.1260798505720251,
+        0.07481529972879208,
+        -0.6737605129873092
+      ],
+      "rss_change_kib": -138.0
+    },
+    {
+      "clients": 64,
+      "length": 1000,
+      "invalid": 63,
+      "pattern": "suffix",
+      "setup_ms_change_pct": 1.1371651357607426,
+      "generation_ms_change_pct": -12.797359701206846,
+      "encoding_ms_change_pct": -2.1448530326625526,
+      "verification_ms_change_pct": -3.006282147371786,
+      "queue_p95_ms_change_pct": -3.006278599874268,
+      "total_ms_change_pct": -10.717278780022655,
+      "peak_rss_kib_change_pct": -0.4100270245084303,
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0,
+      "paired_generation_ms_change_pct": [
+        -5.287716011840338,
+        20.95703649812668,
+        -18.481358874115916,
+        -17.935003419885575,
+        -17.306760471462024,
+        -11.274183251369008
+      ],
+      "paired_verification_ms_change_pct": [
+        -25.365283377844726,
+        2.0880074977986274,
+        0.5285760736180034,
+        -0.7778575961328138,
+        -10.437803854907092,
+        -8.038160799299277
+      ],
+      "paired_encoding_ms_change_pct": [
+        -2.626613014530099,
+        126.69216623156613,
+        6.017783980849334,
+        -2.1838637831749996,
+        -2.298492293266896,
+        -7.051232212560854
+      ],
+      "paired_total_ms_change_pct": [
+        -13.157422074698545,
+        15.77260131324454,
+        -11.275129439998121,
+        -11.267999073473057,
+        -14.321855192126376,
+        -9.993562125333444
+      ],
+      "paired_peak_rss_kib_change_pct": [
+        0.39827570049666416,
+        -1.3772704164163208,
+        -0.18614174694029373,
+        -0.21960564433231022,
+        -1.086554466432399,
+        -0.49918357825985415
+      ],
+      "rss_change_kib": -352.0
+    },
+    {
+      "clients": 16,
+      "length": 100000,
+      "invalid": 1,
+      "pattern": "spread",
+      "setup_ms_change_pct": -1.8902241654385143,
+      "generation_ms_change_pct": -18.629630279383814,
+      "encoding_ms_change_pct": 2.8688634709780114,
+      "verification_ms_change_pct": -15.166890960028013,
+      "queue_p95_ms_change_pct": -15.166910187110815,
+      "total_ms_change_pct": -16.96094643787317,
+      "peak_rss_kib_change_pct": 0.42834528354596113,
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0,
+      "paired_generation_ms_change_pct": [
+        -18.648364558647156,
+        -20.710504005754782,
+        -22.685092223477344,
+        -16.50648099243065,
+        -18.025472897728523,
+        -12.556517665333566
+      ],
+      "paired_verification_ms_change_pct": [
+        -7.624944129192834,
+        -18.64832202518333,
+        -9.598411315460986,
+        -11.863270287799722,
+        -28.872696958819855,
+        -19.296667287522073
+      ],
+      "paired_encoding_ms_change_pct": [
+        -21.985471186422966,
+        3.2665030787021765,
+        5.582144229498076,
+        14.049478812285066,
+        14.54253830019676,
+        -5.847155692004192
+      ],
+      "paired_total_ms_change_pct": [
+        -14.599368318748107,
+        -18.433692010095903,
+        -16.948090242033942,
+        -13.76757566343766,
+        -20.6736382494064,
+        -14.282872041267192
+      ],
+      "paired_peak_rss_kib_change_pct": [
+        -0.3611232177323953,
+        0.949661721804973,
+        0.7525289908709487,
+        -0.09313299391531249,
+        0.0995458221862755,
+        1.1532023064046104
+      ],
+      "rss_change_kib": 276.0
+    },
+    {
+      "clients": 65,
+      "length": 1000,
+      "invalid": 1,
+      "pattern": "suffix",
+      "setup_ms_change_pct": -1.299770969480818,
+      "generation_ms_change_pct": -15.451911291209441,
+      "encoding_ms_change_pct": -1.948265399147464,
+      "verification_ms_change_pct": -31.17678392527924,
+      "queue_p95_ms_change_pct": -31.17678433140849,
+      "total_ms_change_pct": -17.905089288276866,
+      "peak_rss_kib_change_pct": -0.466109478324761,
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0,
+      "paired_generation_ms_change_pct": [
+        -22.125149162580783,
+        -9.646131932304014,
+        -12.995875007854918,
+        -12.36030414053867,
+        -25.704866129271686,
+        -17.60686576349513
+      ],
+      "paired_verification_ms_change_pct": [
+        -31.61338327580985,
+        -31.137992109733737,
+        -32.90713673946539,
+        -30.614119763748306,
+        -29.16239493469358,
+        -30.651148459330102
+      ],
+      "paired_encoding_ms_change_pct": [
+        -7.471041836124714,
+        7.472592715991588,
+        -22.516137035014903,
+        -5.354421522248421,
+        0.4327170113749723,
+        5.699931126433455
+      ],
+      "paired_total_ms_change_pct": [
+        -22.860808410989854,
+        -12.756878467810672,
+        -16.413280902789417,
+        -15.164862275417512,
+        -25.335870559661345,
+        -18.911487537887574
+      ],
+      "paired_peak_rss_kib_change_pct": [
+        -0.04140405759764931,
+        0.29216713815332085,
+        -1.6522210184181985,
+        -0.815952326380931,
+        -0.994072047423622,
+        -0.4648807879959471
+      ],
+      "rss_change_kib": -406.0
+    }
+  ]
+}

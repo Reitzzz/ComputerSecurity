@@ -1,0 +1,158 @@
+["/mnt/willow-build/bin/bazel", "--output_user_root=/mnt/willow-build/bazel", "--host_jvm_args=-Xmx1024m", "test", "-c", "opt", "--jobs=2", "--local_resources=memory=2048", "--repository_cache=/mnt/willow-build/repository-cache", "--distdir=/mnt/willow-build/downloads", "--test_output=errors", "--nocache_test_results", "//shell_wrapper:shell_types_test", "//willow/crypto:shell_ahe_test", "//willow/crypto:zk_linear_innerproduct_test", "//willow/crypto:zk_rlwe_relation_test", "//willow/crypto:linear_ip_serialization_test", "//willow/crypto:rlwe_relation_serialization_test", "//willow/crypto:shell_parameters_generation_test", "//willow/crypto:shell_vahe_test", "//willow/protocol:default_verifier_test", "//willow/api:server_accumulator_test", "//willow/tests:e2e_shell", "//willow/benches:run_shell_benchmark"]
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 12 targets (0 packages loaded, 0 targets configured)
+Analyzing: 12 targets (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed 12 targets (0 packages loaded, 18 targets configured).
+[925 / 958] 1 / 11 tests; Compiling shell_wrapper/shell_types.cc; 1s processwrapper-sandbox ... (2 actions running)
+[927 / 958] 1 / 11 tests; Compiling shell_wrapper/shell_types.cc; 2s processwrapper-sandbox ... (2 actions running)
+[929 / 959] 1 / 11 tests; Compiling shell_wrapper/shell_types.cc; 3s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling shell_wrapper/shell_types.cc:
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:218:9: warning: 'LOG' macro redefined [-Wmacro-redefined]
+  218 | #define LOG(severity) ABSL_LOG_INTERNAL_LOG_IMPL(_##severity)
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:476:9: note: previous definition is here
+  476 | #define LOG(severity) COMPACT_GOOGLE_LOG_##severity.stream()
+      |         ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:224:9: warning: 'PLOG' macro redefined [-Wmacro-redefined]
+  224 | #define PLOG(severity) ABSL_LOG_INTERNAL_PLOG_IMPL(_##severity)
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:881:9: note: previous definition is here
+  881 | #define PLOG(severity) GOOGLE_PLOG(severity, 0).stream()
+      |         ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:231:9: warning: 'DLOG' macro redefined [-Wmacro-redefined]
+  231 | #define DLOG(severity) ABSL_LOG_INTERNAL_DLOG_IMPL(_##severity)
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1088:11: note: previous definition is here
+ 1088 | #  define DLOG(severity)  \
+      |           ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:250:9: warning: 'VLOG' macro redefined [-Wmacro-redefined]
+  250 | #define VLOG(verbose_level) ABSL_LOG_INTERNAL_VLOG_IMPL(verbose_level)
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1182:9: note: previous definition is here
+ 1182 | #define VLOG(verboselevel) LOG_IF(INFO, VLOG_IS_ON(verboselevel))
+      |         ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:254:9: warning: 'DVLOG' macro redefined [-Wmacro-redefined]
+  254 | #define DVLOG(verbose_level) ABSL_LOG_INTERNAL_DVLOG_IMPL(verbose_level)
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1093:11: note: previous definition is here
+ 1093 | #  define DVLOG(verboselevel)               \
+      |           ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:264:9: warning: 'LOG_IF' macro redefined [-Wmacro-redefined]
+  264 | #define LOG_IF(severity, condition) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:581:9: note: previous definition is here
+  581 | #define LOG_IF(severity, condition) \
+      |         ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:266:9: warning: 'PLOG_IF' macro redefined [-Wmacro-redefined]
+  266 | #define PLOG_IF(severity, condition) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:887:9: note: previous definition is here
+  887 | #define PLOG_IF(severity, condition) \
+      |         ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:268:9: warning: 'DLOG_IF' macro redefined [-Wmacro-redefined]
+  268 | #define DLOG_IF(severity, condition) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1099:11: note: previous definition is here
+ 1099 | #  define DLOG_IF(severity, condition) \
+      |           ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:315:9: warning: 'LOG_EVERY_N' macro redefined [-Wmacro-redefined]
+  315 | #define LOG_EVERY_N(severity, n) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1011:9: note: previous definition is here
+ 1011 | #define LOG_EVERY_N(severity, n) \
+      |         ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:317:9: warning: 'LOG_FIRST_N' macro redefined [-Wmacro-redefined]
+  317 | #define LOG_FIRST_N(severity, n) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1023:9: note: previous definition is here
+ 1023 | #define LOG_FIRST_N(severity, n) \
+      |         ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:324:9: warning: 'PLOG_EVERY_N' macro redefined [-Wmacro-redefined]
+  324 | #define PLOG_EVERY_N(severity, n) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1020:9: note: previous definition is here
+ 1020 | #define PLOG_EVERY_N(severity, n) \
+      |         ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:333:9: warning: 'DLOG_EVERY_N' macro redefined [-Wmacro-redefined]
+  333 | #define DLOG_EVERY_N(severity, n) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1105:11: note: previous definition is here
+ 1105 | #  define DLOG_EVERY_N(severity, n) \
+      |           ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:335:9: warning: 'DLOG_FIRST_N' macro redefined [-Wmacro-redefined]
+  335 | #define DLOG_FIRST_N(severity, n) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1116:11: note: previous definition is here
+ 1116 | #  define DLOG_FIRST_N(severity, n) \
+      |           ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:342:9: warning: 'VLOG_EVERY_N' macro redefined [-Wmacro-redefined]
+  342 | #define VLOG_EVERY_N(severity, n) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1187:9: note: previous definition is here
+ 1187 | #define VLOG_EVERY_N(verboselevel, n) \
+      |         ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:351:9: warning: 'LOG_IF_EVERY_N' macro redefined [-Wmacro-redefined]
+  351 | #define LOG_IF_EVERY_N(severity, condition, n) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1026:9: note: previous definition is here
+ 1026 | #define LOG_IF_EVERY_N(severity, condition, n)            \
+      |         ^
+In file included from shell_wrapper/shell_types.cc:24:
+external/abseil-cpp+/absl/log/log.h:369:9: warning: 'DLOG_IF_EVERY_N' macro redefined [-Wmacro-redefined]
+  369 | #define DLOG_IF_EVERY_N(severity, condition, n) \
+      |         ^
+bazel-out/k8-opt/bin/external/glog+/_virtual_includes/glog/glog/logging.h:1110:11: note: previous definition is here
+ 1110 | #  define DLOG_IF_EVERY_N(severity, condition, n) \
+      |           ^
+16 warnings generated.
+[930 / 959] 1 / 11 tests; Compiling Rust bin zk_rlwe_relation_test (1 file); 1s processwrapper-sandbox ... (2 actions, 1 running)
+[943 / 961] 1 / 11 tests; Compiling Rust bin rlwe_relation_serialization_test (1 file); 1s processwrapper-sandbox ... (2 actions running)
+[945 / 962] 1 / 11 tests; Compiling Rust rlib server_accumulator_rust (1 file); 2s processwrapper-sandbox ... (2 actions, 1 running)
+[947 / 962] 1 / 11 tests; Compiling Rust bin e2e_shell (1 file); 1s processwrapper-sandbox ... (2 actions running)
+[953 / 963] 1 / 11 tests; Compiling Rust bin e2e_shell (1 file); 2s processwrapper-sandbox ... (2 actions running)
+[954 / 964] 1 / 11 tests; Compiling Rust bin default_verifier_test (1 file); 1s processwrapper-sandbox ... (2 actions running)
+[955 / 965] 1 / 11 tests; Compiling Rust bin shell_vahe_test (1 file); 1s processwrapper-sandbox ... (2 actions running)
+[956 / 966] 1 / 11 tests; Compiling Rust bin shell_ahe_test (1 file); 1s processwrapper-sandbox ... (2 actions running)
+[962 / 967] 6 / 11 tests; Testing //willow/api:server_accumulator_test; 0s processwrapper-sandbox ... (2 actions running)
+[962 / 967] 6 / 11 tests; Testing //willow/api:server_accumulator_test; 7s processwrapper-sandbox ... (2 actions running)
+[963 / 967] 7 / 11 tests; Testing //willow/api:server_accumulator_test; 9s processwrapper-sandbox ... (2 actions running)
+[964 / 967] 8 / 11 tests; Testing //willow/api:server_accumulator_test; 10s processwrapper-sandbox ... (2 actions running)
+[964 / 967] 8 / 11 tests; Testing //willow/api:server_accumulator_test; 13s processwrapper-sandbox ... (2 actions running)
+[965 / 967] 9 / 11 tests; Testing //willow/api:server_accumulator_test; 14s processwrapper-sandbox ... (2 actions running)
+[965 / 967] 9 / 11 tests; Testing //willow/api:server_accumulator_test; 15s processwrapper-sandbox ... (2 actions running)
+INFO: Found 1 target and 11 test targets...
+INFO: Elapsed time: 31.242s, Critical Path: 22.46s
+INFO: 41 processes: 420 action cache hit, 6 internal, 35 processwrapper-sandbox.
+INFO: Build completed successfully, 41 total actions
+//shell_wrapper:shell_types_test                                         PASSED in 0.1s
+//willow/api:server_accumulator_test                                     PASSED in 16.5s
+//willow/crypto:linear_ip_serialization_test                             PASSED in 0.0s
+//willow/crypto:rlwe_relation_serialization_test                         PASSED in 0.1s
+//willow/crypto:shell_ahe_test                                           PASSED in 2.4s
+//willow/crypto:shell_parameters_generation_test                         PASSED in 0.0s
+//willow/crypto:shell_vahe_test                                          PASSED in 4.0s
+//willow/crypto:zk_linear_innerproduct_test                              PASSED in 0.2s
+//willow/crypto:zk_rlwe_relation_test                                    PASSED in 0.3s
+//willow/protocol:default_verifier_test                                  PASSED in 1.4s
+//willow/tests:e2e_shell                                                 PASSED in 7.7s
+
+Executed 11 out of 11 tests: 11 tests pass.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.

@@ -1,0 +1,20 @@
+["/mnt/willow-build/bin/bazel", "--output_user_root=/mnt/willow-build/bazel", "--host_jvm_args=-Xmx1024m", "test", "-c", "opt", "--jobs=2", "--local_resources=memory=2048", "--repository_cache=/mnt/willow-build/repository-cache", "--distdir=/mnt/willow-build/downloads", "--test_output=errors", "--nocache_test_results", "//willow/crypto:linear_ip_serialization_test", "//willow/benches:run_shell_benchmark"]
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 2 targets (0 packages loaded, 0 targets configured)
+Analyzing: 2 targets (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 73 targets configured).
+[656 / 663] Compiling Rust bin linear_ip_serialization_test (1 file); 1s processwrapper-sandbox ... (2 actions running)
+[660 / 664] 1 / 1 tests; Compiling Rust rlib shell_vahe (1 file); 0s processwrapper-sandbox
+[662 / 664] 1 / 1 tests; Compiling Rust rlib shell_benchmarks (1 file); 0s processwrapper-sandbox
+[663 / 664] 1 / 1 tests; [Prepa] Compiling Rust bin run_shell_benchmark (1 file)
+INFO: Found 1 target and 1 test target...
+INFO: Elapsed time: 6.415s, Critical Path: 4.86s
+INFO: 10 processes: 111 action cache hit, 10 processwrapper-sandbox.
+INFO: Build completed successfully, 10 total actions
+//willow/crypto:linear_ip_serialization_test                             PASSED in 0.0s
+
+Executed 1 out of 1 test: 1 test passes.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.

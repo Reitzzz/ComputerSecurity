@@ -1,0 +1,395 @@
+["/mnt/willow-build/bin/bazel", "--output_user_root=/mnt/willow-build/bazel", "--host_jvm_args=-Xmx1024m", "test", "-c", "opt", "--jobs=2", "--local_resources=memory=2048", "--repository_cache=/mnt/willow-build/repository-cache", "--distdir=/mnt/willow-build/downloads", "--test_output=all", "--nocache_test_results", "//shell_wrapper:shell_types_test", "//willow/crypto:shell_ahe_test", "//willow/crypto:zk_linear_innerproduct_test", "//willow/crypto:zk_rlwe_relation_test", "//willow/crypto:linear_ip_serialization_test", "//willow/crypto:rlwe_relation_serialization_test", "//willow/crypto:shell_parameters_generation_test", "//willow/crypto:shell_vahe_test", "//willow/protocol:default_verifier_test", "//willow/api:server_accumulator_test", "//willow/tests:e2e_shell", "//willow/api:aggregation_config_test", "//willow/api:client_test_cc", "//willow/api:coordinator_rust_test", "//willow/api:coordinator_test", "//willow/api:api_e2e_test"]
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 17 targets (0 packages loaded, 0 targets configured)
+Analyzing: 17 targets (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed 17 targets (0 packages loaded, 2146 targets configured).
+[3,795 / 4,077] Compiling Rust rlib shell_benchmarks (1 file); 1s processwrapper-sandbox ... (2 actions running)
+[3,809 / 4,086] Compiling Rust rlib shell_benchmarks (1 file); 2s processwrapper-sandbox ... (2 actions running)
+[4,235 / 4,417] Compiling Rust rlib shell_benchmarks (1 file); 3s processwrapper-sandbox ... (2 actions, 1 running)
+INFO: From Testing //willow/crypto:shell_parameters_generation_test:
+==================== Test output for //willow/crypto:shell_parameters_generation_test:
+
+running 6 tests
+test test::test_generate_packing_config ... ok
+test test::test_generate_packing_config_invalid_aggregation_config ... ok
+test test::test_generate_packing_config_invalid_input_length_or_bound ... ok
+test test::test_generate_packing_config_invalid_plaintext_bits ... ok
+test test::test_generate_packing_config_plaintext_bits_too_small ... ok
+test test::test_packing_base_exceeds_large_aggregate_bound ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+================================================================================
+INFO: From Testing //willow/crypto:zk_linear_innerproduct_test:
+==================== Test output for //willow/crypto:zk_linear_innerproduct_test:
+
+running 5 tests
+test tests::batch_borrows_responses_and_isolates_invalid_relations ... ok
+test tests::partial_commitment_matches_msm_for_short_and_full_width_scalars ... ok
+test tests::test_invalid_linear_zk_inner_product_proof ... ok
+test tests::test_valid_linear_zk_inner_product_proof ... ok
+test tests::batch_isolation_handles_sparse_dense_and_distributed_failures ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+================================================================================
+INFO: From Testing //willow/crypto:linear_ip_serialization_test:
+==================== Test output for //willow/crypto:linear_ip_serialization_test:
+
+running 2 tests
+test tests::rejects_mixed_unknown_truncated_and_noncanonical_vectors ... ok
+test tests::test_proof_proto_roundtrip ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+================================================================================
+INFO: From Testing //willow/api:aggregation_config_test:
+==================== Test output for //willow/api:aggregation_config_test:
+
+running 1 test
+test tests::convert_to_and_from_proto ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+================================================================================
+[4,248 / 4,419] 4 / 16 tests; Compiling willow/testing_utils/testing_utils.cc; 0s processwrapper-sandbox ... (2 actions, 1 running)
+[4,369 / 4,434] 4 / 16 tests; Compiling willow/testing_utils/testing_utils.cc; 1s processwrapper-sandbox ... (2 actions, 1 running)
+[4,370 / 4,434] 4 / 16 tests; Compiling willow/testing_utils/testing_utils.cc; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[4,372 / 4,434] 4 / 16 tests; Compiling Rust bin coordinator_rust_test (1 file); 1s processwrapper-sandbox ... (2 actions, 1 running)
+[4,410 / 4,436] 4 / 16 tests; Compiling willow/api/client_test.cc; 1s processwrapper-sandbox ... (2 actions running)
+[4,411 / 4,436] 4 / 16 tests; Compiling willow/api/client_test.cc; 2s processwrapper-sandbox ... (2 actions, 1 running)
+[4,413 / 4,436] 4 / 16 tests; Compiling willow/api/client_test.cc; 4s processwrapper-sandbox ... (2 actions running)
+INFO: From Compiling willow/api/client_test.cc:
+willow/api/client_test.cc:53:43: warning: 'CodecFactory' is deprecated: Use Codec class static methods instead [-Wdeprecated-declarations]
+   53 |                               CodecFactory::CreateExplicitCodec(input_spec));
+      |                                           ^
+./willow/input_encoding/codec_factory.h:30:9: note: 'CodecFactory' has been explicitly marked deprecated here
+   30 | class [[deprecated("Use Codec class static methods instead")]] CodecFactory {
+      |         ^
+1 warning generated.
+[4,414 / 4,436] 4 / 16 tests; Compiling willow/api/coordinator_test.cc; 3s processwrapper-sandbox ... (2 actions, 1 running)
+[4,415 / 4,437] 4 / 16 tests; Compiling willow/api/coordinator_test.cc; 5s processwrapper-sandbox ... (2 actions running)
+[4,427 / 4,440] 4 / 16 tests; Compiling willow/api/api_e2e_test.cc; 0s processwrapper-sandbox ... (2 actions running)
+[4,427 / 4,440] 4 / 16 tests; Compiling willow/api/api_e2e_test.cc; 1s processwrapper-sandbox ... (2 actions running)
+INFO: From Testing //willow/protocol:default_verifier_test:
+==================== Test output for //willow/protocol:default_verifier_test:
+
+running 7 tests
+test tests::create_partial_decryption_request_fails_if_no_contributions ... ok
+test tests::merge_empty_states_returns_empty_state ... ok
+test tests::merge_states_fails_if_state_is_invalid ... ok
+test tests::merge_with_empty_state_preserves_nonce_bounds ... ok
+test tests::verifier_state_serialization_roundtrip ... ok
+test tests::verify_and_include_fails_if_nonce_already_processed ... ok
+test tests::verify_and_include_fails_if_state_is_invalid ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.20s
+
+================================================================================
+[4,428 / 4,440] 5 / 16 tests; Compiling willow/api/api_e2e_test.cc; 3s processwrapper-sandbox ... (2 actions running)
+[4,428 / 4,440] 5 / 16 tests; Compiling willow/api/api_e2e_test.cc; 5s processwrapper-sandbox ... (2 actions running)
+INFO: From Testing //willow/crypto:shell_vahe_test:
+==================== Test output for //willow/crypto:shell_vahe_test:
+
+running 16 tests
+test test::test_batch_verification_preserves_multiple_relation_transcripts ... ok
+test test::test_empty_plaintext_verifies_individually_and_in_batch ... ok
+test test::test_verifiable_encrypt ... ok
+test test::test_verifiable_encrypt_long_plaintext ... ok
+test test::test_verifiable_encrypt_with_bad_length_proof ... ok
+test test::test_verifiable_encrypt_with_bad_nonce ... ok
+test test::test_verifiable_encrypt_with_bad_proof ... ok
+test test::test_verifiable_encrypt_with_serialization ... ok
+test test::test_verifiable_key_gen ... ok
+test test::test_verifiable_key_gen_with_bad_proof ... ok
+test test::test_verifiable_key_gen_with_serialization ... ok
+test test::test_verifiable_partial_dec ... ok
+test test::test_verifiable_partial_dec_long_plaintext ... ok
+test test::test_verifiable_partial_dec_with_bad_length_proof ... ok
+test test::test_verifiable_partial_dec_with_bad_proof ... ok
+test test::test_verifiable_partial_dec_with_serialization ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.75s
+
+================================================================================
+INFO: From Testing //willow/crypto:rlwe_relation_serialization_test:
+==================== Test output for //willow/crypto:rlwe_relation_serialization_test:
+
+running 3 tests
+test tests::packed_responses_cover_signs_width_boundaries_and_full_scalar_domain ... ok
+test tests::packed_responses_reject_invalid_lengths_and_noncanonical_values ... ok
+test tests::test_proof_proto_roundtrip ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+================================================================================
+[4,430 / 4,440] 7 / 16 tests; Compiling willow/api/api_e2e_test.cc; 6s processwrapper-sandbox ... (2 actions running)
+[4,430 / 4,440] 7 / 16 tests; Compiling willow/api/api_e2e_test.cc; 7s processwrapper-sandbox ... (2 actions running)
+INFO: From Testing //willow/crypto:shell_ahe_test:
+==================== Test output for //willow/crypto:shell_ahe_test:
+
+running 6 tests
+test test::test_encrypt_decrypt_serialized ... ok
+test test::test_encrypt_decrypt_one ... ok
+test test::test_errors ... ok
+test test::test_export_ciphertext_has_right_order ... ok
+test test::test_manual_encryption ... ok
+test test::test_encrypt_decrypt_sum ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.30s
+
+================================================================================
+INFO: From Testing //willow/crypto:zk_rlwe_relation_test:
+==================== Test output for //willow/crypto:zk_rlwe_relation_test:
+
+running 22 tests
+test tests::test_calculate_samples_required ... ok
+test tests::test_check_statement_can_be_handled_checks_for_max_rhos ... ok
+test tests::test_check_statement_can_be_handled_checks_for_overflow ... ok
+test tests::test_check_statement_can_be_handled_with_valid_statement ... ok
+test tests::test_check_statement_can_be_handled_verifies_n ... ok
+test tests::test_generate_range_product ... ok
+test tests::test_i128_vec_from_u128_vec ... ok
+test tests::test_multiply_and_divide_large ... ok
+test tests::test_multiply_and_divide_signed ... ok
+test tests::test_multiply_and_divide_small ... ok
+test tests::test_range_product_public_bits_match_signed_dot_products ... ok
+test tests::test_try_matrices_and_compute_z_mismatched_lengths ... ok
+test tests::test_try_matrices_and_compute_z_sample_rejected ... ok
+test tests::test_try_matrices_and_compute_z_valid ... ok
+test tests::test_unpack_rns_polynomial ... ok
+test tests::test_valid_flipped_rlwe_relation_proof ... ok
+test tests::test_valid_rlwe_relation_proof ... ok
+test tests::test_verifer_checks_z_bounds ... ok
+test tests::test_flatten_challenge_matrix_preserves_columns_and_transcript ... ok
+test tests::test_verifer_tests_z ... ok
+test tests::test_verifer_tests_commitments ... ok
+test tests::test_verifier_rejects_invalid_lip_proof ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+================================================================================
+INFO: From Testing //willow/api:coordinator_rust_test:
+==================== Test output for //willow/api:coordinator_rust_test:
+
+running 1 test
+test tests::restore_from_serialized_state_fails_with_mismatched_config ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+================================================================================
+INFO: From Testing //shell_wrapper:shell_types_test:
+==================== Test output for //shell_wrapper:shell_types_test:
+Running main() from gmock_main.cc
+[==========] Running 7 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 5 tests from ShellTypesTest
+[ RUN      ] ShellTypesTest.AddErrors
+[       OK ] ShellTypesTest.AddErrors (1 ms)
+[ RUN      ] ShellTypesTest.WriteSmallRnsPolynomialToBufferKahe
+[       OK ] ShellTypesTest.WriteSmallRnsPolynomialToBufferKahe (2 ms)
+[ RUN      ] ShellTypesTest.ReadWriteSmallRnsPolynomialToBufferKahe
+[       OK ] ShellTypesTest.ReadWriteSmallRnsPolynomialToBufferKahe (1 ms)
+[ RUN      ] ShellTypesTest.ReadWriteErrors
+[       OK ] ShellTypesTest.ReadWriteErrors (2 ms)
+[ RUN      ] ShellTypesTest.ExportMatchesReferenceCrtAndPreservesCoefficientForm
+[       OK ] ShellTypesTest.ExportMatchesReferenceCrtAndPreservesCoefficientForm (25 ms)
+[----------] 5 tests from ShellTypesTest (33 ms total)
+
+[----------] 2 tests from AheTest
+[ RUN      ] AheTest.TestWriteRnsPolynomialToBuffer128
+[       OK ] AheTest.TestWriteRnsPolynomialToBuffer128 (2 ms)
+[ RUN      ] AheTest.WriteRnsPolynomialToBuffer128FailsWhenBufferLenIsWrong
+[       OK ] AheTest.WriteRnsPolynomialToBuffer128FailsWhenBufferLenIsWrong (1 ms)
+[----------] 2 tests from AheTest (3 ms total)
+
+[----------] Global test environment tear-down
+[==========] 7 tests from 2 test suites ran. (37 ms total)
+[  PASSED  ] 7 tests.
+================================================================================
+[4,434 / 4,440] 11 / 16 tests; Compiling willow/api/api_e2e_test.cc; 9s processwrapper-sandbox ... (2 actions running)
+INFO: From Testing //willow/api:client_test_cc:
+==================== Test output for //willow/api:client_test_cc:
+Running main() from gmock_main.cc
+[==========] Running 6 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 6 tests from WillowShellClientTest
+[ RUN      ] WillowShellClientTest.InitializeAndGenerateContribution
+[       OK ] WillowShellClientTest.InitializeAndGenerateContribution (416 ms)
+[ RUN      ] WillowShellClientTest.EmptyEncodedData
+[       OK ] WillowShellClientTest.EmptyEncodedData (278 ms)
+[ RUN      ] WillowShellClientTest.InvalidAggregationConfig
+[       OK ] WillowShellClientTest.InvalidAggregationConfig (360 ms)
+[ RUN      ] WillowShellClientTest.CreateAggregationConfigSuccess
+[       OK ] WillowShellClientTest.CreateAggregationConfigSuccess (0 ms)
+[ RUN      ] WillowShellClientTest.CreateAggregationConfigDefaultBound
+[       OK ] WillowShellClientTest.CreateAggregationConfigDefaultBound (0 ms)
+[ RUN      ] WillowShellClientTest.CreateAggregationConfigFailsOnEmptyDomain
+[       OK ] WillowShellClientTest.CreateAggregationConfigFailsOnEmptyDomain (0 ms)
+[----------] 6 tests from WillowShellClientTest (1056 ms total)
+
+[----------] Global test environment tear-down
+[==========] 6 tests from 1 test suite ran. (1056 ms total)
+[  PASSED  ] 6 tests.
+================================================================================
+INFO: From Compiling willow/api/api_e2e_test.cc:
+willow/api/api_e2e_test.cc:60:43: warning: 'CodecFactory' is deprecated: Use Codec class static methods instead [-Wdeprecated-declarations]
+   60 |                               CodecFactory::CreateExplicitCodec(input_spec));
+      |                                           ^
+./willow/input_encoding/codec_factory.h:30:9: note: 'CodecFactory' has been explicitly marked deprecated here
+   30 | class [[deprecated("Use Codec class static methods instead")]] CodecFactory {
+      |         ^
+1 warning generated.
+[4,437 / 4,441] 12 / 16 tests; Testing //willow/api:coordinator_test; 0s processwrapper-sandbox ... (2 actions running)
+INFO: From Testing //willow/api:coordinator_test:
+==================== Test output for //willow/api:coordinator_test:
+Running main() from gmock_main.cc
+[==========] Running 8 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 8 tests from CoordinatorTest
+[ RUN      ] CoordinatorTest.CreateSucceedsWithValidConfig
+[       OK ] CoordinatorTest.CreateSucceedsWithValidConfig (111 ms)
+[ RUN      ] CoordinatorTest.HandleSetupSubmissionsSucceedsAndTransitionsState
+[       OK ] CoordinatorTest.HandleSetupSubmissionsSucceedsAndTransitionsState (109 ms)
+[ RUN      ] CoordinatorTest.SerializeAndReinstantiatePreservesState
+[       OK ] CoordinatorTest.SerializeAndReinstantiatePreservesState (545 ms)
+[ RUN      ] CoordinatorTest.CreateFromSerializedStateFailsWithInvalidBytes
+[       OK ] CoordinatorTest.CreateFromSerializedStateFailsWithInvalidBytes (0 ms)
+[ RUN      ] CoordinatorTest.CreateFromSerializedStateFailsWithoutAggregationConfig
+[       OK ] CoordinatorTest.CreateFromSerializedStateFailsWithoutAggregationConfig (0 ms)
+[ RUN      ] CoordinatorTest.CreateFromSerializedStateFailsWithUnspecifiedStatus
+[       OK ] CoordinatorTest.CreateFromSerializedStateFailsWithUnspecifiedStatus (101 ms)
+[ RUN      ] CoordinatorTest.PrepareDecryptionRequestFailsWhenNotInCorrectState
+[       OK ] CoordinatorTest.PrepareDecryptionRequestFailsWhenNotInCorrectState (107 ms)
+[ RUN      ] CoordinatorTest.AggregateAndFinalizeFailsWhenNotInCorrectState
+[       OK ] CoordinatorTest.AggregateAndFinalizeFailsWhenNotInCorrectState (119 ms)
+[----------] 8 tests from CoordinatorTest (1096 ms total)
+
+[----------] Global test environment tear-down
+[==========] 8 tests from 1 test suite ran. (1096 ms total)
+[  PASSED  ] 8 tests.
+================================================================================
+[4,438 / 4,441] 13 / 16 tests; Testing //willow/api:server_accumulator_test; 1s processwrapper-sandbox ... (2 actions running)
+[4,438 / 4,441] 13 / 16 tests; Testing //willow/api:server_accumulator_test; 8s processwrapper-sandbox ... (2 actions running)
+INFO: From Testing //willow/tests:e2e_shell:
+==================== Test output for //willow/tests:e2e_shell:
+
+running 6 tests
+test encrypt_decrypt_multiple_clients ... ok
+test encrypt_decrypt_many_clients_decryptors ... ok
+test encrypt_decrypt_multiple_clients_including_invalid_proofs ... ok
+test encrypt_decrypt_one ... ok
+test encrypt_decrypt_one_serialized ... ok
+test encrypt_decrypt_no_dropout ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.30s
+
+================================================================================
+[4,439 / 4,441] 14 / 16 tests; Testing //willow/api:server_accumulator_test; 9s processwrapper-sandbox ... (2 actions running)
+[4,439 / 4,441] 15 / 16 tests; Testing //willow/api:server_accumulator_test; 10s processwrapper-sandbox ... (2 actions running)
+INFO: From Testing //willow/api:api_e2e_test:
+==================== Test output for //willow/api:api_e2e_test:
+Running main() from gmock_main.cc
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from WillowV1ApiE2ETest
+[ RUN      ] WillowV1ApiE2ETest.MultiDecryptorCoordinatorFullPipelineWithCodec
+[       OK ] WillowV1ApiE2ETest.MultiDecryptorCoordinatorFullPipelineWithCodec (2401 ms)
+[----------] 1 test from WillowV1ApiE2ETest (2401 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (2402 ms total)
+[  PASSED  ] 1 test.
+================================================================================
+[4,440 / 4,441] 15 / 16 tests; Testing //willow/api:server_accumulator_test; 12s processwrapper-sandbox
+[4,440 / 4,441] 16 / 16 tests; Testing //willow/api:server_accumulator_test; 14s processwrapper-sandbox
+INFO: From Testing //willow/api:server_accumulator_test:
+==================== Test output for //willow/api:server_accumulator_test:
+Running main() from gmock_main.cc
+[==========] Running 21 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 5 tests from BasicServerAccumulatorTest
+[ RUN      ] BasicServerAccumulatorTest.CreateSucceedsWithValidConfig
+[       OK ] BasicServerAccumulatorTest.CreateSucceedsWithValidConfig (115 ms)
+[ RUN      ] BasicServerAccumulatorTest.ToSerializedStateHasCorrectConfig
+[       OK ] BasicServerAccumulatorTest.ToSerializedStateHasCorrectConfig (105 ms)
+[ RUN      ] BasicServerAccumulatorTest.CreateFromSerializedStateRoundTrip
+[       OK ] BasicServerAccumulatorTest.CreateFromSerializedStateRoundTrip (219 ms)
+[ RUN      ] BasicServerAccumulatorTest.MergeSucceedsWithEmptyAccumulators
+[       OK ] BasicServerAccumulatorTest.MergeSucceedsWithEmptyAccumulators (271 ms)
+[ RUN      ] BasicServerAccumulatorTest.ProcessClientMessagesWithEmptyList
+[       OK ] BasicServerAccumulatorTest.ProcessClientMessagesWithEmptyList (193 ms)
+[----------] 5 tests from BasicServerAccumulatorTest (905 ms total)
+
+[----------] 16 tests from ServerAccumulatorTest
+[ RUN      ] ServerAccumulatorTest.ProcessSingleMessageSucceeds
+[       OK ] ServerAccumulatorTest.ProcessSingleMessageSucceeds (866 ms)
+[ RUN      ] ServerAccumulatorTest.ProcessMessageOutOfRangeFails
+[       OK ] ServerAccumulatorTest.ProcessMessageOutOfRangeFails (731 ms)
+[ RUN      ] ServerAccumulatorTest.ProcessRangeTwiceFails
+[       OK ] ServerAccumulatorTest.ProcessRangeTwiceFails (802 ms)
+[ RUN      ] ServerAccumulatorTest.ProcessMultipleMessagesSucceeds
+[       OK ] ServerAccumulatorTest.ProcessMultipleMessagesSucceeds (1181 ms)
+[ RUN      ] ServerAccumulatorTest.ProcessClientMessagesIgnoresInvalidMessage
+Failed to verify client message
+[       OK ] ServerAccumulatorTest.ProcessClientMessagesIgnoresInvalidMessage (868 ms)
+[ RUN      ] ServerAccumulatorTest.MalformedProofDoesNotDiscardValidNeighbors
+Failed to decode client message: INVALID_ARGUMENT:./willow/crypto/linear_ip_serialization.rs:75: Linear proof scalar has incorrect length
+Failed to decode client message: INVALID_ARGUMENT:./willow/crypto/linear_ip_serialization.rs:69: Unsupported or mixed linear proof encoding
+Failed to verify client message
+Failed to decode client message: INVALID_ARGUMENT:./willow/crypto/rlwe_relation_serialization.rs:164: Packed range response count must be 128
+Failed to decode client message: INVALID_ARGUMENT:./willow/crypto/rlwe_relation_serialization.rs:116: Mixed range and linear proof versions
+Failed to decode client message: INVALID_ARGUMENT:./willow/crypto/linear_ip_serialization.rs:69: Unsupported or mixed linear proof encoding
+[       OK ] ServerAccumulatorTest.MalformedProofDoesNotDiscardValidNeighbors (2238 ms)
+[ RUN      ] ServerAccumulatorTest.ProcessClientMessagesMergesAdjacentRanges
+[       OK ] ServerAccumulatorTest.ProcessClientMessagesMergesAdjacentRanges (812 ms)
+[ RUN      ] ServerAccumulatorTest.MergeSucceedsWithNonEmptyAccumulators
+[       OK ] ServerAccumulatorTest.MergeSucceedsWithNonEmptyAccumulators (872 ms)
+[ RUN      ] ServerAccumulatorTest.MergeSucceedsAndMergesAdjacentRanges
+[       OK ] ServerAccumulatorTest.MergeSucceedsAndMergesAdjacentRanges (908 ms)
+[ RUN      ] ServerAccumulatorTest.MergeFailsWithOverlappingRanges
+[       OK ] ServerAccumulatorTest.MergeFailsWithOverlappingRanges (898 ms)
+[ RUN      ] ServerAccumulatorTest.MergeFailsWithConfigMismatch
+[       OK ] ServerAccumulatorTest.MergeFailsWithConfigMismatch (373 ms)
+[ RUN      ] ServerAccumulatorTest.ProcessClientMessagesMergesThreeRanges
+[       OK ] ServerAccumulatorTest.ProcessClientMessagesMergesThreeRanges (985 ms)
+[ RUN      ] ServerAccumulatorTest.VerifiesCorrectly
+[       OK ] ServerAccumulatorTest.VerifiesCorrectly (535 ms)
+[ RUN      ] ServerAccumulatorTest.FinalizeSucceeds
+[       OK ] ServerAccumulatorTest.FinalizeSucceeds (556 ms)
+[ RUN      ] ServerAccumulatorTest.FinalizeFailsWithEmptyAccumulator
+[       OK ] ServerAccumulatorTest.FinalizeFailsWithEmptyAccumulator (282 ms)
+[ RUN      ] ServerAccumulatorTest.FinalizesAndDecryptsCorrectly
+[       OK ] ServerAccumulatorTest.FinalizesAndDecryptsCorrectly (717 ms)
+[----------] 16 tests from ServerAccumulatorTest (13631 ms total)
+
+[----------] Global test environment tear-down
+[==========] 21 tests from 2 test suites ran. (14537 ms total)
+[  PASSED  ] 21 tests.
+================================================================================
+INFO: Found 1 target and 16 test targets...
+INFO: Elapsed time: 42.465s, Critical Path: 14.64s
+INFO: 67 processes: 1539 action cache hit, 21 internal, 46 processwrapper-sandbox.
+INFO: Build completed successfully, 67 total actions
+//shell_wrapper:shell_types_test                                         PASSED in 0.1s
+//willow/api:aggregation_config_test                                     PASSED in 0.0s
+//willow/api:api_e2e_test                                                PASSED in 2.5s
+//willow/api:client_test_cc                                              PASSED in 1.1s
+//willow/api:coordinator_rust_test                                       PASSED in 0.3s
+//willow/api:coordinator_test                                            PASSED in 1.1s
+//willow/api:server_accumulator_test                                     PASSED in 14.6s
+//willow/crypto:linear_ip_serialization_test                             PASSED in 0.0s
+//willow/crypto:rlwe_relation_serialization_test                         PASSED in 0.1s
+//willow/crypto:shell_ahe_test                                           PASSED in 2.3s
+//willow/crypto:shell_parameters_generation_test                         PASSED in 0.0s
+//willow/crypto:shell_vahe_test                                          PASSED in 3.8s
+//willow/crypto:zk_linear_innerproduct_test                              PASSED in 0.3s
+//willow/crypto:zk_rlwe_relation_test                                    PASSED in 0.3s
+//willow/protocol:default_verifier_test                                  PASSED in 1.2s
+//willow/tests:e2e_shell                                                 PASSED in 7.3s
+
+Executed 16 out of 16 tests: 16 tests pass.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.

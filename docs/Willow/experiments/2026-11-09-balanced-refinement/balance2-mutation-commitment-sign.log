@@ -1,0 +1,106 @@
+["/mnt/willow-build/bin/bazel", "--output_user_root=/mnt/willow-build/bazel", "--host_jvm_args=-Xmx1024m", "test", "-c", "opt", "--jobs=2", "--local_resources=memory=2048", "--repository_cache=/mnt/willow-build/repository-cache", "--distdir=/mnt/willow-build/downloads", "--test_output=errors", "--nocache_test_results", "//willow/crypto:zk_linear_innerproduct_test"]
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //willow/crypto:zk_linear_innerproduct_test (0 packages loaded, 0 targets configured)
+Analyzing: target //willow/crypto:zk_linear_innerproduct_test (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //willow/crypto:zk_linear_innerproduct_test (0 packages loaded, 0 targets configured).
+[533 / 534] Compiling Rust bin zk_linear_innerproduct_test (1 file); 1s processwrapper-sandbox
+INFO: From Compiling Rust bin zk_linear_innerproduct_test (1 file):
+warning: unused variable: `scalar`
+   --> willow/crypto/zk_linear_ip.rs:151:31
+    |
+151 |                 .map(|(point, scalar)| {
+    |                               ^^^^^^ help: if this is intentional, prefix it with an underscore: `_scalar`
+    |
+    = note: `#[warn(unused_variables)]` on by default
+
+warning: 1 warning emitted
+
+FAIL: //willow/crypto:zk_linear_innerproduct_test (Exit 101) (see /mnt/willow-build/bazel/a7c60d5f95a1d690c3db523dd1ed0e13/execroot/_main/bazel-out/k8-opt/testlogs/willow/crypto/zk_linear_innerproduct_test/test.log)
+INFO: From Testing //willow/crypto:zk_linear_innerproduct_test:
+==================== Test output for //willow/crypto:zk_linear_innerproduct_test:
+
+running 5 tests
+test tests::batch_borrows_responses_and_isolates_invalid_relations ... ok
+test tests::partial_commitment_matches_msm_for_short_and_full_width_scalars ... FAILED
+test tests::test_invalid_linear_zk_inner_product_proof ... ok
+test tests::test_valid_linear_zk_inner_product_proof ... ok
+test tests::batch_isolation_handles_sparse_dense_and_distributed_failures ... ok
+
+failures:
+
+---- tests::partial_commitment_matches_msm_for_short_and_full_width_scalars stdout ----
+
+thread 'tests::partial_commitment_matches_msm_for_short_and_full_width_scalars' panicked at willow/crypto/zk_linear_ip.rs:459:13:
+assertion `left == right` failed
+  left: RistrettoPoint: coset 
+EdwardsPoint{
+	X: FieldElement51([2096201797962510, 568284865623834, 1836289557412880, 1069764394037347, 1442028719368389]),
+	Y: FieldElement51([1973030448824563, 492984230504687, 2075177219942253, 2045222805342645, 611644372966174]),
+	Z: FieldElement51([92311160110023, 1797689726804397, 1550922041399114, 1405148172953233, 801734001026016]),
+	T: FieldElement51([143667530248503, 1981875956632061, 1162448097654988, 373394989223711, 1612240222779093])
+}
+EdwardsPoint{
+	X: FieldElement51([1165828952992852, 233022756435269, 139957392914769, 616352359062614, 395235213731732]),
+	Y: FieldElement51([1596920875950801, 1687061312969862, 1093145937495371, 1554519441214318, 1129410005253041]),
+	Z: FieldElement51([1771722842365651, 516879275226984, 1549747259385773, 1972922965722605, 1964097263564843]),
+	T: FieldElement51([1269948387307487, 399060772313170, 2007034667300670, 287393804043940, 628942856053766])
+}
+EdwardsPoint{
+	X: FieldElement51([1032210058668230, 804572590025300, 461312472115513, 1205841428851278, 167562587225695]),
+	Y: FieldElement51([1225107550018867, 2198979135846747, 144257995047739, 2048715041903373, 932345211203266]),
+	Z: FieldElement51([1771722842365651, 516879275226984, 1549747259385773, 1972922965722605, 1964097263564843]),
+	T: FieldElement51([981851426377742, 1852739041372077, 244765146384577, 1964406009641307, 1622856957631481])
+}
+EdwardsPoint{
+	X: FieldElement51([1085970860692377, 2018777057249978, 2111842420770478, 1635447454622633, 1856564599953515]),
+	Y: FieldElement51([654878937734428, 564738500715385, 1158653876189876, 697280372470929, 1122389808432206]),
+	Z: FieldElement51([1771722842365651, 516879275226984, 1549747259385773, 1972922965722605, 1964097263564843]),
+	T: FieldElement51([1269948387307487, 399060772313170, 2007034667300670, 287393804043940, 628942856053766])
+}
+ right: RistrettoPoint: coset 
+EdwardsPoint{
+	X: FieldElement51([1514527200874586, 1505704988521606, 517490263347883, 331282079684647, 2245967715946983]),
+	Y: FieldElement51([503043918357374, 1181929877996983, 149915461609577, 1018464457801895, 1315181968006541]),
+	Z: FieldElement51([245605201603066, 1716365251661498, 617738456415819, 1104215372179752, 345863177455270]),
+	T: FieldElement51([905224002778535, 918830098596500, 628620343824223, 1526696580869511, 1459837332701681])
+}
+EdwardsPoint{
+	X: FieldElement51([3858685650457, 670285015254787, 1160414069564531, 692845125053685, 161564828689011]),
+	Y: FieldElement51([613135982612523, 1575575684762069, 1779474070128685, 1878317433439970, 1331936033650577]),
+	Z: FieldElement51([116851883328936, 1447006896335067, 1491713085782281, 604291918302131, 729007418794340]),
+	T: FieldElement51([2170260572925420, 1823523572373159, 1628152669848573, 1866321347349702, 798601464773604])
+}
+EdwardsPoint{
+	X: FieldElement51([287874507031702, 474416747324174, 283568537068257, 1240614827103105, 1728712614540788]),
+	Y: FieldElement51([282603818504546, 1143813005453768, 1818867242109894, 949007419531277, 848348223077016]),
+	Z: FieldElement51([116851883328936, 1447006896335067, 1491713085782281, 604291918302131, 729007418794340]),
+	T: FieldElement51([81539240759809, 428276241312088, 623647143836674, 385478466335545, 1453198348911643])
+}
+EdwardsPoint{
+	X: FieldElement51([2247941128034772, 1581514798430460, 1091385744120716, 1558954688631562, 2090234984996236]),
+	Y: FieldElement51([1638663831072706, 676224128923178, 472325743556562, 373482380245277, 919863780034670]),
+	Z: FieldElement51([116851883328936, 1447006896335067, 1491713085782281, 604291918302131, 729007418794340]),
+	T: FieldElement51([2170260572925420, 1823523572373159, 1628152669848573, 1866321347349702, 798601464773604])
+}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::partial_commitment_matches_msm_for_short_and_full_width_scalars
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+================================================================================
+INFO: Found 1 test target...
+Target //willow/crypto:zk_linear_innerproduct_test up-to-date:
+  bazel-bin/willow/crypto/test-3228089276/zk_linear_innerproduct_test
+INFO: Elapsed time: 2.993s, Critical Path: 2.43s
+INFO: 3 processes: 388 action cache hit, 3 processwrapper-sandbox.
+INFO: Build completed, 1 test FAILED, 3 total actions
+//willow/crypto:zk_linear_innerproduct_test                              FAILED in 0.2s
+  /mnt/willow-build/bazel/a7c60d5f95a1d690c3db523dd1ed0e13/execroot/_main/bazel-out/k8-opt/testlogs/willow/crypto/zk_linear_innerproduct_test/test.log
+
+Executed 1 out of 1 test: 1 fails locally.

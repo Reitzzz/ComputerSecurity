@@ -68,6 +68,17 @@ pub trait EncryptVerify: VaheBase {
         ciphertext: &Self::PartialDecCiphertext,
         nonce: &[u8],
     ) -> Status;
+
+    /// Returns one acceptance decision per contribution, preserving input order.
+    fn verify_encrypt_batch(
+        &self,
+        contributions: &[(&Self::EncryptionProof, &Self::PartialDecCiphertext, &[u8])],
+    ) -> Vec<bool> {
+        contributions
+            .iter()
+            .map(|(proof, ciphertext, nonce)| self.verify_encrypt(proof, ciphertext, nonce).is_ok())
+            .collect()
+    }
 }
 
 pub trait VerifiablePartialDec: VaheBase {

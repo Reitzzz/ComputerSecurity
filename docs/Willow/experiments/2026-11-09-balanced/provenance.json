@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-09",
+  "repository_base_commit": "3ebc3efe1a381bdf1dabd98e44682645215c6193",
+  "upstream_commit": "fef1e99f91617268189c56c2373fc2968c2b4d44",
+  "alternative_branch": "codex/willow-compact-alternative",
+  "alternative_commit": "e807d332d6bee491f6cf1cc7f44702b2b7c8ed41",
+  "final_runs": {
+    "balanced-final-paired.jsonl": 90,
+    "balanced-small-final-paired.jsonl": 27
+  },
+  "driver": "最终驱动包含13场景。数据由10场景主运行与3场景补充运行组成，每场景均轮转三种模式并重复三次。补充场景加入后重新记录了源码清单，编译源码与二进制保持一致。",
+  "small_probe_binary": {
+    "original_path": "/mnt/willow-build/bin/balanced-final-experiment",
+    "preserved_path": "/mnt/willow-build/bin/balanced-single-fallback-experiment",
+    "sha256": "d251b08bd098760067e4eef742ba2bfa0fa3b21b34cc1e4f7e93c839096ed97e"
+  },
+  "lock": "实测使用Bazel8.4.2生成的runtime-MODULE.bazel.lock.gz，仓库上游lock格式为26，实测格式为18。根crate集合与原版实测一致。",
+  "new_external_dependency_download_bytes": 0,
+  "prior_build_download_payload_bytes_including_apt_estimate": 425826667,
+  "vm_return_transfer_estimate_mb": [
+    2,
+    3
+  ],
+  "windows_vmdk": {
+    "path": "F:\\WillowBuild\\willow-build.vmdk",
+    "bytes": 4048486400
+  }
+}

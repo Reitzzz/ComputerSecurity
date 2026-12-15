@@ -1,0 +1,13 @@
+{
+  "archive": "C:\\Users\\16088\\AppData\\Local\\Temp\\willow-balance2-evidence.tar.gz",
+  "archive_bytes": 515438,
+  "archive_sha256": "91b3a3dba1288e4e4d2ccfd348af038eb201f5a3aba41bf1869c2980dbbe1f8e",
+  "imported_files": 54,
+  "expanded_bytes": 987008,
+  "destination": "C:\\Users\\16088\\Desktop\\Code\\ComputerSecurity\\docs\\Willow\\experiments\\2026-11-09-balanced-refinement",
+  "known_vm_to_host_payload_bytes": 1024441,
+  "transfer_scope": "Known file payloads including duplicate individual logs and formatted source archive. SSH text output excluded.",
+  "subsequent_vm_to_host_files": {
+    "balance2-stop-check.json": 664
+  }
+}

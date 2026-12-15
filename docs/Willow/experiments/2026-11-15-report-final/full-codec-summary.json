@@ -1,0 +1,134 @@
+[
+  {
+    "scenario": [
+      16,
+      1000,
+      15,
+      "prefix"
+    ],
+    "encoding_ms": {
+      "growth": 32.8191205,
+      "preallocated": 36.812115500000004,
+      "change_pct": 12.166672778449406,
+      "paired_bootstrap_95_pct": [
+        -10.220542970290069,
+        27.441041219284102
+      ]
+    },
+    "verification_ms": {
+      "growth": 826.3285805,
+      "preallocated": 927.327315,
+      "change_pct": 12.222587586028677,
+      "paired_bootstrap_95_pct": [
+        -7.202573892729946,
+        18.198779691069866
+      ]
+    },
+    "total_ms": {
+      "growth": 2323.334189,
+      "preallocated": 2409.9324834999998,
+      "change_pct": 3.7273283761761755,
+      "paired_bootstrap_95_pct": [
+        -7.033858117878955,
+        10.74219512309127
+      ]
+    },
+    "peak_rss_kib": {
+      "growth": 31492.0,
+      "preallocated": 30694.0,
+      "change_pct": -2.5339768830179077,
+      "paired_bootstrap_95_pct": [
+        -6.773444186330845,
+        0.9560474815527797
+      ]
+    }
+  },
+  {
+    "scenario": [
+      64,
+      1000,
+      32,
+      "prefix"
+    ],
+    "encoding_ms": {
+      "growth": 139.3534095,
+      "preallocated": 143.6545305,
+      "change_pct": 3.086484224126562,
+      "paired_bootstrap_95_pct": [
+        -5.553893457513648,
+        13.510754302179784
+      ]
+    },
+    "verification_ms": {
+      "growth": 3246.6945105,
+      "preallocated": 3072.750381,
+      "change_pct": -5.357576111255757,
+      "paired_bootstrap_95_pct": [
+        -28.66307298198183,
+        18.302891145417455
+      ]
+    },
+    "total_ms": {
+      "growth": 8405.52676,
+      "preallocated": 8371.7281755,
+      "change_pct": -0.40209954075501875,
+      "paired_bootstrap_95_pct": [
+        -9.289398819377325,
+        5.614792542392233
+      ]
+    },
+    "peak_rss_kib": {
+      "growth": 85680.0,
+      "preallocated": 85444.0,
+      "change_pct": -0.2754435107376274,
+      "paired_bootstrap_95_pct": [
+        -0.5852725831273609,
+        0.05849458340156932
+      ]
+    }
+  },
+  {
+    "scenario": [
+      64,
+      1000,
+      1,
+      "suffix"
+    ],
+    "encoding_ms": {
+      "growth": 142.33982650000002,
+      "preallocated": 138.01173799999998,
+      "change_pct": -3.040672878718198,
+      "paired_bootstrap_95_pct": [
+        -8.750382651179578,
+        1.2885155767150103
+      ]
+    },
+    "verification_ms": {
+      "growth": 1790.745965,
+      "preallocated": 1907.039875,
+      "change_pct": 6.494160102714508,
+      "paired_bootstrap_95_pct": [
+        -2.5902671446071612,
+        12.675635448008716
+      ]
+    },
+    "total_ms": {
+      "growth": 7115.8144965,
+      "preallocated": 7440.2259445,
+      "change_pct": 4.5590205894148195,
+      "paired_bootstrap_95_pct": [
+        -5.46974523810494,
+        18.91494126460307
+      ]
+    },
+    "peak_rss_kib": {
+      "growth": 85494.0,
+      "preallocated": 85448.0,
+      "change_pct": -0.053804945376279,
+      "paired_bootstrap_95_pct": [
+        -0.24309288953298092,
+        0.2719557368593861
+      ]
+    }
+  }
+]

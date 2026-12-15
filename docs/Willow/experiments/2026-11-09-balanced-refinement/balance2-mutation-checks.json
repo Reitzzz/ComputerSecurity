@@ -1,0 +1,42 @@
+[
+  {
+    "mutation": "crt-reduction",
+    "target": "//shell_wrapper:shell_types_test",
+    "original": "coeff = coeff >= gap ? coeff - gap : coeff + term;",
+    "replacement": "coeff += term;",
+    "exit_code": 3,
+    "original_sha256": "daa4a93f4c0be460b00a023090a17343192d6c96b4390bd090982d04286af9f8",
+    "mutated_sha256": "0bdcf0bb04cc4d829f34613afc58638c7c06843213e152b9922914e05ea8f831",
+    "test_log_sha256": "2422e00ebe9c6e57c38a5a82b1459df1f24cccee9d4200aa9e47ed4e80c82c44"
+  },
+  {
+    "mutation": "commitment-sign",
+    "target": "//willow/crypto:zk_linear_innerproduct_test",
+    "original": "if scalar.as_bytes()[31] == 0x10 { -point } else { *point }",
+    "replacement": "*point",
+    "exit_code": 3,
+    "original_sha256": "b7a820fd633260288eacaff6b65145fd77323f9e48cb6c2706750b134faf4c43",
+    "mutated_sha256": "f1756854540f016d3b5057e912c4de993e2143d05bf0e8e6cb866458c8de1884",
+    "test_log_sha256": "b0460a28049aaf87edac1883e1fc47bced188c174754fedb601da2bf56eae538"
+  },
+  {
+    "mutation": "batch-weight",
+    "target": "//willow/crypto:zk_linear_innerproduct_test",
+    "original": "let mut weight = Scalar::random(&mut rng);\n            while weight == Scalar::ZERO {\n                weight = Scalar::random(&mut rng);\n            }",
+    "replacement": "let weight = Scalar::ONE;",
+    "exit_code": 3,
+    "original_sha256": "b7a820fd633260288eacaff6b65145fd77323f9e48cb6c2706750b134faf4c43",
+    "mutated_sha256": "3aebb3a6307f9ad5c796df35cb02f066a19f68f80c6c53c29e8203fd4cb4c7b3",
+    "test_log_sha256": "1509456810e07f29677b59eb6336ec44849845d51ba1ee6e91a885a68515e6f3"
+  },
+  {
+    "mutation": "failed-half",
+    "target": "//willow/crypto:zk_linear_innerproduct_test",
+    "original": "accepted.extend(self.isolate_failed_batch(right));",
+    "replacement": "accepted.extend(vec![true; right.len()]);",
+    "exit_code": 3,
+    "original_sha256": "b7a820fd633260288eacaff6b65145fd77323f9e48cb6c2706750b134faf4c43",
+    "mutated_sha256": "fd6ca2df3272b06e77dbeb7e59d25089d874a4d5b4dceebf9f77ba69af665bf6",
+    "test_log_sha256": "9dc34ab623938d587353291f10ac60b59a7d454cede44a59c469419c7d4bce2e"
+  }
+]

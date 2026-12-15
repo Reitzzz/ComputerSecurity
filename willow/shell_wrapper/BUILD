@@ -15,7 +15,7 @@
 load("@cxx.rs//tools/bazel:rust_cxx_bridge.bzl", "rust_cxx_bridge")
 load("@rules_cc//cc:cc_library.bzl", "cc_library")
 load("@rules_cc//cc:cc_test.bzl", "cc_test")
-load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_static_library", "rust_test")
 
 package(
     default_applicable_licenses = [
@@ -64,6 +64,7 @@ cc_test(
         ":kahe_cxx",
         ":shell_types_cc",
         ":shell_types_cxx",
+        ":shell_types_test_support",
         ":single_thread_hkdf_cc",
         "@googletest//:gtest_main",
         "@abseil-cpp//absl/algorithm:container",
@@ -72,6 +73,8 @@ cc_test(
         "@abseil-cpp//absl/status",
         "@abseil-cpp//absl/strings:string_view",
         "@abseil-cpp//absl/types:span",
+        "@shell-encryption//shell_encryption:int256",
+        "@shell-encryption//shell_encryption/rns:crt_interpolation",
         "@shell-encryption//shell_encryption/rns:error_distribution",
         "@shell-encryption//shell_encryption/rns:rns_modulus",
         "@shell-encryption//shell_encryption/sampler:discrete_gaussian",
@@ -79,6 +82,16 @@ cc_test(
         "@cxx.rs//:core",
         "//ffi_utils:status_cc",
         "//ffi_utils:status_matchers",
+    ],
+)
+
+rust_static_library(
+    name = "shell_types_test_support",
+    testonly = True,
+    srcs = ["shell_types.rs"],
+    deps = [
+        "@cxx.rs//:cxx",
+        "//ffi_utils:status",
     ],
 )
 
@@ -93,6 +106,7 @@ rust_library(
 
 rust_cxx_bridge(
     name = "shell_types_cxx",
+    linkstatic = False,
     src = "shell_types.rs",
     deps = [
         ":shell_types",
@@ -154,6 +168,7 @@ rust_library(
 
 rust_cxx_bridge(
     name = "shell_serialization_cxx",
+    linkstatic = False,
     src = "shell_serialization.rs",
     deps = [
         ":shell_serialization",
@@ -178,6 +193,7 @@ cc_library(
 # KAHE
 rust_cxx_bridge(
     name = "kahe_cxx",
+    linkstatic = False,
     src = "kahe.rs",
     deps = [
         ":kahe",
@@ -302,6 +318,7 @@ cc_library(
 
 rust_cxx_bridge(
     name = "ahe_cxx",
+    linkstatic = False,
     src = "ahe.rs",
     deps = [
         ":ahe",
@@ -378,6 +395,7 @@ cc_library(
 
 rust_cxx_bridge(
     name = "single_thread_hkdf_cxx",
+    linkstatic = False,
     src = "single_thread_hkdf.rs",
     deps = [
         ":shell_types_cc",

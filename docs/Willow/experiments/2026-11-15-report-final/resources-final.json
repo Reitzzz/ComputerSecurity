@@ -1,0 +1,7 @@
+{
+  "repository_cache_unchanged": true,
+  "repository_cache_payload_bytes": 287279162,
+  "apt_history_unchanged": true,
+  "disk": "Filesystem       1B-blocks       Used   Available Use% Mounted on\n/dev/sdb       33501757440 3469221888 28297773056  11% /mnt/willow-build\n",
+  "memory": "               total        used        free      shared  buff/cache   available\nMem:      4055916544  1257504768   331407360     1540096  2740527104  2798411776\nSwap:     4055887872           0  4055887872\n"
+}

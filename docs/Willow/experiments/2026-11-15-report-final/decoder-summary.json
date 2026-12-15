@@ -1,0 +1,14 @@
+{
+  "growth": {
+    "decode_500_ms": 445.52282749999995,
+    "capacity": 16384,
+    "allocated_bytes": 524288
+  },
+  "preallocated": {
+    "decode_500_ms": 420.8916475,
+    "capacity": 12704,
+    "allocated_bytes": 406528
+  },
+  "change_pct": -5.528601113037235,
+  "saved_bytes": 117760
+}

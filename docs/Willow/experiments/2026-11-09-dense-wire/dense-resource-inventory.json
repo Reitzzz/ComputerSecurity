@@ -1,0 +1,14 @@
+{
+  "filesystem": "Filesystem       1B-blocks       Used   Available Use% Mounted on\n/dev/sdb       33501757440 3269791744 28497203200  11% /mnt/willow-build",
+  "directories_allocated_bytes": {
+    "/mnt/willow-build/bazel": 2786836480,
+    "/mnt/willow-build/bin": 113377280,
+    "/mnt/willow-build/repository-cache": 290103296,
+    "/mnt/willow-build/bazel/a7c60d5f95a1d690c3db523dd1ed0e13/execroot/_main/bazel-out": 538619904
+  },
+  "repository_cache_payload_bytes": 287279162,
+  "repository_cache_unchanged": true,
+  "apt_history_unchanged": true,
+  "new_external_dependency_bytes": 0,
+  "apt_history_sha256": "0d4f004e925a35d272210c0ba2ffc9e4fab5e0d12198313d3c17cd7b2cbacbcd"
+}

@@ -236,25 +236,29 @@ FfiStatus WriteRnsPolynomialToBuffer128(
     return MakeFfiStatus(modulus_hat_invs.status());
   }
 
-  // Interpolate `poly`.
-  absl::StatusOr<std::vector<rlwe::uint256>> interpolated_coeffs =
-      rlwe::CrtInterpolation<secure_aggregation::ModularInt, rlwe::uint256>(
-          poly->ptr->Coeffs(), moduli, *modulus_hats, *modulus_hat_invs);
-  if (!interpolated_coeffs.ok()) {
-    return MakeFfiStatus(interpolated_coeffs.status());
+  const auto& residues = poly->ptr->Coeffs();
+  if (residues.size() != moduli.size()) {
+    return MakeFfiStatus(absl::InvalidArgumentError(absl::StrCat(
+        "`moduli` must contain ", residues.size(), " RNS moduli.")));
   }
-
-  // Safety check that the number of interpolated coefficients doesn't overflow
-  // the buffer. Should always pass as long as CrtInterpolation is correct,
-  // since `buffer_len` is validated above.
-  if (interpolated_coeffs->size() * 2 > buffer_len) {
-    return MakeFfiStatus(absl::InternalError(absl::StrCat(
-        "2 * interpolated_coeffs->size() (=", interpolated_coeffs->size(),
-        ") > buffer_len (=", buffer_len, ")")));
+  rlwe::uint256 modulus{1};
+  for (const auto* prime : moduli) {
+    modulus *= rlwe::uint256(prime->Modulus());
   }
-  // Write coefficients to buffer.
-  for (int i = 0; i < interpolated_coeffs->size(); ++i) {
-    const auto& coeff = (*interpolated_coeffs)[i];
+  // Reduce each residue times its CRT inverse in the prime field first.
+  // Multiplication by Q/q_i then produces a term below Q, eliminating the
+  // wide divisions and the intermediate vector of reconstructed coefficients.
+  for (int i = 0; i < poly->ptr->NumCoeffs(); ++i) {
+    rlwe::uint256 coeff{0};
+    for (int j = 0; j < moduli.size(); ++j) {
+      const auto* params = moduli[j]->ModParams();
+      const auto reduced =
+          residues[j][i].Mul((*modulus_hat_invs)[j], params).ExportInt(params);
+      const rlwe::uint256 term = (*modulus_hats)[j] * rlwe::uint256(reduced);
+      // Both operands are below Q. This form also avoids overflowing their sum.
+      const rlwe::uint256 gap = modulus - term;
+      coeff = coeff >= gap ? coeff - gap : coeff + term;
+    }
     if (rlwe::Uint256High128(coeff) != 0) {
       return MakeFfiStatus(absl::InvalidArgumentError(
           "Coefficient cannot be larger than 128 bits"));

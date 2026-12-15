@@ -1,0 +1,3 @@
+["/mnt/willow-build/bin/dense-wire-experiment", "--handler", "experiment", "--actual-clients", "2", "--input-length", "1000", "--batch-size", "2", "--max-num-clients", "1000"]
+{"proof_format":"linear_dense","actual_clients":2,"max_clients":1000,"length":1000,"batch_size":2,"invalid_clients":0,"accepted":2,"setup_ms":104.848739,"generation_ms":203.015734,"encoding_ms":3.788028,"verification_ms":123.8078,"queue_p95_ms":123.807239,"total_ms":484.710489,"setup_bytes":49168,"client_bytes":1093876,"proof_bytes":409644,"verifier_bytes":917660,"request_bytes":49172,"response_bytes":49172}
+484.710489ms

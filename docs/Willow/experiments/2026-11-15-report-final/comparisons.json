@@ -1,0 +1,3325 @@
+{
+  "records": 324,
+  "scenarios": 18,
+  "repetitions": 6,
+  "binary_sha256": {
+    "upstream": "dad14bc5383cefcf827d4097404b304e29e8caaba1536c3d7cd443d9009cf142",
+    "dense": "0521f1c9894d447f192ee3c58d45084fe7fbde0fe163c8374e9afed2ef995f4e",
+    "current": "0cf0b31d87faa3ba697354bb5117b458aec0ae884b60deac935c313119d4feaa"
+  },
+  "interval_method": "5000 paired resamples, ratio of medians, percentile interval, seed 20261115",
+  "comparisons": [
+    {
+      "clients": 2,
+      "length": 1000,
+      "invalid": 0,
+      "pattern": "prefix",
+      "baseline": "upstream",
+      "setup_ms_change_pct": 0.26087783191546254,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -3.529440199127931,
+        8.3949321869218
+      ],
+      "setup_ms_paired_changes_pct": [
+        12.071099259900686,
+        -3.9828015739839406,
+        4.803918827211251,
+        -5.565799355053491,
+        -2.4473877293563873,
+        1.8254802088679467
+      ],
+      "generation_ms_change_pct": -31.250839361441983,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -38.981596097000136,
+        -24.329082514589594
+      ],
+      "generation_ms_paired_changes_pct": [
+        -33.20543611363925,
+        -32.886445319980496,
+        -22.163397857711942,
+        -41.55409701091185,
+        -28.576211101031134,
+        -30.810753036921458
+      ],
+      "encoding_ms_change_pct": -72.66834997423679,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -76.40805117936245,
+        -68.4197188816132
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -73.46869126058454,
+        -71.38341887043282,
+        -76.40805117936245,
+        -68.14909537200428,
+        -70.81887804449994,
+        -76.50520220097955
+      ],
+      "verification_ms_change_pct": -25.250974516309544,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -29.930725019372428,
+        -17.247926387963798
+      ],
+      "verification_ms_paired_changes_pct": [
+        -20.48781887102774,
+        -23.64068767276818,
+        -16.17855868955722,
+        -33.04149234099092,
+        -26.143219475455183,
+        -17.250020708212087
+      ],
+      "queue_p95_ms_change_pct": -25.251244506503678,
+      "total_ms_change_pct": -20.60494897326294,
+      "total_ms_paired_bootstrap_95_pct": [
+        -26.890159912754974,
+        -17.51614569727693
+      ],
+      "total_ms_paired_changes_pct": [
+        -18.866104567839958,
+        -22.82768801234153,
+        -16.04189504165021,
+        -29.066980547741473,
+        -21.543789284053716,
+        -20.63490347166469
+      ],
+      "peak_rss_kib_change_pct": -2.7166634780945054,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -3.1755141080822558,
+        -1.619901648828459
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -2.186311787072248,
+        -2.3291626564003853,
+        -3.4238714613618937,
+        -1.197836166924271,
+        -2.793189209871816,
+        -2.640137746317195
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": -6.115701911886373,
+      "proof_bytes_change_pct": -8.001401390610685,
+      "verifier_bytes_change_pct": -7.205465378252551,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 2,
+      "length": 1000,
+      "invalid": 0,
+      "pattern": "prefix",
+      "baseline": "dense",
+      "setup_ms_change_pct": 1.0222428803400296,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -1.2233847969611356,
+        2.9052098446156416
+      ],
+      "setup_ms_paired_changes_pct": [
+        4.907951534005073,
+        -0.8949367183250789,
+        -2.8247391197955496,
+        0.7005138940050504,
+        1.838638856439423,
+        1.3409097672612669
+      ],
+      "generation_ms_change_pct": -14.784902396643751,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -24.151489091786814,
+        -7.754008026522296
+      ],
+      "generation_ms_paired_changes_pct": [
+        -15.371039292967248,
+        -23.39016834498372,
+        -9.160665832539472,
+        -24.904620077936023,
+        -6.878961893312208,
+        -8.621076136879713
+      ],
+      "encoding_ms_change_pct": -17.17697932060991,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -32.13701334376252,
+        -3.249956101267093
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -28.120004148581646,
+        -32.13701334376252,
+        -6.044895742626677,
+        -0.33555823768136595,
+        -26.994843368911926,
+        -14.007588917342273
+      ],
+      "verification_ms_change_pct": -7.798691759501475,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -22.859744150019946,
+        3.1566602492124174
+      ],
+      "verification_ms_paired_changes_pct": [
+        -27.00581865542616,
+        -19.484548752152662,
+        3.440055807247977,
+        -11.870881154371315,
+        -6.695383098215235,
+        3.3636369391288
+      ],
+      "queue_p95_ms_change_pct": -7.798878260138187,
+      "total_ms_change_pct": -8.2800158090095,
+      "total_ms_paired_bootstrap_95_pct": [
+        -15.020752895937184,
+        -3.067612618415516
+      ],
+      "total_ms_paired_changes_pct": [
+        -11.439343522160616,
+        -16.01083763039256,
+        -4.284897552188549,
+        -12.523740840585829,
+        -4.117846686993909,
+        -2.666986345583555
+      ],
+      "peak_rss_kib_change_pct": -1.8055421454089005,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -2.801765496066011,
+        -0.4896200548374474
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -2.7410207939508546,
+        -2.3103581055063493,
+        -3.1088082901554404,
+        -0.3118908382066299,
+        -0.4896200548374474,
+        -1.4332752275808658
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 16,
+      "length": 1000,
+      "invalid": 0,
+      "pattern": "prefix",
+      "baseline": "upstream",
+      "setup_ms_change_pct": -0.24160907798370657,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -3.9139293064569536,
+        8.177154422131894
+      ],
+      "setup_ms_paired_changes_pct": [
+        13.868289301172766,
+        -1.2972097261886417,
+        -4.433769810687805,
+        -0.8592294501235553,
+        -3.9139293064569536,
+        3.100054060347235
+      ],
+      "generation_ms_change_pct": -30.16115749866939,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -35.80596514660903,
+        -23.871308794997436
+      ],
+      "generation_ms_paired_changes_pct": [
+        -27.04000836029542,
+        -31.87893340642579,
+        -36.4637549461049,
+        -21.74811827491353,
+        -25.214715680589727,
+        -35.289333724886326
+      ],
+      "encoding_ms_change_pct": -64.73292031066254,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -65.77289292545568,
+        -62.899934473854245
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -64.51200626653899,
+        -65.77289292545568,
+        -66.19604770760219,
+        -65.48803904764843,
+        -62.51295839903301,
+        -62.955633429915224
+      ],
+      "verification_ms_change_pct": -75.95222082831197,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -78.23752405414432,
+        -75.49055882458556
+      ],
+      "verification_ms_paired_changes_pct": [
+        -78.85065734607976,
+        -75.49055882458556,
+        -75.684447917638,
+        -76.38712705514311,
+        -77.5843591686734,
+        -77.38677346017413
+      ],
+      "queue_p95_ms_change_pct": -75.95226013601837,
+      "total_ms_change_pct": -44.40988220133255,
+      "total_ms_paired_bootstrap_95_pct": [
+        -47.819951879859616,
+        -40.88768556350393
+      ],
+      "total_ms_paired_changes_pct": [
+        -44.74353550662461,
+        -45.448800401536396,
+        -47.99259506310738,
+        -40.006201394007704,
+        -43.379972628121344,
+        -47.781488837268626
+      ],
+      "peak_rss_kib_change_pct": -9.036430520944583,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -9.562293534686173,
+        -6.137688198154445
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -9.76327876575197,
+        -8.935114052712445,
+        -5.39096648858669,
+        -8.994897353743914,
+        -6.474115775302902,
+        -9.220363118547525
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": -6.115701911886373,
+      "proof_bytes_change_pct": -8.001401390610685,
+      "verifier_bytes_change_pct": -7.205465378252551,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 16,
+      "length": 1000,
+      "invalid": 0,
+      "pattern": "prefix",
+      "baseline": "dense",
+      "setup_ms_change_pct": 0.7659510749455478,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -1.8622572404182747,
+        6.525795205772189
+      ],
+      "setup_ms_paired_changes_pct": [
+        11.38157605655945,
+        0.06930809953336059,
+        -0.22763815672430798,
+        -3.037881653987229,
+        4.513505207524693,
+        -0.05384124713171401
+      ],
+      "generation_ms_change_pct": -11.824120385654869,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -19.483735881907293,
+        -6.815993089314931
+      ],
+      "generation_ms_paired_changes_pct": [
+        -15.789114068676202,
+        -12.514617662154738,
+        -20.308777918154984,
+        -4.467780950785882,
+        -8.448245239326758,
+        -16.118153889608465
+      ],
+      "encoding_ms_change_pct": -5.50888417037716,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -9.57408700739859,
+        6.832981128188753
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -11.603753167455455,
+        -8.789106785210842,
+        -9.361696493645633,
+        13.392210910555956,
+        -6.009939340568238,
+        3.430857532973719
+      ],
+      "verification_ms_change_pct": -28.386751529782916,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -30.989796237871904,
+        -26.35197496711229
+      ],
+      "verification_ms_paired_changes_pct": [
+        -29.10615619689647,
+        -29.9853217998606,
+        -29.91124499015533,
+        -25.877668218938542,
+        -30.539415160165596,
+        -32.07420898935658
+      ],
+      "queue_p95_ms_change_pct": -28.386780444268624,
+      "total_ms_change_pct": -13.563511948018181,
+      "total_ms_paired_bootstrap_95_pct": [
+        -19.745225725455782,
+        -8.778357352014677
+      ],
+      "total_ms_paired_changes_pct": [
+        -16.569475165574477,
+        -14.745598715994346,
+        -20.280477495278106,
+        -7.418058154188056,
+        -11.300125897373803,
+        -17.3520588516052
+      ],
+      "peak_rss_kib_change_pct": -3.1950495674685886,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -5.87982305234701,
+        -0.5837823967154265
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -3.2819994950770037,
+        -4.570225414912066,
+        -0.02566076469078249,
+        -3.1080227416298123,
+        0.03927215604135892,
+        -6.730065837600585
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 16,
+      "length": 1000,
+      "invalid": 1,
+      "pattern": "prefix",
+      "baseline": "upstream",
+      "setup_ms_change_pct": 2.96652096385146,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -6.465536873401989,
+        12.016181957450156
+      ],
+      "setup_ms_paired_changes_pct": [
+        1.9329943601180233,
+        -6.465536873401989,
+        12.016181957450156,
+        4.446464093976821,
+        4.779061808477225,
+        0.15900505702839407
+      ],
+      "generation_ms_change_pct": -35.34870355304038,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -37.48947689636811,
+        -29.60739283000483
+      ],
+      "generation_ms_paired_changes_pct": [
+        -27.450928868532955,
+        -38.57413476673274,
+        -34.97548440366628,
+        -36.44286811949702,
+        -30.700667863273146,
+        -36.233386078913966
+      ],
+      "encoding_ms_change_pct": -67.22217804442408,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -68.23578019841788,
+        -60.77058384172573
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -68.59469236492801,
+        -67.77548502262695,
+        -67.46614974933671,
+        -68.06587847658471,
+        -56.94351146519521,
+        -62.42491527473848
+      ],
+      "verification_ms_change_pct": -15.456010247414053,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -20.85523688908054,
+        -8.554051863475376
+      ],
+      "verification_ms_paired_changes_pct": [
+        -14.089333076769995,
+        -20.85523688908054,
+        -8.554051863475376,
+        -22.62961981311511,
+        -4.031136800094415,
+        -14.264046359182547
+      ],
+      "queue_p95_ms_change_pct": -15.456053056309338,
+      "total_ms_change_pct": -27.81984763219031,
+      "total_ms_paired_bootstrap_95_pct": [
+        -31.22677464163003,
+        -21.997570158216984
+      ],
+      "total_ms_paired_changes_pct": [
+        -22.773973099293276,
+        -32.084888814917235,
+        -25.618345537722398,
+        -30.989708426505413,
+        -21.22155254145769,
+        -27.974993282693404
+      ],
+      "peak_rss_kib_change_pct": -6.9147644487615345,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -9.041193603994536,
+        -6.350947766197357
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -6.241618919907355,
+        -6.823700825643519,
+        -6.823700825643519,
+        -8.777989518818485,
+        -9.303429452948853,
+        -6.874695270599707
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": -6.115701911886373,
+      "proof_bytes_change_pct": -8.001401390610685,
+      "verifier_bytes_change_pct": -7.205465378252551,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 16,
+      "length": 1000,
+      "invalid": 1,
+      "pattern": "prefix",
+      "baseline": "dense",
+      "setup_ms_change_pct": 3.161334792431836,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -10.614381626120018,
+        16.319379021602387
+      ],
+      "setup_ms_paired_changes_pct": [
+        3.95679705163563,
+        -17.068981505446533,
+        15.554876334954493,
+        2.3912523497738425,
+        -3.6801071607679647,
+        17.607080790435383
+      ],
+      "generation_ms_change_pct": -23.38767939530737,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -25.542263246223882,
+        -16.014393158682118
+      ],
+      "generation_ms_paired_changes_pct": [
+        -13.174216194908572,
+        -21.290993536273206,
+        -27.16066223917364,
+        -21.011132571148284,
+        -18.99000500690168,
+        -23.538999030270723
+      ],
+      "encoding_ms_change_pct": -12.4090380243704,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -25.913882536613585,
+        8.60862039137935
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -29.371093103844757,
+        -11.384119506273905,
+        -9.49408498995159,
+        -22.798991732683415,
+        12.172122049492584,
+        14.654636756784845
+      ],
+      "verification_ms_change_pct": -14.539045228199099,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -22.564424200412958,
+        -0.29040973055491914
+      ],
+      "verification_ms_paired_changes_pct": [
+        -11.535137049513189,
+        -8.255507211879143,
+        0.6337050613951511,
+        -26.81378217542455,
+        -1.0529705855365612,
+        -17.485244919840426
+      ],
+      "queue_p95_ms_change_pct": -14.539089392910709,
+      "total_ms_change_pct": -17.45104044991136,
+      "total_ms_paired_bootstrap_95_pct": [
+        -20.926630148032476,
+        -11.747121955072348
+      ],
+      "total_ms_paired_changes_pct": [
+        -11.747121955072348,
+        -16.22708498999419,
+        -15.923899253605223,
+        -22.243093441853702,
+        -11.167679950833264,
+        -18.97633441121038
+      ],
+      "peak_rss_kib_change_pct": -1.0646535036778926,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -3.9851889042299526,
+        0.41216879293424213
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        0.0,
+        -2.9467560389528247,
+        1.053463260468801,
+        -0.6228104320747385,
+        -1.8996277756385571,
+        -4.821228354304219
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 16,
+      "length": 1000,
+      "invalid": 4,
+      "pattern": "prefix",
+      "baseline": "upstream",
+      "setup_ms_change_pct": -0.5235969094492088,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -9.204527408758324,
+        14.598851790683543
+      ],
+      "setup_ms_paired_changes_pct": [
+        -12.469539466007717,
+        -2.5130210505631245,
+        14.858134588290973,
+        1.4456088288627322,
+        -2.5283456618837685,
+        9.208911385280993
+      ],
+      "generation_ms_change_pct": -31.913561769783595,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -34.78300012760279,
+        -26.527020140551727
+      ],
+      "generation_ms_paired_changes_pct": [
+        -24.52159933822502,
+        -33.488070488703045,
+        -34.78300012760279,
+        -29.418513592857675,
+        -28.434427135966743,
+        -34.135917270024805
+      ],
+      "encoding_ms_change_pct": -67.11193014100856,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -68.69981715835193,
+        -65.11063021838837
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -66.08356083593941,
+        -64.77492066159346,
+        -63.94567184022313,
+        -69.36374071053079,
+        -68.52961598597409,
+        -68.46872838233669
+      ],
+      "verification_ms_change_pct": -19.667220129701292,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -23.498546730737367,
+        -6.9159472436617575
+      ],
+      "verification_ms_paired_changes_pct": [
+        -23.854267732103317,
+        -22.168570062348635,
+        -23.050132993355245,
+        -9.122615022241687,
+        -4.754849285817652,
+        -18.27356068306536
+      ],
+      "queue_p95_ms_change_pct": -19.66724892214534,
+      "total_ms_change_pct": -27.24912909221552,
+      "total_ms_paired_bootstrap_95_pct": [
+        -29.95158074498866,
+        -20.742297073612505
+      ],
+      "total_ms_paired_changes_pct": [
+        -24.79631195737545,
+        -29.01050361958093,
+        -29.95158074498866,
+        -22.84373245430341,
+        -20.52416614187813,
+        -28.117478182693734
+      ],
+      "peak_rss_kib_change_pct": -6.210462287104623,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -7.345798931520154,
+        -5.281369513749768
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -7.272065072235034,
+        -7.430791646430301,
+        -5.783103068834816,
+        -5.583323174448374,
+        -4.601189753551049,
+        -5.984885421745489
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": -6.115701911886373,
+      "proof_bytes_change_pct": -8.001401390610685,
+      "verifier_bytes_change_pct": -7.205465378252551,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 16,
+      "length": 1000,
+      "invalid": 4,
+      "pattern": "prefix",
+      "baseline": "dense",
+      "setup_ms_change_pct": 4.334502483132718,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -5.546729068504074,
+        9.056856212319175
+      ],
+      "setup_ms_paired_changes_pct": [
+        -9.920938403959356,
+        7.259004233706001,
+        9.30360010490765,
+        5.204958539578697,
+        8.392856454058872,
+        -0.1900791723211781
+      ],
+      "generation_ms_change_pct": -16.601643465696924,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -20.482242190314935,
+        -10.624949446488351
+      ],
+      "generation_ms_paired_changes_pct": [
+        -14.019340101698251,
+        -20.654736851885534,
+        -20.320694215096434,
+        -10.21801577231538,
+        -9.491674700212915,
+        -16.173796972205746
+      ],
+      "encoding_ms_change_pct": -13.519239498309421,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -24.80578073930363,
+        -3.4172640525655718
+      ],
+      "encoding_ms_paired_changes_pct": [
+        2.6716894259229296,
+        -20.947957277905548,
+        1.1246867462058274,
+        -27.074412380349454,
+        -15.090023420613985,
+        -19.19565566257131
+      ],
+      "verification_ms_change_pct": -16.38034339773643,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -23.0857804515892,
+        -1.3241231289054856
+      ],
+      "verification_ms_paired_changes_pct": [
+        -9.71941667179037,
+        -18.369381770528705,
+        -23.0857804515892,
+        -1.3241231289054856,
+        -11.628745090695002,
+        -9.340992081000344
+      ],
+      "queue_p95_ms_change_pct": -16.380366195240647,
+      "total_ms_change_pct": -15.109273733824036,
+      "total_ms_paired_bootstrap_95_pct": [
+        -18.867590850451688,
+        -7.60041320584649
+      ],
+      "total_ms_paired_changes_pct": [
+        -11.911089906421413,
+        -18.26489314136641,
+        -19.787383846797503,
+        -6.613725470875087,
+        -9.428672083712364,
+        -12.677498088490369
+      ],
+      "peak_rss_kib_change_pct": -2.8540826612903247,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -6.135194709772229,
+        0.6775067750677488
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -4.069329314242653,
+        -6.637276512368362,
+        -5.690857912128255,
+        -0.9464125847295057,
+        2.3310326865477293,
+        -2.490518331226299
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 16,
+      "length": 1000,
+      "invalid": 15,
+      "pattern": "prefix",
+      "baseline": "upstream",
+      "setup_ms_change_pct": -1.2106892850854756,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -6.212449641226369,
+        5.878229481664832
+      ],
+      "setup_ms_paired_changes_pct": [
+        8.191974637168741,
+        -7.908041831019485,
+        2.487002259169735,
+        0.1921153111799967,
+        3.5863054785310045,
+        -4.0181399018435755
+      ],
+      "generation_ms_change_pct": -35.648544605134845,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -37.754544768898036,
+        -31.385801298129003
+      ],
+      "generation_ms_paired_changes_pct": [
+        -37.13784473894779,
+        -34.98750845672982,
+        -33.80962313045585,
+        -37.754544768898036,
+        -38.055362759583446,
+        -30.546768835102412
+      ],
+      "encoding_ms_change_pct": -61.48317353795421,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -63.71320718506692,
+        -59.99373667716752
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -62.59031724445676,
+        -64.06354394780294,
+        -60.29218609586447,
+        -59.799872474681,
+        -61.996579284208096,
+        -64.72849463752978
+      ],
+      "verification_ms_change_pct": -20.242295411908795,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -24.56032871837519,
+        -17.185761145363532
+      ],
+      "verification_ms_paired_changes_pct": [
+        -25.98510500979043,
+        -16.337424097875274,
+        -22.046737523988302,
+        -19.310230499387025,
+        -17.648762321534328,
+        -20.40708848284608
+      ],
+      "queue_p95_ms_change_pct": -20.242346582904002,
+      "total_ms_change_pct": -29.95804775957297,
+      "total_ms_paired_bootstrap_95_pct": [
+        -31.509440306279725,
+        -27.575380599668463
+      ],
+      "total_ms_paired_changes_pct": [
+        -32.12439208263271,
+        -27.969175742327444,
+        -29.061561053322617,
+        -30.87893513615334,
+        -30.488454011248546,
+        -26.802206440185294
+      ],
+      "peak_rss_kib_change_pct": -6.777594928993724,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -7.3444261595660425,
+        -3.991955143832282
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -6.314762891625014,
+        -6.458662134272187,
+        -7.411019015114572,
+        -7.229062538095821,
+        -7.277825185907593,
+        -1.9015114578254555
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": -6.115701911886373,
+      "proof_bytes_change_pct": -8.001401390610685,
+      "verifier_bytes_change_pct": -7.205465378252551,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 16,
+      "length": 1000,
+      "invalid": 15,
+      "pattern": "prefix",
+      "baseline": "dense",
+      "setup_ms_change_pct": 0.6921075999889226,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -3.0686832811719467,
+        8.103886351053792
+      ],
+      "setup_ms_paired_changes_pct": [
+        11.138295332841942,
+        -2.607857656790813,
+        -0.4435577610584662,
+        3.048566639731809,
+        3.5052150289854866,
+        -3.426239679060994
+      ],
+      "generation_ms_change_pct": -19.921714122387314,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -26.17930167151874,
+        -16.555422033234525
+      ],
+      "generation_ms_paired_changes_pct": [
+        -19.433050375258354,
+        -27.54340063912355,
+        -17.41686696394915,
+        -24.802761971049346,
+        -20.40010379856505,
+        -15.681161529442411
+      ],
+      "encoding_ms_change_pct": 7.805690397724097,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        0.041498927586891554,
+        15.083468871168094
+      ],
+      "encoding_ms_paired_changes_pct": [
+        8.467058506242587,
+        -3.845165049217214,
+        18.747739888783933,
+        11.551760798516874,
+        4.027766439290703,
+        2.6671948139006307
+      ],
+      "verification_ms_change_pct": -12.089609339661045,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -17.460584480254948,
+        -6.735580348130732
+      ],
+      "verification_ms_paired_changes_pct": [
+        -15.28505086772668,
+        -5.759933755641944,
+        -19.34466263727479,
+        -7.597803419713878,
+        -15.518067662822354,
+        -7.704626442362361
+      ],
+      "queue_p95_ms_change_pct": -12.089644712828939,
+      "total_ms_change_pct": -16.962187319433795,
+      "total_ms_paired_bootstrap_95_pct": [
+        -17.935311836355726,
+        -13.95647745315819
+      ],
+      "total_ms_paired_changes_pct": [
+        -16.1526950858928,
+        -18.356221466448062,
+        -16.756384059463137,
+        -17.16695709339686,
+        -17.09334372946164,
+        -11.974819721947439
+      ],
+      "peak_rss_kib_change_pct": -3.805031446540885,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -7.277825185907593,
+        2.2059300590410613
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -6.667476317707067,
+        -5.402087170042968,
+        -7.399731805437037,
+        -1.8571060098013903,
+        -1.9213410702772382,
+        5.092713502219892
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 64,
+      "length": 1000,
+      "invalid": 0,
+      "pattern": "prefix",
+      "baseline": "upstream",
+      "setup_ms_change_pct": -2.655142786923692,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -7.10608385752125,
+        7.112250039457124
+      ],
+      "setup_ms_paired_changes_pct": [
+        -2.5986314278729106,
+        -8.655375972162382,
+        -2.500500734837585,
+        14.25799361542197,
+        -4.137999591241936,
+        -1.9165960710023189
+      ],
+      "generation_ms_change_pct": -34.036232172760094,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -37.09273855305938,
+        -27.329729640725354
+      ],
+      "generation_ms_paired_changes_pct": [
+        -32.13888243899707,
+        -30.586984022566956,
+        -25.095221821221013,
+        -33.31755430211793,
+        -38.186723390628075,
+        -35.784503839031856
+      ],
+      "encoding_ms_change_pct": -63.588377219546665,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -65.22655869415802,
+        -60.115219133091024
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -65.55346849534975,
+        -62.53936195720473,
+        -60.115219133091024,
+        -63.01591869521197,
+        -63.501289653649536,
+        -64.65129941151196
+      ],
+      "verification_ms_change_pct": -78.12920805944897,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -80.16434371925358,
+        -77.76911742200168
+      ],
+      "verification_ms_paired_changes_pct": [
+        -77.65490355006347,
+        -78.14272176710627,
+        -78.0570686963734,
+        -80.65821205421446,
+        -77.95771416299806,
+        -78.22431416107452
+      ],
+      "queue_p95_ms_change_pct": -77.05658169691505,
+      "total_ms_change_pct": -49.915019740894884,
+      "total_ms_paired_bootstrap_95_pct": [
+        -51.25522110272141,
+        -44.445889705416405
+      ],
+      "total_ms_paired_changes_pct": [
+        -48.106554411280236,
+        -48.300692983526375,
+        -43.530193823439674,
+        -50.34317617628459,
+        -51.420944910218445,
+        -50.359988660616004
+      ],
+      "peak_rss_kib_change_pct": -4.183856502242156,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -4.358271959762893,
+        -3.6897218102557194
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -4.190006721935912,
+        -4.095716078150202,
+        -4.177698003141128,
+        -3.4650128084131038,
+        -4.324251658003231,
+        -4.539121837220794
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": -6.115701911886373,
+      "proof_bytes_change_pct": -8.001401390610685,
+      "verifier_bytes_change_pct": -7.205465378252551,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 64,
+      "length": 1000,
+      "invalid": 0,
+      "pattern": "prefix",
+      "baseline": "dense",
+      "setup_ms_change_pct": 2.14948401233499,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -2.9574558435665144,
+        7.638548645500021
+      ],
+      "setup_ms_paired_changes_pct": [
+        4.350089936571044,
+        -0.06268325406343367,
+        -5.338728342238019,
+        12.237852720763787,
+        5.770657118396305,
+        0.40253665830236596
+      ],
+      "generation_ms_change_pct": -18.31005037863158,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -23.266481190390753,
+        -10.35422101163902
+      ],
+      "generation_ms_paired_changes_pct": [
+        -15.656539000316128,
+        -10.017753869479185,
+        -10.35422101163902,
+        -18.602292243629957,
+        -19.908649594626805,
+        -24.962791814214746
+      ],
+      "encoding_ms_change_pct": -3.5622061393071003,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -5.546259480163684,
+        4.9484793891834356
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -7.005553519678709,
+        2.39400638123628,
+        4.9484793891834356,
+        -5.546259480163684,
+        -4.064956007561271,
+        1.1702194217263706
+      ],
+      "verification_ms_change_pct": -28.30301205589022,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -30.623663481878292,
+        -26.238275101823703
+      ],
+      "verification_ms_paired_changes_pct": [
+        -28.800734126872218,
+        -23.83171468796348,
+        -27.07764767288854,
+        -31.810446486774456,
+        -30.02221866178816,
+        -28.022869386878092
+      ],
+      "queue_p95_ms_change_pct": -28.30304762288978,
+      "total_ms_change_pct": -19.69266413951717,
+      "total_ms_paired_bootstrap_95_pct": [
+        -23.16614631363102,
+        -12.216202636565509
+      ],
+      "total_ms_paired_changes_pct": [
+        -17.287120765877763,
+        -11.942419781247759,
+        -12.479490674737248,
+        -19.99479357253674,
+        -20.759002434253826,
+        -24.461063859998134
+      ],
+      "peak_rss_kib_change_pct": 0.023406048122831535,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -0.23826208829712536,
+        0.3540196469181467
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        0.19683194301247653,
+        0.40816326530612734,
+        -0.23826208829712536,
+        -0.14411231462972962,
+        -0.16365846815673546,
+        -0.38923278934533956
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 64,
+      "length": 1000,
+      "invalid": 1,
+      "pattern": "prefix",
+      "baseline": "upstream",
+      "setup_ms_change_pct": -1.711841390345048,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -13.556374831978356,
+        2.9859334474343413
+      ],
+      "setup_ms_paired_changes_pct": [
+        -0.5895299447976399,
+        -1.165740800761328,
+        -20.129011154514576,
+        4.7727742466809,
+        6.864677027882227,
+        -4.653381785997645
+      ],
+      "generation_ms_change_pct": -32.70021678636657,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -35.79950821868152,
+        -29.700772329023085
+      ],
+      "generation_ms_paired_changes_pct": [
+        -28.49497501953061,
+        -35.34446909249297,
+        -31.067518070325217,
+        -35.79950821868152,
+        -34.52752136291494,
+        -32.94170778691807
+      ],
+      "encoding_ms_change_pct": -62.188226879829436,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -63.08884417917031,
+        -60.94032447505289
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -63.5098075484388,
+        -62.52560878769779,
+        -60.922333336139744,
+        -62.65624861428797,
+        -62.70372884227295,
+        -62.34311404938442
+      ],
+      "verification_ms_change_pct": -54.52882018836087,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -56.323833925531815,
+        -38.161483451672865
+      ],
+      "verification_ms_paired_changes_pct": [
+        -53.476635336552825,
+        -56.06682780902956,
+        -22.474383587546875,
+        -56.27806278219274,
+        -53.426238758800935,
+        -57.251516700332175
+      ],
+      "queue_p95_ms_change_pct": -52.29775873251064,
+      "total_ms_change_pct": -40.10607487314468,
+      "total_ms_paired_bootstrap_95_pct": [
+        -42.89100814733682,
+        -33.84041081354437
+      ],
+      "total_ms_paired_changes_pct": [
+        -37.60000951769411,
+        -42.673060585216405,
+        -28.78307899585065,
+        -42.89100814733682,
+        -41.030146633364176,
+        -41.608908655852275
+      ],
+      "peak_rss_kib_change_pct": -4.150224215246634,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -4.584360295765178,
+        -3.8370057891666254
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -4.025129010545214,
+        -3.9883486444095895,
+        -3.685227630218868,
+        -4.409392364222975,
+        -4.1376834358030745,
+        -4.763611920233024
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": -6.115701911886373,
+      "proof_bytes_change_pct": -8.001401390610685,
+      "verifier_bytes_change_pct": -7.205465378252551,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 64,
+      "length": 1000,
+      "invalid": 1,
+      "pattern": "prefix",
+      "baseline": "dense",
+      "setup_ms_change_pct": -2.39798279280945,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -3.9787706670871614,
+        -1.1429159673690736
+      ],
+      "setup_ms_paired_changes_pct": [
+        -1.5730653056911015,
+        -3.9787706670871614,
+        -2.2126664082328773,
+        -3.194499703604925,
+        0.7695315305909833,
+        -2.5254560944858118
+      ],
+      "generation_ms_change_pct": -16.119892408769545,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -21.452278961491334,
+        -13.068850152365863
+      ],
+      "generation_ms_paired_changes_pct": [
+        -12.983658427790512,
+        -19.176989287253143,
+        -13.4062994337936,
+        -21.670392986796728,
+        -21.23786648860423,
+        -13.502700067174755
+      ],
+      "encoding_ms_change_pct": -0.5567662441391175,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -6.183098421991351,
+        9.878649350400126
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -4.3606565601128855,
+        -9.69637920568166,
+        2.429732571089671,
+        -0.9047154246063394,
+        -1.9514806711497745,
+        17.435526428008586
+      ],
+      "verification_ms_change_pct": -50.801467592314964,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -53.98535234083119,
+        -30.43383833928989
+      ],
+      "verification_ms_paired_changes_pct": [
+        -51.851321452945164,
+        -50.212000572326666,
+        -12.580695847869826,
+        -54.35417901961224,
+        -53.29318211256072,
+        -49.68069017789376
+      ],
+      "queue_p95_ms_change_pct": -50.80147665703178,
+      "total_ms_change_pct": -27.95280610848907,
+      "total_ms_paired_bootstrap_95_pct": [
+        -32.6177442065874,
+        -19.02334824777585
+      ],
+      "total_ms_paired_changes_pct": [
+        -27.349368070159553,
+        -29.959450152288436,
+        -12.5519849724805,
+        -33.14000025520539,
+        -32.6177442065874,
+        -25.858579237532954
+      ],
+      "peak_rss_kib_change_pct": -0.4540797317436618,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -0.8613865996181969,
+        0.03278074365458128
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -0.14006910075636814,
+        -0.27926460321153757,
+        -0.32093023255813646,
+        -0.6288722224810139,
+        0.3334899013621495,
+        -1.0476323508869956
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 64,
+      "length": 1000,
+      "invalid": 32,
+      "pattern": "prefix",
+      "baseline": "upstream",
+      "setup_ms_change_pct": -3.5497416759420752,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -14.071326618960601,
+        4.856310891602211
+      ],
+      "setup_ms_paired_changes_pct": [
+        9.482077006651002,
+        -4.594875251943275,
+        -2.2017908521777207,
+        -18.57627703550421,
+        -9.070423267683225,
+        0.3034440341340927
+      ],
+      "generation_ms_change_pct": -35.39509940630848,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -36.31183623369667,
+        -31.790232394986706
+      ],
+      "generation_ms_paired_changes_pct": [
+        -36.619050691663205,
+        -35.150245816033355,
+        -35.86809964408184,
+        -35.63915227615819,
+        -29.214619745824056,
+        -35.00277681555824
+      ],
+      "encoding_ms_change_pct": -61.00207586861861,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -63.55996984689356,
+        -55.641412631563526
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -64.62410485443169,
+        -58.78794065871098,
+        -52.26583751128987,
+        -60.96691467852353,
+        -63.72590097309914,
+        -60.49371655718889
+      ],
+      "verification_ms_change_pct": -22.96730770727843,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -26.977701749439,
+        -16.38645077241997
+      ],
+      "verification_ms_paired_changes_pct": [
+        -23.388373752128523,
+        -21.767879834928372,
+        -10.744484416132472,
+        -21.999707159930026,
+        -29.905686222752937,
+        -22.779900902956296
+      ],
+      "queue_p95_ms_change_pct": -19.24258867472275,
+      "total_ms_change_pct": -31.661918027269166,
+      "total_ms_paired_bootstrap_95_pct": [
+        -32.64587060858355,
+        -28.95760653253906
+      ],
+      "total_ms_paired_changes_pct": [
+        -32.64656409038913,
+        -30.990815112341295,
+        -27.68182532311194,
+        -31.509252925316346,
+        -30.2415577504379,
+        -31.24808524367936
+      ],
+      "peak_rss_kib_change_pct": -4.050081899163061,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -4.1915361486334906,
+        -3.805909825758935
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -4.019537551532537,
+        -4.106085083467958,
+        -3.7300017975912314,
+        -4.245388861463894,
+        -4.1376834358030745,
+        -4.1317499439838645
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": -6.115701911886373,
+      "proof_bytes_change_pct": -8.001401390610685,
+      "verifier_bytes_change_pct": -7.205465378252551,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 64,
+      "length": 1000,
+      "invalid": 32,
+      "pattern": "prefix",
+      "baseline": "dense",
+      "setup_ms_change_pct": -1.3567380713409238,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -5.0943474162751805,
+        6.307126628328796
+      ],
+      "setup_ms_paired_changes_pct": [
+        11.023804077034383,
+        0.5235976044776436,
+        -6.83201762302571,
+        -3.300566254928494,
+        -1.1427620760878665,
+        -0.43902681047164327
+      ],
+      "generation_ms_change_pct": -20.64262630162217,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -21.25730931258074,
+        -16.320750715638077
+      ],
+      "generation_ms_paired_changes_pct": [
+        -21.39355039786517,
+        -21.09470307502751,
+        -19.32294988046244,
+        -21.25730931258074,
+        -13.624101610504091,
+        -20.50226255191824
+      ],
+      "encoding_ms_change_pct": 8.425106654002267,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        2.1003629812039515,
+        16.579445209385746
+      ],
+      "encoding_ms_paired_changes_pct": [
+        2.4139109833003047,
+        16.579445209385746,
+        19.999267664837973,
+        2.1003629812039515,
+        5.4674644591854005,
+        11.783111439106154
+      ],
+      "verification_ms_change_pct": -11.575676515351752,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -17.539680752834386,
+        -5.935683550156301
+      ],
+      "verification_ms_paired_changes_pct": [
+        -21.02538476602227,
+        -11.490731898738439,
+        -0.5239208456097155,
+        -9.801753443854611,
+        -11.47644504026898,
+        -12.3907957435195
+      ],
+      "queue_p95_ms_change_pct": -11.575680839735703,
+      "total_ms_change_pct": -16.72702405132448,
+      "total_ms_paired_bootstrap_95_pct": [
+        -19.237879383992272,
+        -12.974709199869938
+      ],
+      "total_ms_paired_changes_pct": [
+        -20.56255422368416,
+        -16.853456861100113,
+        -11.730627061966159,
+        -16.599977707367653,
+        -12.356900096047097,
+        -16.791337658264606
+      ],
+      "peak_rss_kib_change_pct": -0.10512299390286195,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -0.4473230511159776,
+        0.34004831031166916
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -0.3303862261517021,
+        -0.32650776622044075,
+        0.3184415097873927,
+        -0.1450767502807926,
+        -0.46596151157913823,
+        0.4979564992718455
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 64,
+      "length": 1000,
+      "invalid": 63,
+      "pattern": "prefix",
+      "baseline": "upstream",
+      "setup_ms_change_pct": 9.043822881711927,
+      "setup_ms_paired_bootstrap_95_pct": [
+        0.6762811557824877,
+        15.164718379343523
+      ],
+      "setup_ms_paired_changes_pct": [
+        -0.37549507814248484,
+        10.528421851696358,
+        5.242338547535508,
+        1.737032334532107,
+        15.575171265785958,
+        14.815326122773275
+      ],
+      "generation_ms_change_pct": -31.266921310626895,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -35.476176471247655,
+        -29.77514527172309
+      ],
+      "generation_ms_paired_changes_pct": [
+        -29.77514527172309,
+        -30.79226127316409,
+        -33.317489257141574,
+        -29.711872296794418,
+        -34.92610546955218,
+        -36.33087940719112
+      ],
+      "encoding_ms_change_pct": -64.8787942418638,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -67.6802727891241,
+        -61.73565691516944
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -61.459563205689975,
+        -68.0257353685993,
+        -65.51413223611021,
+        -61.85894323951007,
+        -67.09366245600836,
+        -63.38121212436933
+      ],
+      "verification_ms_change_pct": -16.416365434366874,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -31.69975786891618,
+        -5.263513697740563
+      ],
+      "verification_ms_paired_changes_pct": [
+        -1.5633598020605155,
+        -8.94421083662994,
+        -28.346193562459344,
+        -8.917332067263494,
+        -23.037717749108754,
+        -34.78839803726894
+      ],
+      "queue_p95_ms_change_pct": -12.284080810367804,
+      "total_ms_change_pct": -27.39881953658474,
+      "total_ms_paired_bootstrap_95_pct": [
+        -34.07392770725154,
+        -22.235045527601326
+      ],
+      "total_ms_paired_changes_pct": [
+        -20.934196448632413,
+        -24.378686823809893,
+        -32.164135612992496,
+        -23.36896957801986,
+        -31.48386098842384,
+        -35.96503226031801
+      ],
+      "peak_rss_kib_change_pct": -4.1467733620245255,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -4.56857341309852,
+        -3.752719768511248
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -4.785803907510311,
+        -4.03298082093565,
+        -4.125930576733339,
+        -4.351333183956985,
+        -4.034284688565792,
+        -3.549791320737783
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": -6.115701911886373,
+      "proof_bytes_change_pct": -8.001401390610685,
+      "verifier_bytes_change_pct": -7.205465378252551,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 64,
+      "length": 1000,
+      "invalid": 63,
+      "pattern": "prefix",
+      "baseline": "dense",
+      "setup_ms_change_pct": 5.989102533763568,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -1.0941681204125642,
+        9.535331429476667
+      ],
+      "setup_ms_paired_changes_pct": [
+        3.1418609830241806,
+        6.4887214347703726,
+        7.818922827663033,
+        -1.9236810761287915,
+        9.535331429476667,
+        2.7857561233410433
+      ],
+      "generation_ms_change_pct": -14.987922528834641,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -20.12810956162229,
+        -14.206543161360596
+      ],
+      "generation_ms_paired_changes_pct": [
+        -19.466774243349406,
+        -18.984633436717047,
+        -13.588246140102134,
+        -14.243132078822674,
+        -19.57990870011599,
+        -21.18611783707137
+      ],
+      "encoding_ms_change_pct": -5.067731393257202,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -14.364561453452506,
+        5.250907728507648
+      ],
+      "encoding_ms_paired_changes_pct": [
+        7.630126748922317,
+        -8.146622418134598,
+        -4.005072165219536,
+        3.378127639991102,
+        -12.707078975668784,
+        -15.370985142740235
+      ],
+      "verification_ms_change_pct": -11.717546679985091,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -27.232516735134592,
+        -1.0376341050906457
+      ],
+      "verification_ms_paired_changes_pct": [
+        2.5565062608062794,
+        -5.347966834544049,
+        -10.58171872957917,
+        -14.617215868683143,
+        -11.556233102034364,
+        -28.92621218022786
+      ],
+      "queue_p95_ms_change_pct": -11.71755389137349,
+      "total_ms_change_pct": -16.438204610933195,
+      "total_ms_paired_bootstrap_95_pct": [
+        -22.435116648919127,
+        -11.96575296980974
+      ],
+      "total_ms_paired_changes_pct": [
+        -10.823793884556176,
+        -13.550578252115631,
+        -12.104745405356121,
+        -14.01481774403358,
+        -16.276585138650113,
+        -23.844097462210833
+      ],
+      "peak_rss_kib_change_pct": 0.3049281073346899,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -0.5598842905799484,
+        0.7892511509912659
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -0.8631549479774181,
+        0.5162864920679633,
+        0.28145229383620407,
+        0.13605442176871652,
+        -0.381981646247731,
+        1.0627292391611087
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 8,
+      "length": 100000,
+      "invalid": 0,
+      "pattern": "prefix",
+      "baseline": "upstream",
+      "setup_ms_change_pct": -0.05083474465765736,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -11.34892327869137,
+        9.41967634073495
+      ],
+      "setup_ms_paired_changes_pct": [
+        15.53753380986953,
+        1.8290401951972513,
+        -17.7922653225561,
+        -3.3552117727881137,
+        0.16256345925687032,
+        -0.21250678949576995
+      ],
+      "generation_ms_change_pct": -30.54654325731969,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -36.285009291126855,
+        -26.80060082901847
+      ],
+      "generation_ms_paired_changes_pct": [
+        -27.261463048453372,
+        -26.317039930636078,
+        -32.61272895015941,
+        -39.14514940956426,
+        -28.1929119173395,
+        -33.07346105806195
+      ],
+      "encoding_ms_change_pct": -60.78326871640405,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -63.66332784462776,
+        -56.60760577803076
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -63.84014234035054,
+        -53.73101986244533,
+        -60.107291286987305,
+        -64.26147569980907,
+        -59.08983127588117,
+        -58.13856420496908
+      ],
+      "verification_ms_change_pct": -23.00867444633913,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -28.509121350271617,
+        -17.525775114303464
+      ],
+      "verification_ms_paired_changes_pct": [
+        -26.645233175304426,
+        -15.736139703982243,
+        -27.180894373432896,
+        -28.509121350271617,
+        -24.838857464383,
+        -17.594655766867785
+      ],
+      "queue_p95_ms_change_pct": -23.008721044684922,
+      "total_ms_change_pct": -27.679437489248993,
+      "total_ms_paired_bootstrap_95_pct": [
+        -32.008946893555375,
+        -24.371569710441065
+      ],
+      "total_ms_paired_changes_pct": [
+        -25.230501781906188,
+        -22.06101502736104,
+        -29.044903854873706,
+        -33.655539967205726,
+        -25.60867330826605,
+        -26.52220515945628
+      ],
+      "peak_rss_kib_change_pct": -5.411753652463947,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -5.675091609508598,
+        -4.7368914735953505
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -5.590003757985718,
+        -4.933871119031985,
+        -5.550320392009045,
+        -5.675091609508598,
+        -5.233486798834919,
+        -4.539911828158704
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": -4.839715333236438,
+      "proof_bytes_change_pct": -8.001401390610685,
+      "verifier_bytes_change_pct": -7.205596532706105,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 8,
+      "length": 100000,
+      "invalid": 0,
+      "pattern": "prefix",
+      "baseline": "dense",
+      "setup_ms_change_pct": -1.0929615103027035,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -10.567186024306718,
+        9.913729330149845
+      ],
+      "setup_ms_paired_changes_pct": [
+        16.463671361117814,
+        -11.32703946839796,
+        -0.6719628024168367,
+        -1.6107911762814342,
+        0.2435950016873356,
+        -7.614331761080207
+      ],
+      "generation_ms_change_pct": -18.64216287332805,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -21.649062781908192,
+        -15.513295381862491
+      ],
+      "generation_ms_paired_changes_pct": [
+        -16.266951882545232,
+        -14.786719383061719,
+        -20.13038442409143,
+        -22.036778678068302,
+        -16.707347649402227,
+        -19.02570243421533
+      ],
+      "encoding_ms_change_pct": -5.809204911355237,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -13.73063406331234,
+        3.12107584551351
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -3.1227613029965795,
+        9.289027454713406,
+        -3.756499130192026,
+        -18.180125509440316,
+        -1.6513180220264267,
+        -5.923551491079138
+      ],
+      "verification_ms_change_pct": -8.661869221790763,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -19.391830689520596,
+        1.6717719691707433
+      ],
+      "verification_ms_paired_changes_pct": [
+        -13.037426625200954,
+        5.7724994098808935,
+        -2.284641964297718,
+        -18.06646507196501,
+        -20.67692742252525,
+        -4.175417924543556
+      ],
+      "queue_p95_ms_change_pct": -8.661915879478155,
+      "total_ms_change_pct": -14.466945566563538,
+      "total_ms_paired_bootstrap_95_pct": [
+        -16.83692002193761,
+        -10.363629250975437
+      ],
+      "total_ms_paired_changes_pct": [
+        -13.075087053234736,
+        -7.6538590392866475,
+        -11.414831889297927,
+        -18.341842218814463,
+        -15.933885135856984,
+        -12.526946929024142
+      ],
+      "peak_rss_kib_change_pct": -1.1633614765364175,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -1.9868196241152103,
+        -0.10399643440796025
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -0.672136008698232,
+        -0.5202198665096192,
+        -1.9947198591962478,
+        -2.1349190875414314,
+        0.099245732433495,
+        -0.06873527101335375
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 2,
+      "length": 1000,
+      "invalid": 1,
+      "pattern": "prefix",
+      "baseline": "upstream",
+      "setup_ms_change_pct": 1.716948117993078,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -2.7117877500913545,
+        9.724514902443149
+      ],
+      "setup_ms_paired_changes_pct": [
+        -4.342107640981618,
+        9.991760216792468,
+        3.586503165701216,
+        -0.7203009844028996,
+        -0.6723610910188249,
+        0.47622828217541713
+      ],
+      "generation_ms_change_pct": -35.386564245952215,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -39.69322526672475,
+        -24.568120525450475
+      ],
+      "generation_ms_paired_changes_pct": [
+        -39.69322526672475,
+        -36.288304417628225,
+        -38.82458552255225,
+        -32.921782280025326,
+        -40.812140400831254,
+        -15.220986981324192
+      ],
+      "encoding_ms_change_pct": -68.50739976031745,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -74.61346568066483,
+        -64.9037340017638
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -78.2524865565557,
+        -69.30616141821146,
+        -67.8102711928643,
+        -67.70791680739434,
+        -67.66459545556148,
+        -62.598669430821104
+      ],
+      "verification_ms_change_pct": -28.84413548270558,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -35.113119750722674,
+        -21.482664825034448
+      ],
+      "verification_ms_paired_changes_pct": [
+        -25.110805107199475,
+        -25.095389849702844,
+        -22.689355970300053,
+        -37.01827313887887,
+        -33.16950374567218,
+        -20.253784075387415
+      ],
+      "queue_p95_ms_change_pct": -28.844158071280667,
+      "total_ms_change_pct": -23.042607813390237,
+      "total_ms_paired_bootstrap_95_pct": [
+        -26.993510903914697,
+        -17.800948226221347
+      ],
+      "total_ms_paired_changes_pct": [
+        -27.239908200943987,
+        -22.70412411466589,
+        -22.499629749827378,
+        -25.136308985000365,
+        -27.64749207408379,
+        -12.734814724001343
+      ],
+      "peak_rss_kib_change_pct": -2.1458814472671284,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -2.8404743687834744,
+        -0.897683397683402
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -2.194417709335905,
+        -2.0785219399538146,
+        -2.213240954580442,
+        -2.8691660290742105,
+        -0.34856700232378524,
+        -2.065404475043031
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": -6.115701911886373,
+      "proof_bytes_change_pct": -8.001401390610685,
+      "verifier_bytes_change_pct": -7.205465378252551,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 2,
+      "length": 1000,
+      "invalid": 1,
+      "pattern": "prefix",
+      "baseline": "dense",
+      "setup_ms_change_pct": 2.9461294099695445,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -2.7229565926248256,
+        9.734815095053161
+      ],
+      "setup_ms_paired_changes_pct": [
+        0.237927568871954,
+        10.90684933671593,
+        6.744736894694259,
+        -2.7229565926248256,
+        4.219059250196433,
+        -1.8446469833702128
+      ],
+      "generation_ms_change_pct": -13.709543850141415,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -16.33179586217115,
+        -8.880069701948978
+      ],
+      "generation_ms_paired_changes_pct": [
+        -12.243696544341864,
+        -16.19956204205191,
+        -14.769912335656677,
+        -16.462548990090543,
+        -16.327731101489395,
+        -3.3368577573045233
+      ],
+      "encoding_ms_change_pct": -12.522649814280562,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -23.586860261742615,
+        -2.705488607511408
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -31.233463016387454,
+        -13.494888252976377,
+        -7.018267449027816,
+        -2.1839048839934594,
+        -6.544536698154724,
+        0.46667937862769904
+      ],
+      "verification_ms_change_pct": -11.684874198120433,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -14.50049011535578,
+        -6.434001479074558
+      ],
+      "verification_ms_paired_changes_pct": [
+        -2.753301606451375,
+        -9.64224770769343,
+        -6.434001479074558,
+        -16.18150326675255,
+        -12.562319583369884,
+        -14.882438368935569
+      ],
+      "queue_p95_ms_change_pct": -11.685007121005809,
+      "total_ms_change_pct": -7.388312726483592,
+      "total_ms_paired_bootstrap_95_pct": [
+        -10.255222030960331,
+        -5.2343002926924065
+      ],
+      "total_ms_paired_changes_pct": [
+        -6.898526595913346,
+        -7.2213760446998005,
+        -4.204265287205111,
+        -10.827294418569078,
+        -10.020162175392711,
+        -5.738307925273611
+      ],
+      "peak_rss_kib_change_pct": -2.2775321929655923,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -2.9518532670997355,
+        -1.1838306063522652
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -2.175587216018482,
+        -2.3603914795624625,
+        -2.7745885954841176,
+        -3.1285768790538016,
+        -0.9432146294513943,
+        -1.424446583253125
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 4,
+      "length": 1000,
+      "invalid": 3,
+      "pattern": "prefix",
+      "baseline": "upstream",
+      "setup_ms_change_pct": 0.8942765608577652,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -6.934652013568254,
+        10.426296909006538
+      ],
+      "setup_ms_paired_changes_pct": [
+        4.142919103951659,
+        -1.064230935864685,
+        14.642393880676185,
+        1.6550989842584185,
+        -11.597583740823803,
+        0.14021714689747
+      ],
+      "generation_ms_change_pct": -35.097100008969996,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -41.75837294970051,
+        -30.567747901797972
+      ],
+      "generation_ms_paired_changes_pct": [
+        -31.919416290905833,
+        -44.94905441644167,
+        -33.728890396691746,
+        -29.57883089706318,
+        -38.3554834074116,
+        -31.545259885665857
+      ],
+      "encoding_ms_change_pct": -68.05981231065729,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -72.55841800228077,
+        -66.2075559667559
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -72.55841800228077,
+        -68.07645591697724,
+        -67.14851655000666,
+        -67.66928181271446,
+        -64.68753710399763,
+        -68.04303190411834
+      ],
+      "verification_ms_change_pct": -30.62343855772832,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -32.84462129299147,
+        -22.954060932994835
+      ],
+      "verification_ms_paired_changes_pct": [
+        -25.038114731927553,
+        -32.312767582239466,
+        -22.8624342938325,
+        -23.685088647722974,
+        -27.624208001345174,
+        -32.8601119925401
+      ],
+      "queue_p95_ms_change_pct": -30.62169445324887,
+      "total_ms_change_pct": -27.4306720469911,
+      "total_ms_paired_bootstrap_95_pct": [
+        -33.3818743983735,
+        -24.1572493345651
+      ],
+      "total_ms_paired_changes_pct": [
+        -25.576481933809557,
+        -35.51821911168892,
+        -23.985806807064403,
+        -23.975035168934454,
+        -29.950088387878537,
+        -27.452381206607257
+      ],
+      "peak_rss_kib_change_pct": -1.780388612742878,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -2.1989906272530613,
+        -1.1820330969267157
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -1.4960346070656105,
+        -2.1989906272530613,
+        -1.504440819285846,
+        -0.893671347802294,
+        -2.6473254759746156,
+        -1.4960346070656105
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": -6.115701911886373,
+      "proof_bytes_change_pct": -8.001401390610685,
+      "verifier_bytes_change_pct": -7.205465378252551,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 4,
+      "length": 1000,
+      "invalid": 3,
+      "pattern": "prefix",
+      "baseline": "dense",
+      "setup_ms_change_pct": -3.07974827462546,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -6.026524864344984,
+        6.681893384078652
+      ],
+      "setup_ms_paired_changes_pct": [
+        -0.09262290029028453,
+        -6.4309877022239785,
+        11.396656095916335,
+        -4.062797493463077,
+        -4.630936416057352,
+        -2.9414855290389785
+      ],
+      "generation_ms_change_pct": -20.728848618470074,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -23.025656004306473,
+        -12.849547346805501
+      ],
+      "generation_ms_paired_changes_pct": [
+        -23.025656004306473,
+        -23.241550815932964,
+        -17.760909213562314,
+        -17.372379012282714,
+        -22.353092935427675,
+        -11.337370918232626
+      ],
+      "encoding_ms_change_pct": -3.231747833637044,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -13.458896734238879,
+        19.801972984075398
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -1.8904984870327879,
+        -0.2442972373736696,
+        -4.529267716022167,
+        -13.954693998048818,
+        40.57220348276487,
+        -12.960833262032612
+      ],
+      "verification_ms_change_pct": -16.42275311910125,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -27.599171088137055,
+        -3.92186615530693
+      ],
+      "verification_ms_paired_changes_pct": [
+        -29.91034671145626,
+        -19.293252681938945,
+        -9.036816252351754,
+        -0.5274372396815719,
+        -16.65498293374641,
+        -16.24167056016368
+      ],
+      "queue_p95_ms_change_pct": -16.422901291289506,
+      "total_ms_change_pct": -13.808591911726909,
+      "total_ms_paired_bootstrap_95_pct": [
+        -19.463023460023233,
+        -11.115898434534444
+      ],
+      "total_ms_paired_changes_pct": [
+        -21.81329786939632,
+        -18.087055748075286,
+        -9.909797804740538,
+        -10.074159740324696,
+        -15.0975110359436,
+        -13.480266211820812
+      ],
+      "peak_rss_kib_change_pct": -1.4329766007618372,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -2.270671250226164,
+        -0.7397935884555618
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -1.1932742722834955,
+        -1.327514093471538,
+        -1.1640596580574702,
+        -0.3118693817648177,
+        -2.8586936855436895,
+        -1.1932742722834955
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 8,
+      "length": 1000,
+      "invalid": 7,
+      "pattern": "prefix",
+      "baseline": "upstream",
+      "setup_ms_change_pct": -1.684207481824107,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -5.715698022612203,
+        -0.08012853761925065
+      ],
+      "setup_ms_paired_changes_pct": [
+        -5.0982936545066355,
+        -7.444336996663347,
+        -2.7835942769962374,
+        1.8603701311364018,
+        -1.0784023285221878,
+        -1.9040399898252791
+      ],
+      "generation_ms_change_pct": -36.42679833828696,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -38.843633165767834,
+        -30.1997264499986
+      ],
+      "generation_ms_paired_changes_pct": [
+        -30.1997264499986,
+        -36.75932222892732,
+        -36.5912430217085,
+        -39.975035058174946,
+        -28.947532617691685,
+        -35.22198330438579
+      ],
+      "encoding_ms_change_pct": -66.27262487848405,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -69.64874383442942,
+        -64.28465686501089
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -63.67431679489673,
+        -66.66884030591758,
+        -67.18680708860383,
+        -70.14571679271793,
+        -64.80861729535097,
+        -67.95669550819035
+      ],
+      "verification_ms_change_pct": -20.900192008533235,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -28.71831311224774,
+        -6.459913911580917
+      ],
+      "verification_ms_paired_changes_pct": [
+        -4.485104778057614,
+        -8.365583786712849,
+        -25.174324025232963,
+        -20.23742910594597,
+        -25.224316342870846,
+        -31.878410365407472
+      ],
+      "queue_p95_ms_change_pct": -20.9001961243943,
+      "total_ms_change_pct": -28.05552741208437,
+      "total_ms_paired_bootstrap_95_pct": [
+        -31.488328660671193,
+        -23.522323636465213
+      ],
+      "total_ms_paired_changes_pct": [
+        -21.084922643959214,
+        -25.895586828486895,
+        -29.920303968052274,
+        -31.201674824249626,
+        -26.277847040771142,
+        -32.0825127024683
+      ],
+      "peak_rss_kib_change_pct": -3.342352379436575,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -3.6365083154292988,
+        -2.847544392897139
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -3.8669637173774696,
+        -2.847088931541908,
+        -2.847544392897139,
+        -3.4060162342829825,
+        -3.3577339274347584,
+        -2.8967053955117006
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": -6.115701911886373,
+      "proof_bytes_change_pct": -8.001401390610685,
+      "verifier_bytes_change_pct": -7.205465378252551,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 8,
+      "length": 1000,
+      "invalid": 7,
+      "pattern": "prefix",
+      "baseline": "dense",
+      "setup_ms_change_pct": -1.4300694687419901,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -7.009364023090114,
+        6.3943239447587175
+      ],
+      "setup_ms_paired_changes_pct": [
+        11.414850005586864,
+        -5.691821455934143,
+        -2.997697925458054,
+        -2.1947120660274155,
+        -10.260557677533189,
+        -4.800531785356055
+      ],
+      "generation_ms_change_pct": -19.95704661665868,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -27.806953798956734,
+        -9.562285101339551
+      ],
+      "generation_ms_paired_changes_pct": [
+        -9.516764229195129,
+        -10.975485682519448,
+        -24.523998934406432,
+        -18.018198440986033,
+        -16.33439866041688,
+        -29.70823303875203
+      ],
+      "encoding_ms_change_pct": 0.8578489478817675,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -4.951793979217777,
+        6.98917837779498
+      ],
+      "encoding_ms_paired_changes_pct": [
+        8.81751815842522,
+        -7.696376406391636,
+        1.9078042482183255,
+        -0.5706394005044468,
+        4.158754537366249,
+        2.3960954839786552
+      ],
+      "verification_ms_change_pct": -7.602449939007738,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -15.557673869044386,
+        8.472380762034359
+      ],
+      "verification_ms_paired_changes_pct": [
+        8.791965981006623,
+        -11.167211785059994,
+        -2.251447103735804,
+        -9.318776831548137,
+        -10.17421332442291,
+        -16.09016029293552
+      ],
+      "queue_p95_ms_change_pct": -7.60249749150792,
+      "total_ms_change_pct": -12.061504539274903,
+      "total_ms_paired_bootstrap_95_pct": [
+        -19.208890976657234,
+        -5.829605749100053
+      ],
+      "total_ms_paired_changes_pct": [
+        -1.7427503351405638,
+        -9.72307081039503,
+        -14.256930661327127,
+        -12.435485742858255,
+        -13.234427507328661,
+        -22.599877331432772
+      ],
+      "peak_rss_kib_change_pct": -3.211411267830111,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -3.8181242078580535,
+        -1.83463994180878
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -3.6061911600446805,
+        -3.311047437121939,
+        -1.3322502030869265,
+        -3.8498098859315544,
+        -2.3319395303956214,
+        -3.373455812480197
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 64,
+      "length": 1000,
+      "invalid": 1,
+      "pattern": "suffix",
+      "baseline": "upstream",
+      "setup_ms_change_pct": -2.9947240707839273,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -5.157547617055291,
+        -0.44267257971014606
+      ],
+      "setup_ms_paired_changes_pct": [
+        -4.50755597033885,
+        -3.3477758171853944,
+        -4.789894289738039,
+        -3.3196784392754752,
+        -5.2427382496555985,
+        0.27627827264364857
+      ],
+      "generation_ms_change_pct": -36.53800724969247,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -38.174543579899144,
+        -29.46430430569412
+      ],
+      "generation_ms_paired_changes_pct": [
+        -32.65851678488387,
+        -38.79039027932011,
+        -36.44124369959388,
+        -35.5605760536986,
+        -27.399347580679965,
+        -36.63325909039602
+      ],
+      "encoding_ms_change_pct": -63.86737517943855,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -65.04080460955792,
+        -60.48285285296223
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -60.12103406523358,
+        -59.73068410786746,
+        -65.04080460955792,
+        -64.68942923028811,
+        -64.44830822285266,
+        -64.67539082037206
+      ],
+      "verification_ms_change_pct": -56.38859977343568,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -60.01888027980722,
+        -54.05689689468765
+      ],
+      "verification_ms_paired_changes_pct": [
+        -57.06956248054256,
+        -53.27060561073367,
+        -54.82363829088652,
+        -57.3390562091613,
+        -54.81288520419657,
+        -62.55709743624589
+      ],
+      "queue_p95_ms_change_pct": -54.2384902418559,
+      "total_ms_change_pct": -43.13119038809285,
+      "total_ms_paired_bootstrap_95_pct": [
+        -45.369544315578224,
+        -38.87664469062139
+      ],
+      "total_ms_paired_changes_pct": [
+        -41.40932307766872,
+        -43.63480623590945,
+        -43.02323037787623,
+        -43.585626360488185,
+        -37.77932116257685,
+        -46.67634004080603
+      ],
+      "peak_rss_kib_change_pct": -3.8195535994970164,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -4.485280919045054,
+        -3.5345137515728875
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -3.6813681368136786,
+        -4.6176628971459355,
+        -3.392953442387203,
+        -3.8192262813032896,
+        -3.676074060758583,
+        -4.352898940944172
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": -6.115701911886373,
+      "proof_bytes_change_pct": -8.001401390610685,
+      "verifier_bytes_change_pct": -7.205465378252551,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 64,
+      "length": 1000,
+      "invalid": 1,
+      "pattern": "suffix",
+      "baseline": "dense",
+      "setup_ms_change_pct": -1.2280856542317253,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -4.487501052065257,
+        2.006138107874156
+      ],
+      "setup_ms_paired_changes_pct": [
+        -4.1741461504692605,
+        3.2306122601069465,
+        0.9557022428035911,
+        -5.732645771495381,
+        2.006138107874156,
+        -0.5399899451791312
+      ],
+      "generation_ms_change_pct": -22.287198400790377,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -27.224513859005796,
+        -10.767667866656305
+      ],
+      "generation_ms_paired_changes_pct": [
+        -12.556560690588048,
+        -27.37903445944999,
+        -27.069407011395974,
+        -21.130588857934228,
+        -8.954580597115648,
+        -24.706595114384466
+      ],
+      "encoding_ms_change_pct": -1.3841492393181887,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -7.100608669680886,
+        8.827225346443202
+      ],
+      "encoding_ms_paired_changes_pct": [
+        4.07473545003576,
+        13.629072697266142,
+        -3.1104693594287802,
+        -6.023078766113798,
+        -4.5533886615292225,
+        -12.805965722202794
+      ],
+      "verification_ms_change_pct": -47.68018542341599,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -57.18376112159403,
+        -45.79787198999853
+      ],
+      "verification_ms_paired_changes_pct": [
+        -47.485596768299295,
+        -46.45731233682,
+        -47.87247986562778,
+        -59.57335790997662,
+        -44.82042327643768,
+        -54.573581578026875
+      ],
+      "queue_p95_ms_change_pct": -47.680189500738855,
+      "total_ms_change_pct": -32.83180133065016,
+      "total_ms_paired_bootstrap_95_pct": [
+        -35.561408561328,
+        -23.170654753355635
+      ],
+      "total_ms_paired_changes_pct": [
+        -24.690153160667283,
+        -32.795352613388026,
+        -33.339938703893026,
+        -36.47108370563493,
+        -21.637612892505086,
+        -35.282696511538646
+      ],
+      "peak_rss_kib_change_pct": 0.0,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -1.3601816665121835,
+        0.430469773535469
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        0.22008897213767753,
+        -1.4968949856335123,
+        0.5848774096949283,
+        0.24791842080642557,
+        -0.09787928221859366,
+        -1.2234683473908659
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 64,
+      "length": 1000,
+      "invalid": 32,
+      "pattern": "spread",
+      "baseline": "upstream",
+      "setup_ms_change_pct": 0.7537203339287091,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -1.6063336026995834,
+        6.636215578120863
+      ],
+      "setup_ms_paired_changes_pct": [
+        0.7314773104079908,
+        0.7759659543365549,
+        -2.1875390907731607,
+        11.206525114750022,
+        1.1481834672695257,
+        -0.175132675649603
+      ],
+      "generation_ms_change_pct": -36.68757194041012,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -39.38422092603824,
+        -30.74771248130318
+      ],
+      "generation_ms_paired_changes_pct": [
+        -40.43363436051277,
+        -35.91512184505311,
+        -34.51018695852661,
+        -26.083799708231826,
+        -33.37386774248357,
+        -38.33680864523825
+      ],
+      "encoding_ms_change_pct": -63.595319474719346,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -65.12098571128242,
+        -62.07779075453785
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -62.43592046383699,
+        -65.42925679962586,
+        -62.145492526183446,
+        -63.334424545061374,
+        -65.11080112471876,
+        -62.01006130555092
+      ],
+      "verification_ms_change_pct": -19.11297323869292,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -30.154831151731166,
+        -11.459145552325623
+      ],
+      "verification_ms_paired_changes_pct": [
+        -21.00493861633417,
+        -21.11493023818397,
+        -15.532549966932518,
+        -11.012764710565214,
+        -15.525531699060958,
+        -34.019089748019994
+      ],
+      "queue_p95_ms_change_pct": -15.184434564355943,
+      "total_ms_change_pct": -31.885011588999813,
+      "total_ms_paired_bootstrap_95_pct": [
+        -35.69196025755925,
+        -24.83684329236253
+      ],
+      "total_ms_paired_changes_pct": [
+        -34.369928000455666,
+        -31.517724029539984,
+        -28.35381684598405,
+        -21.71308277295081,
+        -27.856412280381228,
+        -36.96615728905401
+      ],
+      "peak_rss_kib_change_pct": -3.965846534097295,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -4.146522452834434,
+        -3.7012052527433004
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -4.1374977562376625,
+        -3.9996404817544517,
+        -3.577857785778582,
+        -4.293622575273415,
+        -3.9320541050644864,
+        -3.962484293663615
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": -6.115701911886373,
+      "proof_bytes_change_pct": -8.001401390610685,
+      "verifier_bytes_change_pct": -7.205465378252551,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 64,
+      "length": 1000,
+      "invalid": 32,
+      "pattern": "spread",
+      "baseline": "dense",
+      "setup_ms_change_pct": -3.1651830438807815,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -26.198095015746702,
+        2.081570535970023
+      ],
+      "setup_ms_paired_changes_pct": [
+        -7.945393136523582,
+        -38.42357718107572,
+        4.782881842830711,
+        5.083741464508473,
+        -4.332003113674876,
+        0.7101066292469316
+      ],
+      "generation_ms_change_pct": -21.708155786911455,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -29.32491131884011,
+        -13.112270866596376
+      ],
+      "generation_ms_paired_changes_pct": [
+        -21.793697280552404,
+        -34.77399945058287,
+        -18.6747423030882,
+        -7.260669363627414,
+        -23.597780537644553,
+        -23.283809545351364
+      ],
+      "encoding_ms_change_pct": -5.337055014867131,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -29.791095780668254,
+        0.5553883298048845
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -5.228680432422572,
+        -41.90900353190495,
+        0.5553883298048845,
+        0.33902252701101254,
+        -1.5891824020682788,
+        -10.039407151233116
+      ],
+      "verification_ms_change_pct": -7.427919721522247,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -10.9873675219193,
+        2.4291533679909882
+      ],
+      "verification_ms_paired_changes_pct": [
+        -10.9873675219193,
+        -10.723537894555301,
+        -0.4270009348306014,
+        2.968744734641282,
+        -12.599462904285764,
+        -10.077544515235958
+      ],
+      "queue_p95_ms_change_pct": -7.427922109902041,
+      "total_ms_change_pct": -16.213415730068135,
+      "total_ms_paired_bootstrap_95_pct": [
+        -24.25682551758236,
+        -7.4387556943745325
+      ],
+      "total_ms_paired_changes_pct": [
+        -17.43053504133554,
+        -27.404769469842417,
+        -11.50578179613947,
+        -3.351438625282821,
+        -18.937057905511935,
+        -18.189762343823446
+      ],
+      "peak_rss_kib_change_pct": -0.7270108935498065,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -1.074722074560286,
+        -0.33101776306587727
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -0.8539868188990996,
+        -0.674199097968109,
+        -0.5662041119413375,
+        -0.49134300421150856,
+        -0.33101776306587727,
+        -1.4686924493554354
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 64,
+      "length": 1000,
+      "invalid": 63,
+      "pattern": "suffix",
+      "baseline": "upstream",
+      "setup_ms_change_pct": -1.7687040577322732,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -6.2818306260256085,
+        2.725044269573851
+      ],
+      "setup_ms_paired_changes_pct": [
+        4.057218973981924,
+        -0.7031384564231691,
+        -7.0135068848691695,
+        -1.075093292083551,
+        2.725044269573851,
+        -2.8143807032544155
+      ],
+      "generation_ms_change_pct": -29.780227713240205,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -33.36472915230099,
+        -26.59554155028475
+      ],
+      "generation_ms_paired_changes_pct": [
+        -34.797532549719655,
+        -31.84650880455685,
+        -29.73686941222713,
+        -24.331053590151363,
+        -29.20630725361788,
+        -33.826060344089306
+      ],
+      "encoding_ms_change_pct": -62.73246568861133,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -66.14454129437743,
+        -60.670785978186856
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -65.0624922967808,
+        -67.03434347786073,
+        -61.73051691560515,
+        -62.35140541258228,
+        -60.87365286034245,
+        -60.47672300611898
+      ],
+      "verification_ms_change_pct": -24.375294930653602,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -32.93584059603513,
+        -9.324399841828178
+      ],
+      "verification_ms_paired_changes_pct": [
+        -33.56416629287057,
+        -21.14976451801279,
+        -7.277107765101743,
+        -21.62576967643144,
+        -22.578229877187074,
+        -26.91672185024182
+      ],
+      "queue_p95_ms_change_pct": -20.80478195990598,
+      "total_ms_change_pct": -26.193123080670844,
+      "total_ms_paired_bootstrap_95_pct": [
+        -33.4857193532206,
+        -23.32421227368321
+      ],
+      "total_ms_paired_changes_pct": [
+        -34.86528157180119,
+        -28.736507572374435,
+        -22.77821066259882,
+        -24.326487330924206,
+        -27.39193173462938,
+        -31.744167703594563
+      ],
+      "peak_rss_kib_change_pct": -3.951484056796961,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -4.057247012759058,
+        -3.8097166902945623
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -4.10768055368298,
+        -4.109095818893738,
+        -3.794844059852176,
+        -3.9290697151086906,
+        -4.005400540054005,
+        -3.6903690369036957
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": -6.115701911886373,
+      "proof_bytes_change_pct": -8.001401390610685,
+      "verifier_bytes_change_pct": -7.205465378252551,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 64,
+      "length": 1000,
+      "invalid": 63,
+      "pattern": "suffix",
+      "baseline": "dense",
+      "setup_ms_change_pct": -3.128443027120753,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -4.733932152344689,
+        2.0115907974242786
+      ],
+      "setup_ms_paired_changes_pct": [
+        2.8551307418951177,
+        -2.66576424286884,
+        -4.829873333467716,
+        1.0488336756967254,
+        -4.841247585276697,
+        2.579889642837485
+      ],
+      "generation_ms_change_pct": -13.926063704552917,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -20.621071079407393,
+        -8.488642826958637
+      ],
+      "generation_ms_paired_changes_pct": [
+        -24.874835844808064,
+        -15.97959048853561,
+        -15.824319599857361,
+        -5.373769104933168,
+        -14.427820211879961,
+        -19.122384326222953
+      ],
+      "encoding_ms_change_pct": 0.3004879515327019,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -16.54822451389517,
+        6.867643993276129
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -1.420544411497493,
+        -2.899779540541103,
+        2.246580566148859,
+        9.777681067079701,
+        -25.360892672111447,
+        -0.5242246561142916
+      ],
+      "verification_ms_change_pct": -10.242387604588355,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -14.957092496514623,
+        4.433909124091229
+      ],
+      "verification_ms_paired_changes_pct": [
+        -13.407795812565748,
+        4.433909124091229,
+        5.095105176836823,
+        -11.065162292586784,
+        -8.594613939029783,
+        -16.467950339047942
+      ],
+      "queue_p95_ms_change_pct": -10.242386754618927,
+      "total_ms_change_pct": -11.036160740323464,
+      "total_ms_paired_bootstrap_95_pct": [
+        -17.058060623651794,
+        -7.530638179112237
+      ],
+      "total_ms_paired_changes_pct": [
+        -20.386471053702216,
+        -8.461479630069702,
+        -7.920815525462233,
+        -7.050439989065671,
+        -12.386447323062766,
+        -17.5244511989594
+      ],
+      "peak_rss_kib_change_pct": -0.5336502609992522,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -1.0048035643840048,
+        0.12664759135043724
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        0.1360991177022708,
+        -0.9668123082643865,
+        -0.3408188991082639,
+        0.12664759135043724,
+        -1.1538996246350575,
+        -0.432699018285021
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 16,
+      "length": 100000,
+      "invalid": 1,
+      "pattern": "spread",
+      "baseline": "upstream",
+      "setup_ms_change_pct": 0.1928909014905722,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -13.246446257845212,
+        20.965795287805488
+      ],
+      "setup_ms_paired_changes_pct": [
+        -3.235608562849368,
+        -2.420084445280979,
+        -0.10020382412548878,
+        19.426845621359632,
+        -19.313453882014077,
+        27.312200617520087
+      ],
+      "generation_ms_change_pct": -31.42271953111232,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -33.68695580560201,
+        -19.667154351253625
+      ],
+      "generation_ms_paired_changes_pct": [
+        -29.46506330649894,
+        -32.806938623034554,
+        -31.020109415288943,
+        -19.233337954797,
+        -24.629431238528866,
+        -33.72337220352939
+      ],
+      "encoding_ms_change_pct": -57.11015549880628,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -62.12346282981414,
+        -51.38760314714317
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -51.38760314714317,
+        -62.12346282981414,
+        -57.00173361053802,
+        -55.49844843170175,
+        -54.88479434742348,
+        -57.358050444598064
+      ],
+      "verification_ms_change_pct": -26.29230497329049,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -33.4229523622389,
+        -16.89713831056433
+      ],
+      "verification_ms_paired_changes_pct": [
+        -15.561643256403912,
+        -18.516142947002322,
+        -25.94744679763199,
+        -27.090326281318198,
+        -23.225924143659483,
+        -34.041673631383695
+      ],
+      "queue_p95_ms_change_pct": -26.292311456774044,
+      "total_ms_change_pct": -28.977479569224652,
+      "total_ms_paired_bootstrap_95_pct": [
+        -32.35434386060126,
+        -23.79869496552872
+      ],
+      "total_ms_paired_changes_pct": [
+        -24.90677330975599,
+        -28.379805466464138,
+        -28.753776780369723,
+        -23.79869496552872,
+        -24.65125098815646,
+        -32.510036881147585
+      ],
+      "peak_rss_kib_change_pct": -3.3948118158644514,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -3.658938907716758,
+        -3.25095969289827
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -3.4243295019157127,
+        -3.5628598848368553,
+        -3.47867810232112,
+        -3.7550236938395987,
+        -3.25095969289827,
+        -3.4961685823754807
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": -4.839715333236438,
+      "proof_bytes_change_pct": -8.001401390610685,
+      "verifier_bytes_change_pct": -7.205596532706105,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 16,
+      "length": 100000,
+      "invalid": 1,
+      "pattern": "spread",
+      "baseline": "dense",
+      "setup_ms_change_pct": 2.5530795009855556,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -7.29286916739631,
+        25.88847424606533
+      ],
+      "setup_ms_paired_changes_pct": [
+        -2.522521966309632,
+        1.6448245171126974,
+        -2.5399867090157846,
+        15.439271780336018,
+        -9.884575688894015,
+        36.49515782513053
+      ],
+      "generation_ms_change_pct": -20.554006831200546,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -20.708582556998667,
+        -11.069809124369645
+      ],
+      "generation_ms_paired_changes_pct": [
+        -20.399181334802797,
+        -20.708582556998667,
+        -17.289253800964687,
+        -11.069809124369645,
+        -12.376283469140004,
+        -20.380293021164352
+      ],
+      "encoding_ms_change_pct": 1.3521854247510845,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -20.91502337494565,
+        10.977050181184467
+      ],
+      "encoding_ms_paired_changes_pct": [
+        10.977050181184467,
+        -9.17612427861364,
+        -4.53730590895709,
+        -9.048298888342021,
+        -29.97151028906191,
+        -0.8153647390367169
+      ],
+      "verification_ms_change_pct": -15.316788148478267,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -21.782562948994865,
+        -10.017378358600626
+      ],
+      "verification_ms_paired_changes_pct": [
+        -10.017378358600626,
+        -17.97779875863964,
+        -12.132413635604555,
+        -22.02594736501805,
+        -10.015413715216193,
+        -11.797849816090544
+      ],
+      "queue_p95_ms_change_pct": -15.316778395900998,
+      "total_ms_change_pct": -17.183719607211756,
+      "total_ms_paired_bootstrap_95_pct": [
+        -18.652851654160298,
+        -12.334518129796324
+      ],
+      "total_ms_paired_changes_pct": [
+        -15.682550259916116,
+        -18.652851654160298,
+        -14.265102764143322,
+        -13.670673885365714,
+        -11.071545310375697,
+        -15.470287944466165
+      ],
+      "peak_rss_kib_change_pct": -0.24773170656179344,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -0.5689548546691459,
+        -0.018606959002664958
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -0.3336216483380672,
+        -0.5689548546691459,
+        -0.03726939561463638,
+        -0.37874084192226487,
+        -0.3644449935141125,
+        -0.018606959002664958
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 65,
+      "length": 1000,
+      "invalid": 1,
+      "pattern": "suffix",
+      "baseline": "upstream",
+      "setup_ms_change_pct": 4.40968125881982,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -3.609653315763728,
+        15.82784572931828
+      ],
+      "setup_ms_paired_changes_pct": [
+        9.582620949451904,
+        -6.401358243013844,
+        -0.828387207533543,
+        24.532683317207415,
+        -0.7368644363749066,
+        9.376672538600616
+      ],
+      "generation_ms_change_pct": -35.504330088083115,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -36.36091932088319,
+        -33.20696373614512
+      ],
+      "generation_ms_paired_changes_pct": [
+        -35.52804152393115,
+        -36.56499630494954,
+        -31.18325145955313,
+        -34.494324923865385,
+        -34.418705004286885,
+        -36.35579988149832
+      ],
+      "encoding_ms_change_pct": -63.890432141354836,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -68.34020469132423,
+        -62.245547995557416
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -62.99025295695133,
+        -64.5066317763702,
+        -60.8277195354325,
+        -70.18710812993251,
+        -67.67571221676405,
+        -61.68234181871766
+      ],
+      "verification_ms_change_pct": -78.41178069971491,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -79.31393743974297,
+        -77.6465478310842
+      ],
+      "verification_ms_paired_changes_pct": [
+        -78.08261230045099,
+        -79.1847661880511,
+        -77.6465478310842,
+        -77.2285994050224,
+        -78.29641559341748,
+        -79.44062463863247
+      ],
+      "queue_p95_ms_change_pct": -77.30414103251289,
+      "total_ms_change_pct": -50.37355561878487,
+      "total_ms_paired_bootstrap_95_pct": [
+        -51.6580297429386,
+        -48.321574674249234
+      ],
+      "total_ms_paired_changes_pct": [
+        -50.09449421960961,
+        -51.60806998302194,
+        -47.16756016643126,
+        -50.0160373235309,
+        -49.84399626936139,
+        -51.7079375966373
+      ],
+      "peak_rss_kib_change_pct": -4.071415913521181,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -4.381534644692541,
+        -4.0382783598786105
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        -4.093567251461994,
+        -4.036152585175667,
+        -4.049264575580369,
+        -4.356892497448861,
+        -4.381534644692541,
+        -4.047956113962126
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": -6.115701911886373,
+      "proof_bytes_change_pct": -8.001401390610685,
+      "verifier_bytes_change_pct": -7.205465378252551,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    },
+    {
+      "clients": 65,
+      "length": 1000,
+      "invalid": 1,
+      "pattern": "suffix",
+      "baseline": "dense",
+      "setup_ms_change_pct": -0.9358825240403434,
+      "setup_ms_paired_bootstrap_95_pct": [
+        -4.317067812001751,
+        7.508539272790737
+      ],
+      "setup_ms_paired_changes_pct": [
+        -2.360727869991597,
+        -1.92718466970756,
+        -0.38737770101586744,
+        15.5881540475302,
+        -4.317067812001751,
+        7.928055162136882
+      ],
+      "generation_ms_change_pct": -19.02187589583526,
+      "generation_ms_paired_bootstrap_95_pct": [
+        -27.74086831105459,
+        -15.834212808146631
+      ],
+      "generation_ms_paired_changes_pct": [
+        -19.76693303045618,
+        -19.369962647681426,
+        -13.284136537675362,
+        -34.084470896098416,
+        -18.929856636583665,
+        -17.945584226039035
+      ],
+      "encoding_ms_change_pct": -0.9233890979591375,
+      "encoding_ms_paired_bootstrap_95_pct": [
+        -22.069203188359253,
+        5.886267617710206
+      ],
+      "encoding_ms_paired_changes_pct": [
+        -3.3931138921135306,
+        0.7846690554339508,
+        -5.0375641346403714,
+        -29.800433876277367,
+        -2.2423073360310464,
+        6.121391029200973
+      ],
+      "verification_ms_change_pct": -31.965151161823723,
+      "verification_ms_paired_bootstrap_95_pct": [
+        -37.18939512230407,
+        -29.127400617660815
+      ],
+      "verification_ms_paired_changes_pct": [
+        -32.21236986951315,
+        -32.18672679553679,
+        -32.261469500848165,
+        -41.22232349884144,
+        -32.44028181243929,
+        -28.44263583405422
+      ],
+      "queue_p95_ms_change_pct": -31.965166211367745,
+      "total_ms_change_pct": -20.515622468022965,
+      "total_ms_paired_bootstrap_95_pct": [
+        -28.31733593245541,
+        -17.716359132681735
+      ],
+      "total_ms_paired_changes_pct": [
+        -21.291175423504605,
+        -20.77305866701604,
+        -16.178154432460488,
+        -34.4775393805806,
+        -20.62257101537286,
+        -18.837679830689712
+      ],
+      "peak_rss_kib_change_pct": -0.4070556309362261,
+      "peak_rss_kib_paired_bootstrap_95_pct": [
+        -0.8731617647058876,
+        0.01386001386001201
+      ],
+      "peak_rss_kib_paired_changes_pct": [
+        0.28722320022236403,
+        -0.7605607990470054,
+        -0.21194249907851015,
+        -0.9329044117647012,
+        -0.6444782028264928,
+        -0.37207165824528765
+      ],
+      "setup_bytes_change_pct": 0.0,
+      "client_bytes_change_pct": 0.0,
+      "proof_bytes_change_pct": 0.0,
+      "verifier_bytes_change_pct": 0.0,
+      "request_bytes_change_pct": 0.0,
+      "response_bytes_change_pct": 0.0
+    }
+  ]
+}

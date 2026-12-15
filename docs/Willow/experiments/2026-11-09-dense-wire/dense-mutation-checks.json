@@ -1,0 +1,17 @@
+{
+  "checks": [
+    {
+      "mutation": "response-sign",
+      "original": "responses.push(if sign { negative } else { scalar });",
+      "replacement": "responses.push(if !sign { negative } else { scalar });",
+      "exit_code": 3
+    },
+    {
+      "mutation": "response-count",
+      "original": "if bytes.first().is_none_or(|&width| bytes.len() != 1 + 128 * width as usize)",
+      "replacement": "if false",
+      "exit_code": 3
+    }
+  ],
+  "restored_sha256": "3723e5db56bb025f4a3e7fa5a007261eddd094534a34cc96f04ffd12ecbef03a"
+}

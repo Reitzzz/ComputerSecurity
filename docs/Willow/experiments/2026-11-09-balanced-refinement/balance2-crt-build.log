@@ -1,0 +1,17 @@
+["/mnt/willow-build/bin/bazel", "--output_user_root=/mnt/willow-build/bazel", "--host_jvm_args=-Xmx1024m", "test", "-c", "opt", "--jobs=2", "--local_resources=memory=2048", "--repository_cache=/mnt/willow-build/repository-cache", "--distdir=/mnt/willow-build/downloads", "--test_output=errors", "--nocache_test_results", "//shell_wrapper:shell_types_test", "//willow/benches:run_shell_benchmark"]
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+Analyzing: 2 targets (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (1 packages loaded, 72 targets configured).
+[667 / 668] [Prepa] Testing //shell_wrapper:shell_types_test
+INFO: Found 1 target and 1 test target...
+INFO: Elapsed time: 2.070s, Critical Path: 1.04s
+INFO: 5 processes: 133 action cache hit, 2 internal, 3 processwrapper-sandbox.
+INFO: Build completed successfully, 5 total actions
+//shell_wrapper:shell_types_test                                         PASSED in 0.1s
+
+Executed 1 out of 1 test: 1 test passes.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.

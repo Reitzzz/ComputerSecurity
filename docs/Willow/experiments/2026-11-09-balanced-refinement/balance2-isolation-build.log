@@ -1,0 +1,23 @@
+["/mnt/willow-build/bin/bazel", "--output_user_root=/mnt/willow-build/bazel", "--host_jvm_args=-Xmx1024m", "test", "-c", "opt", "--jobs=2", "--local_resources=memory=2048", "--repository_cache=/mnt/willow-build/repository-cache", "--distdir=/mnt/willow-build/downloads", "--test_output=errors", "--nocache_test_results", "//willow/crypto:zk_linear_innerproduct_test", "//willow/crypto:zk_rlwe_relation_test", "//willow/benches:run_shell_benchmark"]
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 3 targets (0 packages loaded, 0 targets configured)
+Analyzing: 3 targets (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed 3 targets (1 packages loaded, 71 targets configured).
+[661 / 670] Compiling Rust bin zk_linear_innerproduct_test (1 file); 1s processwrapper-sandbox ... (2 actions, 1 running)
+[662 / 671] Compiling Rust bin zk_rlwe_relation_test (1 file); 1s processwrapper-sandbox ... (2 actions, 1 running)
+[664 / 671] Compiling Rust bin zk_rlwe_relation_test (1 file); 2s processwrapper-sandbox ... (2 actions, 1 running)
+[668 / 672] 2 / 2 tests; Compiling Rust rlib shell_vahe (1 file); 0s processwrapper-sandbox
+[670 / 672] 2 / 2 tests; Compiling Rust rlib shell_benchmarks (1 file); 0s processwrapper-sandbox
+[671 / 672] 2 / 2 tests; [Prepa] Compiling Rust bin run_shell_benchmark (1 file)
+INFO: Found 1 target and 2 test targets...
+INFO: Elapsed time: 8.178s, Critical Path: 6.31s
+INFO: 13 processes: 115 action cache hit, 14 processwrapper-sandbox.
+INFO: Build completed successfully, 13 total actions
+//willow/crypto:zk_linear_innerproduct_test                              PASSED in 0.2s
+//willow/crypto:zk_rlwe_relation_test                                    PASSED in 0.3s
+
+Executed 2 out of 2 tests: 2 tests pass.
+There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.

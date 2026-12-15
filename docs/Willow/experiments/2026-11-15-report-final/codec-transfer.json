@@ -1,0 +1,9 @@
+{
+  "source": "/mnt/willow-build/report-final-20261115-codec-evidence.tar.gz",
+  "archive": "C:\\Users\\16088\\AppData\\Local\\Temp\\willow-report-final-20261115-codec-evidence.tar.gz",
+  "archive_bytes": 13742,
+  "archive_sha256": "b9f3f69e1f8d444521c4b95f05dc63d4842575af63bfcc9ee8bb1506c2b1b17e",
+  "expanded_files": 9,
+  "expanded_bytes": 60209,
+  "destination": "C:\\Users\\16088\\Desktop\\Code\\ComputerSecurity\\docs\\Willow\\experiments\\2026-11-15-report-final"
+}

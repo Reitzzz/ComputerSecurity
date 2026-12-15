@@ -1,0 +1,2 @@
+# Preserve the raw bytes referenced by the experiment SHA-256 manifests.
+* -text
