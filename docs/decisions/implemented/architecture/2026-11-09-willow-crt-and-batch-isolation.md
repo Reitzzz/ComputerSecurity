@@ -4,7 +4,7 @@ Status: implemented
 
 ## Problem
 
-2026-11-09 的均衡优化从 `codex/willow-balanced-baseline@6370203` 开始，目标是尽量同时改善生成、验证、完整聚合、通信与内存。UbuntuServer1 的性能采样显示，系数导出的 CRT 插值包含大量 256 位整数除法。一次失败批验后的逐份回退使其余有效贡献付出完整 MSM 成本。
+2026-11-09 的均衡优化从 `willow-balanced-baseline@6370203` 开始，目标是尽量同时改善生成、验证、完整聚合、通信与内存。UbuntuServer1 的性能采样显示，系数导出的 CRT 插值包含大量 256 位整数除法。一次失败批验后的逐份回退使其余有效贡献付出完整 MSM 成本。
 
 ## Decision
 

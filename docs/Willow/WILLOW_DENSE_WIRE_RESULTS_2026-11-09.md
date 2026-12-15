@@ -2,9 +2,9 @@
 
 ## 保存点与实现
 
-均衡优化已拆成六个原子提交并推送到 `codex/willow-balanced-baseline`，本轮比较使用的保存点为 `44a7b61a2a51b1d143745d937ccedbae603a7f29`。提交依次覆盖 CXX 链接、整数 packing、公开挑战矩阵、批量验证、序列化分配和可复现实验。
+均衡优化已拆成六个原子提交并推送到 `willow-balanced-baseline`，本轮比较使用的保存点为 `44a7b61a2a51b1d143745d937ccedbae603a7f29`。提交依次覆盖 CXX 链接、整数 packing、公开挑战矩阵、批量验证、序列化分配和可复现实验。
 
-`codex/willow-balanced-baseline` 在该保存点上增加 version=2 的连续字节编码。仓库保留三个分支，`main` 保存原始基线，`codex/willow-balanced-baseline` 包含最新均衡优化，`codex/willow-compact-alternative` 保存紧凑证明备选实现。线性响应 `a` 使用连续的规范 32 B 标量，三个范围响应向量分别使用一个宽度字节和统一宽度的居中符号绝对值。默认加密参数下，三个宽度为 3、3、16 B。范围响应仍然各有 128 项，解码前先核对输入长度，限制短编码展开后的内存分配。
+`willow-balanced-baseline` 在该保存点上增加 version=2 的连续字节编码。仓库保留三个分支，`main` 保存原始基线，`willow-balanced-baseline` 包含最新均衡优化，`willow-compact-alternative` 保存紧凑证明备选实现。线性响应 `a` 使用连续的规范 32 B 标量，三个范围响应向量分别使用一个宽度字节和统一宽度的居中符号绝对值。默认加密参数下，三个宽度为 3、3、16 B。范围响应仍然各有 128 项，解码前先核对输入长度，限制短编码展开后的内存分配。
 
 新读取端继续读取 version=0 的原版格式，并保留原版标量归约规则。version=2 要求规范标量，拒绝未知版本、新旧字段混用、内外层版本不一致、夹带 compact_proof、截断、负零、非居中绝对值和非最小宽度。整个 Scalar 域可表示，密钥生成、加密、部分解密共用这套编解码入口。旧读取端消费新消息需要升级。
 

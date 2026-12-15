@@ -4,11 +4,11 @@ Status: implemented
 
 ## Problem
 
-2026-11-09 的均衡基线已经保存到 `codex/willow-balanced-baseline` 的 `44a7b61`。默认 L=1000 的客户端消息为 582566 B，逐项 protobuf bytes 包装和范围响应的固定 32 B 表示仍有可逆压缩空间。用户要求继续降低通信量并测量生成、验证、完整路径和内存开销。
+2026-11-09 的均衡基线已经保存到 `willow-balanced-baseline` 的 `44a7b61`。默认 L=1000 的客户端消息为 582566 B，逐项 protobuf bytes 包装和范围响应的固定 32 B 表示仍有可逆压缩空间。用户要求继续降低通信量并测量生成、验证、完整路径和内存开销。
 
 ## Decision
 
-`codex/willow-balanced-baseline` 延续均衡基线并采用连续编码。线性响应向量以单个 bytes 字段连接规范的 32 B 标量。范围响应每个向量使用一个宽度字节，再按统一宽度写入小端绝对值和最高位符号。绝对值选择标量与其负值中较小的规范整数，支持整个标量域和非默认参数。输出使用最小统一宽度，接收端在分配标量向量前检查每个范围响应恰有 128 项。
+`willow-balanced-baseline` 延续均衡基线并采用连续编码。线性响应向量以单个 bytes 字段连接规范的 32 B 标量。范围响应每个向量使用一个宽度字节，再按统一宽度写入小端绝对值和最高位符号。绝对值选择标量与其负值中较小的规范整数，支持整个标量域和非默认参数。输出使用最小统一宽度，接收端在分配标量向量前检查每个范围响应恰有 128 项。
 
 新消息使用 version=2。线性证明的 version 字段沿用备选分支的字段号 5，字段号 6 保留 compact_proof 以显式拒绝夹带，新连续字段使用 7。范围证明新增版本和连续字段，内外层版本一致。version=0 读取原版 repeated bytes 并保持旧标量归约行为。version=2 要求规范标量。拒绝未知版本、已知新旧字段混用、截断、非最小宽度、负零和非居中绝对值。
 
@@ -18,7 +18,7 @@ Status: implemented
 
 2026-11-09，`6370203` 之后的 CRT、承诺和失败批次优化由[进一步均衡优化记录](2026-11-09-willow-crt-and-batch-isolation.md)接管，其中连续响应的预分配解码与本篇部分重叠。
 
-[均衡性能记录](2026-11-09-willow-balanced-performance.md) 与本篇部分重叠，保留数学和批验证优化，本篇接管均衡优化分支的 wire 格式。当前笔记树中没有其他相关记录。自 2026-11-09 起按用户要求保留三个分支，`main` 保存原始基线，`codex/willow-balanced-baseline` 包含均衡优化和连续编码，`codex/willow-compact-alternative` 保存紧凑证明备选实现与实测。
+[均衡性能记录](2026-11-09-willow-balanced-performance.md) 与本篇部分重叠，保留数学和批验证优化，本篇接管均衡优化分支的 wire 格式。当前笔记树中没有其他相关记录。自 2026-11-09 起按用户要求保留三个分支，`main` 保存原始基线，`willow-balanced-baseline` 包含均衡优化和连续编码，`willow-compact-alternative` 保存紧凑证明备选实现与实测。
 
 ## Alternatives considered
 

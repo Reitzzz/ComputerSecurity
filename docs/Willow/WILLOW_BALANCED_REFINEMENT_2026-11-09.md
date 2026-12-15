@@ -2,7 +2,7 @@
 
 2026-11-15 已完成当前格式化构建的性能补测、同轮原版对照及参数范围验证。当前汇报使用最终构建报告，下文保留 2026-11-09 的实测版本和分项实验。[最终构建报告](WILLOW_FINAL_RESULTS_2026-11-15.md)
 
-本轮从 `codex/willow-balanced-baseline@6370203` 继续开发。在 UbuntuServer1 上，18 个场景、两版本各 6 次的交错实验全部完成。相对上一版 dense-wire，生成中位耗时下降 6.12%～25.75%，验证下降 3.01%～50.39%，完整聚合下降 4.93%～29.03%。每次执行精确接纳集合和逐系数明文和断言。通信字节数逐项持平。
+本轮从 `willow-balanced-baseline@6370203` 继续开发。在 UbuntuServer1 上，18 个场景、两版本各 6 次的交错实验全部完成。相对上一版 dense-wire，生成中位耗时下降 6.12%～25.75%，验证下降 3.01%～50.39%，完整聚合下降 4.93%～29.03%。每次执行精确接纳集合和逐系数明文和断言。通信字节数逐项持平。
 
 峰值 RSS 中位数在 16 个场景下降，两个长输入场景分别增加 44 KiB 和 276 KiB。setup 和编解码存在局部上升，具体数值及补测在下文记录。
 
@@ -134,7 +134,7 @@ VM 回传的证据归档为 515438 B，展开后 54 个文件共 987008 B，覆�
 
 ## 2026-11-09 保存点
 
-用户要求当天收尾，代码以未提交改动保存在 `codex/willow-balanced-baseline`，HEAD 为 `6370203`。Windows 工作区为 `C:\Users\16088\Desktop\Code\ComputerSecurity`，VM 源码为 `/mnt/willow-build/baseline`。收尾时已确认实验、构建与 mutation 任务全部结束，四个对照及候选二进制可用且哈希与上表一致。[停止状态](experiments/2026-11-09-balanced-refinement/balance2-stop-check.json)
+用户要求当天收尾，代码以未提交改动保存在 `willow-balanced-baseline`，HEAD 为 `6370203`。Windows 工作区为 `C:\Users\16088\Desktop\Code\ComputerSecurity`，VM 源码为 `/mnt/willow-build/baseline`。收尾时已确认实验、构建与 mutation 任务全部结束，四个对照及候选二进制可用且哈希与上表一致。[停止状态](experiments/2026-11-09-balanced-refinement/balance2-stop-check.json)
 
 该保存点记录的后续事项已于 2026-11-15 执行，包括格式化构建补测、N=64 后缀无效贡献的编解码复查，以及两个长输入场景的 RSS 复查。新报告包含局部上升、固定输入解码对照和实际参数范围。[补测与回归核查](WILLOW_FINAL_RESULTS_2026-11-15.md)
 

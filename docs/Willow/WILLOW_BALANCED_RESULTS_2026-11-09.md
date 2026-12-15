@@ -4,7 +4,7 @@
 
 2026-11-09 的验收要求是尽量使生成、验证、完整聚合、通信和内存改善或持平。研发与验证投入可以增加。当前实现从 `main` 的 `3ebc3efe1a381bdf1dabd98e44682645215c6193` 开始，沿用线性内积证明。
 
-紧凑证明、签名会话与掩码实现已保存并推送到 `codex/willow-compact-alternative`，远端提交为 `e807d332d6bee491f6cf1cc7f44702b2b7c8ed41`。该分支记录了紧凑证明的通信收益和生成开销。[备选分支](https://github.com/Reitzzz/ComputerSecurity/tree/codex/willow-compact-alternative)
+紧凑证明、签名会话与掩码实现已保存并推送到 `willow-compact-alternative`，远端提交为 `e807d332d6bee491f6cf1cc7f44702b2b7c8ed41`。该分支记录了紧凑证明的通信收益和生成开销。[备选分支](https://github.com/Reitzzz/ComputerSecurity/tree/willow-compact-alternative)
 
 ## 实现
 
